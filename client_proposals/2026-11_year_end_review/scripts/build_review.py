@@ -455,8 +455,7 @@ card(s, 5418000, 4050000, 4600000, 2850000, "How your equities held up", [
     f"offsetting defence (Saab {ic_one('SAAB'):+.1f}%, BAE {ic_one('BAE SYSTEMS'):+.1f}%)",
     f"The rest of your equities fell {ic_rest:.1f}% and AI-linked holdings {ic_ai:.1f}%; technology is only "
     f"{pct(eq_sector.get('Information technology',0))} of your equities",
-    f"Excluding gold, the rest of the portfolio was resilient: {ic_exgold:+.1f}% over the period, "
-    f"and {ic_excom:+.1f}% also excluding the other metals"],
+    f"Excluding commodities (gold and other metals), the rest of the portfolio was resilient: {ic_excom:+.1f}% over the period"],
      accent=MINT, body_size=10.5)
 source(s, "Source: Syz Research Forum, 23 Nov 2026 (FactSet); client portfolio statements (Nov 2026), Syz calculations. Sector returns in local currency. "
           "Equity returns: time-weighted EUR, YTD or since purchase.")
