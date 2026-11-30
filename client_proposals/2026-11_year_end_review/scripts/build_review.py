@@ -256,12 +256,12 @@ template_n = len(prs.slides)
 
 # ------------------------------------------------------------------ 2: executive summary
 s = new_slide("2026 at a glance",
-              f"A modestly positive year (≈ {EST_YTD:+.1f}%), built on European value stocks and private equity – and a portfolio that held up well in the November correction.")
+              f"A modestly positive year ({EST_YTD:+.1f}%), built on European value stocks and private equity – and a portfolio that held up well in the November correction.")
 kw = (W - 3 * 120000) // 4
 kpi(s, L, 2350000, kw, 780000, f"EUR {TOTAL/1e6:.1f}m", "Portfolio value")
-kpi(s, L + kw + 120000, 2350000, kw, 780000, f"≈ {EST_YTD:+.1f}%", "Estimated YTD return (EUR)", color=MINT)
-kpi(s, L + 2 * (kw + 120000), 2350000, kw, 780000, f"{eq_eu:+.1f}%", "European & Swiss equities YTD", color=MINT)
-kpi(s, L + 3 * (kw + 120000), 2350000, kw, 780000, pct(gold_phys + gold_miners), "Gold (incl. miners)", color=TIGER)
+kpi(s, L + kw + 120000, 2350000, kw, 780000, pct(gold_phys + gold_miners), "Gold, % of total portfolio", color=TIGER)
+kpi(s, L + 2 * (kw + 120000), 2350000, kw, 780000, f"{EST_YTD:+.1f}%", "Estimated YTD return (EUR)", color=MINT)
+kpi(s, L + 3 * (kw + 120000), 2350000, kw, 780000, f"{eq_eu:+.1f}%", "European & Swiss equities YTD", color=MINT)
 cw = (W - 2 * 150000) // 3; y = 3330000; h = 3550000
 card(s, L, y, cw, h, "Your portfolio", [
     f"Equities {pct(ac['Equities'])}, two-thirds in Europe & Switzerland, tilted to insurers, banks, defence and Swiss defensives",
@@ -272,10 +272,10 @@ card(s, L + cw + 150000, y, cw, h, "What drove 2026", [
     f"Commodities cost {contrib.get('Commodities',0):.1f} pts: gold −12%, silver and platinum −31% to −39%",
     "Low exposure to AI and tech limited the damage of the sell-off"], accent=MINT, body_size=12.5)
 card(s, L + 2 * (cw + 150000), y, cw, h, "Looking to 2027", [
-    "Cycle extended, with a dip first; inflation close to peaking",
-    "Valuations back to average after the de-rating; earnings still rising",
-    "Value, Europe and gold remain consistent with our 2027 themes"], accent=ORANGE, body_size=12.5)
-source(s, "Source: client portfolio statement (26 Nov 2026), Syz calculations; Syz Outlook 2027; Syz Investment Conclusions, Nov 2026. "
+    "The relay: the energy shock fades in H1, AI investment takes over in H2",
+    "Inflation peaks, the hiking cycle ends; bonds become diversifiers again",
+    "Gold remains the core hedge; value leads growth"], accent=ORANGE, body_size=12.5)
+source(s, "Source: client portfolio statement (26 Nov 2026), Syz calculations; Syz Market Outlook 2027-H1; Syz Investment Conclusions, Nov 2026. "
           "YTD return estimated from each holding's time-weighted EUR return – indicative, excludes flows and positions sold during the year.")
 
 # ------------------------------------------------------------------ 3: divider
@@ -407,7 +407,7 @@ hbar(s, L, 5450000, 4600000, 1000000, sty, colors=[MINT, TIGER], num_fmt='+0.0"%
 obs = [("Earnings delivered, prices did not",
         "Q3: 84% of S&P 500 companies beat, EPS +31.9%, a third quarter above 25%. The 'other 493' now grow faster than the Magnificent 7."),
        ("The culprit: AI capex and cash flow",
-        "Hyperscaler 2027 capex up 91% since January; a ~USD 595bn funding gap for 2027–28 now has to be financed at higher rates. Nvidia −33% since 6 Nov."),
+        "Hyperscaler 2027 capex up 91% since January; a USD 595bn funding gap for 2027–28 now has to be financed at higher rates. Nvidia −33% since 6 Nov."),
        ("Rates add pressure",
         "US 10-year at 5.13% (16 Nov) and a December Fed hike almost fully priced."),
        ("Valuations reset",
@@ -429,7 +429,7 @@ hbar(s, L, 2650000, 4600000, 3000000, sec, colors=[MINT if v > -2 else (SLATE if
 tb(s, L, 5750000, 4600000, 1150000, [
     ("Europe was 'the resilient region'", 11, True, NAVY),
     ("Stoxx 600 −0.2% and SPI +1.1% since the IC, vs −6.4% for the S&P 500 and −9.4% for the Nasdaq 100. "
-     "Energy fell too as oil dropped from ~$116 to ~$91 – your portfolio holds almost none.", 9.5, False, NAVY)],
+     "Energy fell too as oil dropped from $116 to $91 – your portfolio holds almost none.", 9.5, False, NAVY)],
    fill=LIGHT, margin=90000)
 header(s, 5418000, 2350000, 4600000, "Your equities, YTD in EUR")
 cmp = {"European, Swiss & UK equities": eq_eu, "Rest of equity sleeve": eq_rest, "AI-linked holdings": ai_ret}
@@ -474,69 +474,91 @@ source(s, "Source: Syz Investment Conclusions – Summary, November 2026 (five a
 # ------------------------------------------------------------------ 13: divider
 divider("Outlook 2027", "Macro scenario and investment themes")
 
-# ------------------------------------------------------------------ 14: macro 2027
-s = new_slide("2027 macro: a dip first, then a longer cycle",
-              "Growth and inflation should moderate; central banks finish their hiking cycle; 'moderation' is our base case.")
+# ------------------------------------------------------------------ 14: macro 2027 (Market Outlook 2027 H1)
+s = new_slide("2027 macro: the relay cycle",
+              "From oil shock to AI capex – and the bond market as referee. The energy shock fades in H1, AI investment takes over in H2.")
 cw3 = (W - 2 * 150000) // 3
-card(s, L, 2350000, cw3, 2500000, "Growth", [
-    "Early 2027 slowdown from rate hikes and lagged energy prices",
-    "Re-acceleration later in the year as energy eases; capex and fiscal support outside the US"], accent=SKY, body_size=11.5)
-card(s, L + cw3 + 150000, 2350000, cw3, 2500000, "Inflation & rates", [
-    "Headline inflation close to peaking; should fall materially in 2027",
-    "Fed, ECB, BoJ, BoE: ~2 more hikes to next summer; SNB one – not an aggressive cycle",
-    "Main risk: a disorderly rise in long-term yields"], accent=ORANGE, body_size=11.5)
-card(s, L + 2 * (cw3 + 150000), 2350000, cw3, 2500000, "Markets", [
-    "Risk of a 10–15% correction, not a bear market: no red lights",
-    "Year 3 of the US presidential cycle: positive but sub-average US returns, volatile H1"], accent=MINT, body_size=11.5)
-header(s, L, 5000000, W, "Syz Macro Clock – 2027 scenarios")
-rows = [["Moderation (base case) 45%", "Overheating → recession 25%", "Slowdown 20%", "Stagflationary trap 10%"],
-        ["Equities (broadening), duration, EM, gold", "Cyclicals, value, commodities, banks", "Long sovereigns, quality, defensives, CHF", "Gold, trend-following, cash, TIPS"]]
-table(s, L, 5300000, W, [1, 1, 1, 1], rows, size=10.5, row_h=600000, header_fill=GOLD)
-source(s, "Source: Syz Outlook 2027 (Chief Investment Office); Syz Investment Conclusions, Nov 2026; Syz Research.")
+card(s, L, 2350000, cw3, 2550000, "Growth: extended, dip first", [
+    "Moderation in H1 as high prices weigh on demand",
+    "Re-acceleration in H2 as energy normalises, carried by AI capex and fiscal support outside the US",
+    "IMF: world growth 3.1% in 2026, 3.3% in 2027"], accent=SKY, body_size=12)
+card(s, L + cw3 + 150000, 2350000, cw3, 2550000, "Inflation peaks, hikes end", [
+    "US CPI 3.7% today, 2.0–2.5% by end-2027",
+    "Fed: one hike in December, a last one in Q1, then a cut in H2",
+    "'3% is the new 2%': a higher inflation floor than in the 2010s"], accent=ORANGE, body_size=12)
+card(s, L + 2 * (cw3 + 150000), 2350000, cw3, 2550000, "Bonds are the referee", [
+    "US 10-year close to 5%, equity risk premium near zero",
+    "Risk of a 10–15% correction, not a bear market",
+    "Year 3 of the presidential cycle: positive but below-average returns, stronger H2"], accent=MINT, body_size=12)
+header(s, L, 5030000, W, "2027 scenarios – Syz macro cycle clock")
+rows = [["Moderation (base case) 45%", "Overheating 25%", "Slowdown 20%", "Stagflationary trap 10%"],
+        ["Growth slows in H1, re-accelerates in H2; gold up, USD down",
+         "Inflation spirals, aggressive tightening; value, banks, commodities work",
+         "Consumption or AI capex falters; long sovereigns, quality, Switzerland, CHF protect",
+         "New energy or trade shock; gold, trend-following, linkers work"]]
+table(s, L, 5330000, W, [1, 1, 1, 1], rows, size=9.5, row_h=650000, header_fill=GOLD)
+source(s, "Source: Syz Market Outlook 2027-H1 ('The relay cycle'), Chief Investment Office; IMF World Economic Outlook, Oct 2026.")
 
-# ------------------------------------------------------------------ 15: themes 2027
-s = new_slide("2027 themes – and where your portfolio stands",
-              "Five structural trends drive our five portfolio priorities. Your value and gold profile already fits three of them.")
-rows = [["Portfolio priority", "What it means", "Your portfolio today"],
-        ["1  Long innovation", "AI capex super-cycle; rotation within AI, not collapse", "Small by choice (~6%): cyber-security, two tech notes"],
-        ["2  Long pricing power", "Grids, defence, physical infrastructure", "Strong: defence ~10%, insurers, Swisscom"],
-        ["3  Own the source of inflation", "Commodities, infrastructure", "Via gold; industrial metals de-emphasised (house view neutral)"],
-        ["4  Bonds – income first", "Corporates over sovereigns; manage duration", "Modest (~12%): IG corporates and EM bond certificate"],
-        ["5  Rethinking diversification", "Low-beta stocks, hedge funds, gold, Bitcoin", "Gold core holding, Swiss defensives, small Bitcoin"]]
-def tc(ri, ci, v):
+# ------------------------------------------------------------------ 15: ten convictions
+s = new_slide("Our ten convictions for 2027 – and your portfolio",
+              "The year will likely reward discipline more than boldness, and diversification more than concentration.")
+rows = [["Conviction", "In short", "For your portfolio"],
+        ["1  The cycle is extended, with a dip first", "H1 moderation, H2 re-acceleration; base case 45%", "Stay invested; expect a bumpier first half"],
+        ["2  Inflation peaks, the hiking cycle ends", "US CPI 2.0–2.5% by end-2027; next Fed move a cut", "Supportive for bonds and value stocks"],
+        ["3  The bond market is the referee", "Long yields, not policy rates, cap valuations", "Low tech exposure limits sensitivity to yields"],
+        ["4  Year 3 of the presidential cycle", "A tailwind, not a forecast; stronger H2", "Positive but more modest return expectations"],
+        ["5  AI: from who builds to who pays", "Rotation within AI towards scarce capacity", f"AI-linked holdings only {pct(theme.get('AI',0))}, by choice"],
+        ["6  Bonds become diversifiers again", "Lock in 5–10y yields; longer bonds on spikes", f"Fixed income is {pct(ac['Fixed income'])} of the portfolio"],
+        ["7  Gold remains the core hedge", "22% correction from January's record = entry point", f"Gold is {pct(gold_phys + gold_miners)} of the portfolio"],
+        ["8  Do not chase the dollar", "Unwind USD strength; CHF the strongest fiat currency", f"USD {pct(A['ccy']['USD'])}, CHF {pct(A['ccy']['CHF'])} of assets"],
+        ["9  Tilts, not bets, less concentration", "US, Switzerland, Japan; European mid caps; sector barbell", "Swiss defensives, insurers, EU mid caps fit; no energy for you"],
+        ["10 Add convexity, be selective in credit", "Trend-following, macro, options; non-tech IG", f"Hedge funds only {pct(ac['Hedge funds'])} of the portfolio"]]
+def cc10(ri, ci, v):
     if ci != 2: return None
-    return MINT if v.startswith(("Strong", "Gold", "Via")) else SLATE
-table(s, L, 2350000, W, [1.6, 2.4, 2.8], rows, size=11, row_h=570000, colors=tc)
-tb(s, L, 5900000, W, 950000, [
-    ("Five structural trends behind them: ", 10, True, NAVY),
-    ("a new geopolitical and economic order · surging sovereign debt and fiscal dominance · the AI capex super-cycle · "
-     "the return of nominal growth · from demand to supply constraints.", 10, False, NAVY)], fill=LIGHT, margin=90000)
-source(s, "Source: Syz Outlook 2027 – 'Five structural trends' and '5 portfolio priorities'; client portfolio statement (26 Nov 2026).")
+    return MINT if ri in (2, 3, 5, 7, 9) else SLATE
+table(s, L, 2350000, W, [2.3, 2.7, 2.6], rows, size=9.5, row_h=415000, colors=cc10)
+source(s, "Source: Syz Market Outlook 2027-H1 – 'Welcome to our 2027 Outlook' (ten convictions); client portfolio statement (26 Nov 2026).")
 
-# ------------------------------------------------------------------ 16: conclusions 2027
-s = new_slide("Our investment conclusions for 2027",
-              "Stay invested and rebalance away from index concentration – a backdrop that suits a diversified, value-oriented portfolio.")
-cw4 = (W - 3 * 150000) // 4
-card(s, L, 2350000, cw4, 2650000, "Regions", [
-    "All neutral, with a US–Switzerland barbell",
-    "Europe via mid-caps (13.8x); avoid France",
-    "Japan: strongest trend, value leads"], accent=SKY, body_size=11.5)
-card(s, L + cw4 + 150000, 2350000, cw4, 2650000, "Style & sectors", [
-    "Broaden beyond mega-cap tech",
-    "Health care, financials and industrials preferred",
-    "Value led growth by ~15 pts in 2026"], accent=MINT, body_size=11.5)
-card(s, L + 2 * (cw4 + 150000), 2350000, cw4, 2650000, "Duration & gold", [
-    "Build duration gradually, 5–10y first",
-    "Keep gold as the core hedge against currency debasement"], accent=GOLD, body_size=11.5)
-card(s, L + 3 * (cw4 + 150000), 2350000, cw4, 2650000, "Hedges & credit", [
-    "Add convexity: trend-following, macro",
-    "Underweight private credit",
-    "Keep digital assets small"], accent=MAUVE, body_size=11.5)
-card(s, L, 5150000, W, 1700000, "What this means for you", [
-    "Your European value equities, Swiss defensives and gold are aligned with our 2027 view",
-    "Points we will keep monitoring together: the size of the gold position (~20%), USD exposure (~43%), "
-    "the liquidity of private assets (~19%) and the silver DCIs at maturity"], accent=ORANGE, body_size=11.5)
-source(s, "Source: Syz Outlook 2027 – 'Our investment conclusions for 2027' and regional / sector views (FactSet consensus, 3 Nov 2026).")
+# ------------------------------------------------------------------ 16: positioning 2027
+s = new_slide("2027 positioning: direction of travel",
+              "Stay invested, but rebalance away from index concentration: from cash into quality bonds and quality equities, using pullbacks.")
+rows = [["Asset class", "2027 direction"],
+        ["Global equities", "Moderate overweight (on pullbacks)"],
+        ["Government bonds 1–10y", "Neutral, staged"],
+        ["Long-dated government bonds", "Tactical only"],
+        ["Inflation-linked bonds", "Overweight"],
+        ["Investment-grade credit", "Neutral – prefer non-tech"],
+        ["High yield", "Neutral – selective BB"],
+        ["Cash", "Underweight, progressively"],
+        ["Gold", "Overweight"],
+        ["Hedge funds (macro, trend)", "Neutral / overweight"],
+        ["Private markets", "Overweight (selective)"],
+        ["Digital assets", "Small strategic allocation"],
+        ["US dollar", "Unwind tactical overweight"]]
+def dcol(ri, ci, v):
+    if ci != 1: return None
+    if v.startswith(("Moderate overweight", "Overweight", "Neutral / over")): return MINT
+    if v.startswith(("Underweight", "Unwind")): return TIGER
+    return SLATE
+table(s, L, 2350000, 4700000, [2.2, 2.3], rows, size=9.5, row_h=345000, colors=dcol)
+rows = [["Region", "Stance", "2027 EPS / P/E"],
+        ["United States", "Overweight", "+16.2% / 17.9x"],
+        ["Switzerland", "Overweight", "+11.5% / 18.3x"],
+        ["Japan", "Overweight", "+15.0% / 14.1x"],
+        ["Europe ex-UK", "Neutral (mid caps)", "+8.3% / 13.8x"],
+        ["United Kingdom", "Neutral", "+3.6% / 12.0x"],
+        ["EM ex-China", "Neutral", "+27.5% / 8.3x"],
+        ["China / HK", "Underweight", "+13.8% / 9.4x"]]
+def rgc(ri, ci, v):
+    if ci != 1: return None
+    return MINT if v.startswith("Over") else (TIGER if v.startswith("Under") else SLATE)
+table(s, 5550000, 2350000, 4476000, [1.5, 1.4, 1.4], rows, size=9.5, row_h=330000, colors=rgc)
+card(s, 5550000, 5100000, 4476000, 1800000, "Styles & sectors", [
+    "Value over growth, large over small – except European mid caps",
+    "Growth leg: IT, Industrials, Health Care; hedge leg: Energy, Financials",
+    "European financials report record margins; insurers offer pricing power"], accent=MAUVE, body_size=11)
+source(s, "Source: Syz Market Outlook 2027-H1 – 'Which asset classes?' and 'Regions, styles and sectors' (FactSet consensus, 3 Nov 2026). "
+          "Pace of implementation subject to Investment Committee decisions.")
 
 # ------------------------------------------------------------------ reorder
 sldIdLst = prs.slides._sldIdLst

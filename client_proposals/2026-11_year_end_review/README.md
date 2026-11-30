@@ -3,7 +3,7 @@
 Review only — no switches proposed. Built on the Syz template.
 
 Inputs (not committed): updated client export (`Book_26.12.2026.xlsx`, statement dated 26 Nov 2026),
-Syz Outlook 2027, Research Forum 23 Nov 2026, Syz Investment Conclusions Nov 2026, Earnings Pulse 23 Nov 2026.
+Syz Market Outlook 2027-H1 (outlook slides), Syz Outlook 2027, Research Forum 23 Nov 2026, Syz Investment Conclusions Nov 2026, Earnings Pulse 23 Nov 2026.
 
 - Commodities per client instruction: XAG/XPT accounts, BGF World Mining, VanEck Gold Miners, M&R Earths ETF, DCI XAG-USD notes.
 - Estimated YTD return: buy-and-hold estimate on current holdings, start weight = weight / (1 + TW EUR return).
