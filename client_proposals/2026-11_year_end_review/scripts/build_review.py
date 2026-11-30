@@ -394,45 +394,30 @@ source(s, "Source: client portfolio statement (26 Nov 2026), time-weighted perfo
 # ------------------------------------------------------------------ 9: divider
 divider("The November correction", "What happened in the last days – and why your portfolio held up")
 
-# ------------------------------------------------------------------ 10: what happened
-s = new_slide("What happened: an AI-led correction, not an earnings scare",
-              "The S&P 500 lost 8.6% in the week to 20 November – its worst week since April 2025 – and closed in correction after seven straight losses.")
-header(s, L, 2350000, 4600000, "Since the last Investment Committee (to 20 Nov)")
-since = {"NASDAQ 100": -9.4, "MSCI EM": -6.1, "S&P 500": -6.4, "MSCI AC World": -5.8, "Japan (MSCI)": -5.5,
+# ------------------------------------------------------------------ 10: what happened (redesigned)
+s = new_slide("November: an AI-led correction",
+              "Between the last Investment Committee (23 Oct) and 20 November, technology-heavy markets fell sharply while Europe held up.")
+header(s, L, 2350000, 5300000, "Market performance, 23 Oct – 20 Nov")
+since = {"NASDAQ 100": -9.4, "S&P 500": -6.4, "MSCI EM": -6.1, "MSCI AC World": -5.8, "MSCI Japan": -5.5,
          "S&P 500 Equal Weight": -2.6, "STOXX Europe 600": -0.2, "Swiss SPI": 1.1}
-hbar(s, L, 2650000, 4600000, 2500000, since, colors=[MINT if k in ("STOXX Europe 600", "Swiss SPI") else (TIGER if v < -5 else SLATE) for k, v in since.items()],
-     num_fmt='+0.0"%";-0.0"%"', size=8.5, minv=-14, maxv=4)
-header(s, L, 5200000, 4600000, "Value vs growth since the last IC")
-sty = {"MSCI ACWI Value": -4.2, "MSCI ACWI Growth": -7.5}
-hbar(s, L, 5450000, 4600000, 1000000, sty, colors=[MINT, TIGER], num_fmt='+0.0"%";-0.0"%"', size=8.5, minv=-14, maxv=4, gap=40)
-obs = [("Earnings delivered, prices did not",
-        "Q3: 84% of S&P 500 companies beat, EPS +31.9%, a third quarter above 25%. The 'other 493' now grow faster than the Magnificent 7."),
-       ("The culprit: AI capex and cash flow",
-        "Hyperscaler 2027 capex up 91% since January; a USD 595bn funding gap for 2027–28 now has to be financed at higher rates. Nvidia −33% since 6 Nov."),
-       ("Rates add pressure",
-        "US 10-year at 4.95% on 27 Nov, after 5.13% on 16 Nov; a December Fed hike was almost fully priced."),
-       ("Valuations reset",
-        "S&P 500 at 16.5–18.3x forward earnings, below its 5-year average (19.8x); Europe 13.5x.")]
-oy = 2350000
-for t, b in obs:
-    card(s, 5418000, oy, 4600000, 1080000, t, ["§" + b], accent=ORANGE, title_size=11, body_size=9.5)
-    oy += 1160000
-source(s, "Source: Syz Earnings Pulse, 23 Nov 2026; Syz Research Forum, 23 Nov 2026 (FactSet, Bloomberg); Syz Investment Conclusions, Nov 2026. Total return; local currency for Stoxx 600 and SPI, USD otherwise.")
+hbar(s, L, 2650000, 5300000, 3500000, since,
+     colors=[MINT if k in ("STOXX Europe 600", "Swiss SPI") else (TIGER if v < -5 else SLATE) for k, v in since.items()],
+     num_fmt='+0.0"%";-0.0"%"', size=10, minv=-13, maxv=3, gap=45)
+kw2 = (5300000 - 120000) // 2
+kpi(s, L, 6250000, kw2, 680000, "−4.2%", "MSCI ACWI Value", color=MINT)
+kpi(s, L + kw2 + 120000, 6250000, kw2, 680000, "−7.5%", "MSCI ACWI Growth", color=TIGER)
+RX = 6250000; RW = R - RX
+header(s, RX, 2350000, RW, "Why markets fell")
+why = [("1", "Not earnings", "Q3 earnings grew 31.9%, a third quarter above 25%.", MINT),
+       ("2", "AI spending", "Big-tech capex up 91% since January, with a USD 595bn funding gap. Nvidia −33% from 6 Nov.", TIGER),
+       ("3", "Higher rates", "US 10-year at 5.13% in mid-November (4.95% on 27 Nov).", SLATE)]
+yy = 2700000
+for n, t, b, c in why:
+    tb(s, RX, yy, 420000, 420000, [(n, 15, True, WHITE, PP_ALIGN.CENTER)], fill=c, anchor=MSO_ANCHOR.MIDDLE, margin=0, shape=MSO_SHAPE.OVAL)
+    tb(s, RX + 540000, yy - 40000, RW - 540000, 1250000, [(t, 13, True, NAVY), (b, 11, False, NAVY)], margin=0)
+    yy += 1400000
 
-# ------------------------------------------------------------------ 11: Europe resilience
-s = new_slide("Why Europe – and your equities – held up",
-              "Europe's market is built on banks, insurers, health care, consumer goods and industrials, with far less technology than the US – exactly where the sell-off hit.")
-header(s, L, 2350000, 4600000, "World sectors since the last IC (to 20 Nov)")
-sec = {"Cons. discretionary": 1.2, "Cons. staples": 1.1, "Utilities": 0.7, "Health care": -0.7, "Financials": -1.8,
-       "Industrials": -3.4, "Materials": -5.8, "Comm. services": -7.2, "Energy": -12.2, "Information tech.": -13.0}
-hbar(s, L, 2650000, 4600000, 3000000, sec, colors=[MINT if v > -2 else (SLATE if v > -6 else TIGER) for v in sec.values()],
-     num_fmt='+0.0"%";-0.0"%"', size=8.5, minv=-18, maxv=4)
-tb(s, L, 5750000, 4600000, 1150000, [
-    ("Europe was 'the resilient region'", 11, True, NAVY),
-    ("Stoxx 600 −0.2% and SPI +1.1% since the IC, vs −6.4% for the S&P 500 and −9.4% for the Nasdaq 100. "
-     "Energy fell too as oil dropped from $116 to $91 – your portfolio holds almost none.", 9.5, False, NAVY)],
-   fill=LIGHT, margin=90000)
-# --- client performance over the same window as the index data (last IC, 23 Oct -> 20 Nov 2026)
+# ------------------------------------------------------------------ 11: your portfolio in the correction (redesigned)
 IC = json.load(open(sys.argv[4]))
 ICH = IC["holdings"]
 def ic_ret(f):
@@ -443,22 +428,27 @@ def ic_one(key):
     return next(h["perf_eur"] for h in ICH if key in h["desc"])
 ic_eu = ic_ret(lambda h: h["asset_class"] == "Equities" and h["region"] in EUROPE)
 ic_rest = ic_ret(lambda h: h["asset_class"] == "Equities" and h["region"] not in EUROPE)
-ic_ai = ic_ret(lambda h: h["theme"] == "AI")
-ic_exgold = ic_ret(lambda h: h["sub"] not in ("Gold (physical)", "Gold miners"))
 ic_excom = ic_ret(lambda h: h["asset_class"] != "Commodities")
-header(s, 5418000, 2350000, 4600000, "Your equities since the last IC (23 Oct – 20 Nov, EUR)")
-cmp = {"European, Swiss & UK equities": ic_eu, "Rest of equity sleeve": ic_rest, "AI-linked holdings": ic_ai}
-hbar(s, 5418000, 2650000, 4600000, 1300000, cmp, colors=[MINT, SLATE, TIGER], num_fmt='+0.0"%";-0.0"%"', size=9, minv=-6, maxv=3, gap=40)
-card(s, 5418000, 4050000, 4600000, 2850000, "How your equities held up", [
-    f"European, Swiss and UK stocks ({pct(eq_eu_w)} of the portfolio) were flat ({ic_eu:+.1f}%), in line with the Stoxx 600 and the SPI",
-    f"Insurers and Swisscom gained – Allianz {ic_one('ALLIANZ'):+.1f}%, Swisscom {ic_one('SWISSCOM'):+.1f}%, Hannover Re {ic_one('HANNOVER'):+.1f}% – "
-    f"offsetting defence (Saab {ic_one('SAAB'):+.1f}%, BAE {ic_one('BAE SYSTEMS'):+.1f}%)",
-    f"The rest of your equities fell {ic_rest:.1f}% and AI-linked holdings {ic_ai:.1f}%; technology is only "
-    f"{pct(eq_sector.get('Information technology',0))} of your equities",
-    f"Excluding commodities (gold and other metals), the rest of the portfolio was resilient: {ic_excom:+.1f}% over the period"],
-     accent=MINT, body_size=10.5)
-source(s, "Source: Syz Research Forum, 23 Nov 2026 (FactSet); client portfolio statements (Nov 2026), Syz calculations. Sector returns in local currency. "
-          "Equity returns: time-weighted EUR, YTD or since purchase.")
+
+s = new_slide("Your portfolio in the correction",
+              "Your European equities were flat while global markets fell – because Europe holds far less technology than the US.")
+header(s, L, 2350000, 5300000, "23 Oct – 20 Nov: markets vs your equities")
+cmpd = {"NASDAQ 100": -9.4, "S&P 500": -6.4, "MSCI AC World": -5.8, "STOXX Europe 600": -0.2, "Swiss SPI": 1.1,
+        "Your European, Swiss & UK equities": ic_eu, "Your other equities": ic_rest}
+hbar(s, L, 2650000, 5300000, 3700000, cmpd,
+     colors=[RGBColor(0xC5, 0xCB, 0xD8)] * 5 + [MINT, SLATE], num_fmt='+0.0"%";-0.0"%"', size=10, minv=-13, maxv=3, gap=40)
+tb(s, L, 6450000, 5300000, 400000, [("Indices in local currency or USD; your holdings in EUR.", 9, False, GREY)], margin=0)
+RX = 6250000; RW = R - RX
+kw3 = (RW - 2 * 100000) // 3
+kpi(s, RX, 2350000, kw3, 900000, f"{ic_eu:+.1f}%".replace("-", "−"), "Your European equities", color=MINT)
+kpi(s, RX + kw3 + 100000, 2350000, kw3, 900000, f"{ic_excom:+.1f}%".replace("-", "−"), "Portfolio excl. commodities", color=MINT)
+kpi(s, RX + 2 * (kw3 + 100000), 2350000, kw3, 900000, pct(eq_sector.get("Information technology", 0)), "Tech share of your equities", color=SLATE)
+card(s, RX, 3450000, RW, 1700000, "Why Europe held up", [
+    "§The sell-off hit technology (−13.0%) and energy (−12.2%) hardest. Europe's market is built on banks, "
+    "insurers, health care and consumer goods, which held up far better."], accent=MINT, body_size=12.5)
+card(s, RX, 5300000, RW, 1650000, "What worked for you", [
+    f"§Insurers and Swisscom gained (Allianz {ic_one('ALLIANZ'):+.1f}%, Swisscom {ic_one('SWISSCOM'):+.1f}%), "
+    f"offsetting defence (Saab {ic_one('SAAB'):+.1f}%). The drag came from gold and metals, not equities.".replace("-", "−")], accent=SKY, body_size=12.5)
 
 # ------------------------------------------------------------------ 12: house view now
 s = new_slide("Our house view after the correction",
