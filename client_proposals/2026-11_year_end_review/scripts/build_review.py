@@ -444,6 +444,8 @@ def ic_one(key):
 ic_eu = ic_ret(lambda h: h["asset_class"] == "Equities" and h["region"] in EUROPE)
 ic_rest = ic_ret(lambda h: h["asset_class"] == "Equities" and h["region"] not in EUROPE)
 ic_ai = ic_ret(lambda h: h["theme"] == "AI")
+ic_exgold = ic_ret(lambda h: h["sub"] not in ("Gold (physical)", "Gold miners"))
+ic_excom = ic_ret(lambda h: h["asset_class"] != "Commodities")
 header(s, 5418000, 2350000, 4600000, "Your equities since the last IC (23 Oct – 20 Nov, EUR)")
 cmp = {"European, Swiss & UK equities": ic_eu, "Rest of equity sleeve": ic_rest, "AI-linked holdings": ic_ai}
 hbar(s, 5418000, 2650000, 4600000, 1300000, cmp, colors=[MINT, SLATE, TIGER], num_fmt='+0.0"%";-0.0"%"', size=9, minv=-6, maxv=3, gap=40)
@@ -452,7 +454,9 @@ card(s, 5418000, 4050000, 4600000, 2850000, "How your equities held up", [
     f"Insurers and Swisscom gained – Allianz {ic_one('ALLIANZ'):+.1f}%, Swisscom {ic_one('SWISSCOM'):+.1f}%, Hannover Re {ic_one('HANNOVER'):+.1f}% – "
     f"offsetting defence (Saab {ic_one('SAAB'):+.1f}%, BAE {ic_one('BAE SYSTEMS'):+.1f}%)",
     f"The rest of your equities fell {ic_rest:.1f}% and AI-linked holdings {ic_ai:.1f}%; technology is only "
-    f"{pct(eq_sector.get('Information technology',0))} of your equities"],
+    f"{pct(eq_sector.get('Information technology',0))} of your equities",
+    f"Excluding gold, the rest of the portfolio was resilient: {ic_exgold:+.1f}% over the period, "
+    f"and {ic_excom:+.1f}% also excluding the other metals"],
      accent=MINT, body_size=10.5)
 source(s, "Source: Syz Research Forum, 23 Nov 2026 (FactSet); client portfolio statements (Nov 2026), Syz calculations. Sector returns in local currency. "
           "Equity returns: time-weighted EUR, YTD or since purchase.")
