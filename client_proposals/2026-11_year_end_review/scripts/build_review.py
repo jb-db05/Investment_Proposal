@@ -466,7 +466,7 @@ card(s, L + 2 * (cw3 + 150000), cy, cw3, ch, "Little technology", [
 tb(s, L, 5850000, W, 1000000, [
     ("What weighed", 12, True, NAVY),
     (f"Gold ({sgn(c_gold)}, market {sgn(GOLD_MKT, 2)}) and silver ({sgn(c_silver)}, market {sgn(SILVER_MKT, 2)}) – "
-     f"commodities explain why the total portfolio lost {sgn(c_total)} over the period.", 12, False, NAVY)],
+     f"commodities explain why the total portfolio fell {abs(c_total):.2f}% over the period.", 12, False, NAVY)],
    fill=LIGHT, margin=90000)
 
 # ------------------------------------------------------------------ 12: house view now
