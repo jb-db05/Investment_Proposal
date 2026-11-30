@@ -449,7 +449,7 @@ kw4 = (W - 3 * 120000) // 4
 kpi(s, L, 2350000, kw4, 900000, sgn(c_excom), "Portfolio excl. commodities", color=MINT)
 kpi(s, L + (kw4 + 120000), 2350000, kw4, 900000, sgn(c_euch), "European & Swiss equities", color=MINT)
 kpi(s, L + 2 * (kw4 + 120000), 2350000, kw4, 900000, sgn(c_pe), "Private equity", color=MINT)
-kpi(s, L + 3 * (kw4 + 120000), 2350000, kw4, 900000, pct(eq_sector.get("Information technology", 0)), "Tech share of your equities", color=SLATE)
+kpi(s, L + 3 * (kw4 + 120000), 2350000, kw4, 900000, sgn(c_total, 2), "Total portfolio", color=TIGER)
 cw3 = (W - 2 * 150000) // 3; cy = 3450000; ch = 2250000
 card(s, L, cy, cw3, ch, f"European & Swiss equities ({pct(eq_eu_w)})", [
     f"§Insurers and Swisscom gained – Allianz {sgn(ic_one('ALLIANZ'))}, Swisscom {sgn(ic_one('SWISSCOM'))}, Zurich {sgn(ic_one('ZURICH'))}. "
@@ -466,7 +466,7 @@ card(s, L + 2 * (cw3 + 150000), cy, cw3, ch, "Little technology", [
 tb(s, L, 5850000, W, 1000000, [
     ("What weighed", 12, True, NAVY),
     (f"Gold ({sgn(c_gold)}, market {sgn(GOLD_MKT, 2)}) and silver ({sgn(c_silver)}, market {sgn(SILVER_MKT, 2)}) – "
-     f"commodities explain why the total portfolio fell {abs(c_total):.2f}% over the period.", 12, False, NAVY)],
+     "commodities explain most of the decline of the total portfolio over the period.", 12, False, NAVY)],
    fill=LIGHT, margin=90000)
 
 # ------------------------------------------------------------------ 12: house view now
