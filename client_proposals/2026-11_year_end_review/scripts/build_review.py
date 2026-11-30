@@ -394,30 +394,7 @@ source(s, "Source: client portfolio statement (26 Nov 2026), time-weighted perfo
 # ------------------------------------------------------------------ 9: divider
 divider("The November correction", "What happened in the last days – and why your portfolio held up")
 
-# ------------------------------------------------------------------ 10: what happened (redesigned)
-s = new_slide("November: an AI-led correction",
-              "Between the last Investment Committee (23 Oct) and 20 November, technology-heavy markets fell sharply while Europe held up.")
-header(s, L, 2350000, 5300000, "Market performance, 23 Oct – 20 Nov")
-since = {"NASDAQ 100": -9.4, "S&P 500": -6.4, "MSCI EM": -6.1, "MSCI AC World": -5.8, "MSCI Japan": -5.5,
-         "S&P 500 Equal Weight": -2.6, "STOXX Europe 600": -0.2, "Swiss SPI": 1.1}
-hbar(s, L, 2650000, 5300000, 3500000, since,
-     colors=[MINT if k in ("STOXX Europe 600", "Swiss SPI") else (TIGER if v < -5 else SLATE) for k, v in since.items()],
-     num_fmt='+0.0"%";-0.0"%"', size=10, minv=-13, maxv=3, gap=45)
-kw2 = (5300000 - 120000) // 2
-kpi(s, L, 6250000, kw2, 680000, "−4.2%", "MSCI ACWI Value", color=MINT)
-kpi(s, L + kw2 + 120000, 6250000, kw2, 680000, "−7.5%", "MSCI ACWI Growth", color=TIGER)
-RX = 6250000; RW = R - RX
-header(s, RX, 2350000, RW, "Why markets fell")
-why = [("1", "Not earnings", "Q3 earnings grew 31.9%, a third quarter above 25%.", MINT),
-       ("2", "AI spending", "Big-tech capex up 91% since January, with a USD 595bn funding gap. Nvidia −33% from 6 Nov.", TIGER),
-       ("3", "Higher rates", "US 10-year at 5.13% in mid-November (4.95% on 27 Nov).", SLATE)]
-yy = 2700000
-for n, t, b, c in why:
-    tb(s, RX, yy, 420000, 420000, [(n, 15, True, WHITE, PP_ALIGN.CENTER)], fill=c, anchor=MSO_ANCHOR.MIDDLE, margin=0, shape=MSO_SHAPE.OVAL)
-    tb(s, RX + 540000, yy - 40000, RW - 540000, 1250000, [(t, 13, True, NAVY), (b, 11, False, NAVY)], margin=0)
-    yy += 1400000
-
-# ------------------------------------------------------------------ 11: your portfolio in the correction (redesigned)
+# ------------------------------------------------------------------ 10 + 11: the November correction (client view)
 IC = json.load(open(sys.argv[4]))
 ICH = IC["holdings"]
 def ic_ret(f):
@@ -426,29 +403,71 @@ def ic_ret(f):
     return (ew / sw - 1) * 100
 def ic_one(key):
     return next(h["perf_eur"] for h in ICH if key in h["desc"])
-ic_eu = ic_ret(lambda h: h["asset_class"] == "Equities" and h["region"] in EUROPE)
-ic_rest = ic_ret(lambda h: h["asset_class"] == "Equities" and h["region"] not in EUROPE)
-ic_excom = ic_ret(lambda h: h["asset_class"] != "Commodities")
+def sgn(v, d=1):
+    return f"{v:+.{d}f}%".replace("-", "−")
+EQ = lambda h: h["asset_class"] == "Equities"
+c_us = ic_ret(lambda h: EQ(h) and h["region"] == "US")
+c_eu = ic_ret(lambda h: EQ(h) and h["region"] in ("Eurozone", "UK"))
+c_ch = ic_ret(lambda h: EQ(h) and h["region"] == "Switzerland")
+c_eq = ic_ret(EQ)
+c_ai = ic_ret(lambda h: h["theme"] == "AI")
+c_gold = ic_ret(lambda h: h["sub"] == "Gold (physical)")
+c_silver = ic_ret(lambda h: "XAG" in h["desc"])
+c_pe = ic_ret(lambda h: h["asset_class"] == "Private assets")
+c_euch = ic_ret(lambda h: EQ(h) and h["region"] in EUROPE)
+c_excom = ic_ret(lambda h: h["asset_class"] != "Commodities")
+c_total = ic_ret(lambda h: True)
+GOLD_MKT, SILVER_MKT = -11.45, -24.58           # market performance over the period, provided by the RM
+BLUE = RGBColor(0x1E, 0x6F, 0xB5); GREYBAR = RGBColor(0xC5, 0xCB, 0xD8)
 
-s = new_slide("Your portfolio in the correction",
-              "Your European equities were flat while global markets fell – because Europe holds far less technology than the US.")
-header(s, L, 2350000, 5300000, "23 Oct – 20 Nov: markets vs your equities")
-cmpd = {"NASDAQ 100": -9.4, "S&P 500": -6.4, "MSCI AC World": -5.8, "STOXX Europe 600": -0.2, "Swiss SPI": 1.1,
-        "Your European, Swiss & UK equities": ic_eu, "Your other equities": ic_rest}
-hbar(s, L, 2650000, 5300000, 3700000, cmpd,
-     colors=[RGBColor(0xC5, 0xCB, 0xD8)] * 5 + [MINT, SLATE], num_fmt='+0.0"%";-0.0"%"', size=10, minv=-13, maxv=3, gap=40)
-tb(s, L, 6450000, 5300000, 400000, [("Indices in local currency or USD; your holdings in EUR.", 9, False, GREY)], margin=0)
-RX = 6250000; RW = R - RX
-kw3 = (RW - 2 * 100000) // 3
-kpi(s, RX, 2350000, kw3, 900000, f"{ic_eu:+.1f}%".replace("-", "−"), "Your European equities", color=MINT)
-kpi(s, RX + kw3 + 100000, 2350000, kw3, 900000, f"{ic_excom:+.1f}%".replace("-", "−"), "Portfolio excl. commodities", color=MINT)
-kpi(s, RX + 2 * (kw3 + 100000), 2350000, kw3, 900000, pct(eq_sector.get("Information technology", 0)), "Tech share of your equities", color=SLATE)
-card(s, RX, 3450000, RW, 1700000, "Why Europe held up", [
-    "§The sell-off hit technology (−13.0%) and energy (−12.2%) hardest. Europe's market is built on banks, "
-    "insurers, health care and consumer goods, which held up far better."], accent=MINT, body_size=12.5)
-card(s, RX, 5300000, RW, 1650000, "What worked for you", [
-    f"§Insurers and Swisscom gained (Allianz {ic_one('ALLIANZ'):+.1f}%, Swisscom {ic_one('SWISSCOM'):+.1f}%), "
-    f"offsetting defence (Saab {ic_one('SAAB'):+.1f}%). The drag came from gold and metals, not equities.".replace("-", "−")], accent=SKY, body_size=12.5)
+# ---- slide 10
+s = new_slide("Why your portfolio held up",
+              "From the last Investment Committee (23 Oct) to 20 November, your holdings did better than their markets in almost every segment.")
+header(s, L, 2350000, 6100000, "23 Oct – 20 Nov: market vs your holdings")
+cats = ["US equities (S&P 500)", "European equities (Stoxx 600)", "Swiss equities (SPI)", "All equities (MSCI AC World)",
+        "Technology (Nasdaq 100) / your AI-linked", "Gold", "Silver", "Private equity"]
+mkt = [-6.4, -0.2, 1.1, -5.8, -9.4, GOLD_MKT, SILVER_MKT, None]
+you = [c_us, c_eu, c_ch, c_eq, c_ai, c_gold, c_silver, c_pe]
+hbar(s, L, 2600000, 6100000, 4250000, cats, series=[("Market", mkt), ("Your portfolio", you)],
+     series_colors=[GREYBAR, BLUE], legend_on=True, num_fmt='+0.0"%";-0.0"%"', size=9, gap=55, minv=-30, maxv=8)
+tb(s, L, 6870000, 6100000, 300000, [("Markets in local currency or USD; your holdings in EUR. Private equity: no listed benchmark.", 8.5, False, GREY)], margin=0)
+RX = 7000000; RW = R - RX
+header(s, RX, 2350000, RW, "What happened in markets")
+why = [("1", "Not earnings", "Q3 earnings grew 31.9%.", MINT),
+       ("2", "AI spending", "Big-tech capex +91% since January; Nvidia −33% from 6 Nov.", TIGER),
+       ("3", "Higher rates", "US 10-year at 5.13% in mid-Nov (4.95% on 27 Nov).", SLATE)]
+yy = 2700000
+for n, t, b, c in why:
+    tb(s, RX, yy, 380000, 380000, [(n, 14, True, WHITE, PP_ALIGN.CENTER)], fill=c, anchor=MSO_ANCHOR.MIDDLE, margin=0, shape=MSO_SHAPE.OVAL)
+    tb(s, RX + 480000, yy - 40000, RW - 480000, 1150000, [(t, 12, True, NAVY), (b, 10.5, False, NAVY)], margin=0)
+    yy += 1350000
+
+# ---- slide 11
+s = new_slide("What made your portfolio resilient",
+              "Not one region, but the overall structure: European and Swiss equities, private equity and little technology.")
+kw4 = (W - 3 * 120000) // 4
+kpi(s, L, 2350000, kw4, 900000, sgn(c_excom), "Portfolio excl. commodities", color=MINT)
+kpi(s, L + (kw4 + 120000), 2350000, kw4, 900000, sgn(c_euch), "European & Swiss equities", color=MINT)
+kpi(s, L + 2 * (kw4 + 120000), 2350000, kw4, 900000, sgn(c_pe), "Private equity", color=MINT)
+kpi(s, L + 3 * (kw4 + 120000), 2350000, kw4, 900000, pct(eq_sector.get("Information technology", 0)), "Tech share of your equities", color=SLATE)
+cw3 = (W - 2 * 150000) // 3; cy = 3450000; ch = 2250000
+card(s, L, cy, cw3, ch, f"European & Swiss equities ({pct(eq_eu_w)})", [
+    f"§Insurers and Swisscom gained – Allianz {sgn(ic_one('ALLIANZ'))}, Swisscom {sgn(ic_one('SWISSCOM'))}, Zurich {sgn(ic_one('ZURICH'))}. "
+    "Europe's market is built on banks, insurers, health care and consumer goods, which held up while technology fell 13%."],
+     accent=SKY, body_size=12)
+card(s, L + cw3 + 150000, cy, cw3, ch, f"Private equity ({pct(ac['Private assets'])})", [
+    f"§{sgn(c_pe)} over the period, adding stability to the portfolio. Valuations are updated quarterly, "
+    "so they do not yet reflect November's market moves; the gain comes from the stronger US dollar."],
+     accent=MAUVE, body_size=12)
+card(s, L + 2 * (cw3 + 150000), cy, cw3, ch, "Little technology", [
+    f"§Technology is only {pct(eq_sector.get('Information technology', 0))} of your equities. Your AI-linked holdings fell "
+    f"{abs(c_ai):.1f}%, against a 9.4% fall for the Nasdaq 100."],
+     accent=SLATE, body_size=12)
+tb(s, L, 5850000, W, 1000000, [
+    ("What weighed", 12, True, NAVY),
+    (f"Gold ({sgn(c_gold)}, market {sgn(GOLD_MKT, 2)}) and silver ({sgn(c_silver)}, market {sgn(SILVER_MKT, 2)}) – "
+     f"commodities explain why the total portfolio lost {sgn(c_total)} over the period.", 12, False, NAVY)],
+   fill=LIGHT, margin=90000)
 
 # ------------------------------------------------------------------ 12: house view now
 s = new_slide("Our house view after the correction",
