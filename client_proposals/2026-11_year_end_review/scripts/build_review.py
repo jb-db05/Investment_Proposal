@@ -418,8 +418,10 @@ c_us = ic_ret(lambda h: EQ(h) and h["region"] == "US")
 c_eu = ic_ret(lambda h: EQ(h) and h["region"] in ("Eurozone", "UK"))
 c_ch = ic_ret(lambda h: EQ(h) and h["region"] == "Switzerland")
 c_eq = ic_ret(EQ)
-# technology equities only (Equities section): iShares Digital Security ETF + SG China Next Winners certificate
-c_ai = ic_ret(lambda h: EQ(h) and h["sector"] == "Information technology")
+# technology equity exposure: iShares Digital Security ETF, SG China Next Winners certificate and the
+# SG Google-Microsoft-Amazon note (equity-linked); bonds and credit notes excluded
+TECH_EQ = lambda h: (EQ(h) and h["sector"] == "Information technology") or "GOOGL-MSFT-AMZN" in h["desc"]
+c_ai = ic_ret(TECH_EQ)
 c_gold = ic_ret(lambda h: h["sub"] == "Gold (physical)")
 c_silver = ic_ret(lambda h: "XAG" in h["desc"])
 c_pe = ic_ret(lambda h: h["asset_class"] == "Private assets")

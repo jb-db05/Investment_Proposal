@@ -11,7 +11,7 @@ SEG = [
     ("European equities", "Stoxx 600", -0.2, lambda h: EQ(h) and h["region"] in ("Eurozone", "UK")),
     ("Swiss equities", "SPI", 1.1, lambda h: EQ(h) and h["region"] == "Switzerland"),
     ("All equities", "MSCI AC World", -5.8, EQ),
-    ("Technology equities", "Nasdaq 100", -9.4, lambda h: EQ(h) and h["sector"] == "Information technology"),
+    ("Technology equities", "Nasdaq 100", -9.4, lambda h: (EQ(h) and h["sector"] == "Information technology") or "GOOGL-MSFT-AMZN" in h["desc"]),
     ("Gold", "Gold", -11.45, lambda h: h["sub"] == "Gold (physical)"),
     ("Silver", "Silver", -24.58, lambda h: "XAG" in h["desc"]),
     ("Private equity", "—", None, lambda h: h["asset_class"] == "Private assets"),
@@ -78,7 +78,7 @@ notes = [
     "Segment return = sum of current weights / sum of start weights − 1, where start weight = weight / (1 + perf). Same method as in the presentation.",
     "Market performance: index data from the Syz Research Forum (23 Nov 2026), in local currency or USD; gold and silver as provided by the RM.",
     "Region and sector are assigned by Syz at issuer / fund-mandate level (the custodian file has no sector field).",
-    "A holding can appear in more than one segment (e.g. 'All equities' and its region or sector). Only equity holdings are compared with equity indices.",
+    "A holding can appear in more than one segment (e.g. 'All equities' and its region or sector). Only equity holdings and equity-linked notes are compared with equity indices.",
     "Private equity: NAVs unchanged over the period (0% in local currency); the EUR gain reflects the USD move.",
 ]
 for j, t in enumerate(notes):
