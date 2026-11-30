@@ -422,7 +422,7 @@ BLUE = RGBColor(0x1E, 0x6F, 0xB5); GREYBAR = RGBColor(0xC5, 0xCB, 0xD8)
 
 # ---- slide 10
 s = new_slide("Why your portfolio held up",
-              "From the last Investment Committee (23 Oct) to 20 November, your holdings did better than their markets in almost every segment.")
+              "From 23 October to 20 November, your holdings did better than their markets in almost every segment.")
 header(s, L, 2350000, 6100000, "23 Oct – 20 Nov: market vs your holdings")
 cats = ["US equities (S&P 500)", "European equities (Stoxx 600)", "Swiss equities (SPI)", "All equities (MSCI AC World)",
         "Technology (Nasdaq 100) / your AI-linked", "Gold", "Silver", "Private equity"]
