@@ -242,7 +242,7 @@ for sh in cover.shapes:
     if sh.name == "Text Placeholder 5":
         tf = sh.text_frame
         lines = [f"Value-oriented EUR portfolio · EUR {TOTAL/1e6:.1f}m", "", "Prepared for our client", "",
-                 "Portfolio data as of 26 November 2026"]
+                 "Portfolio data as of 27 November 2026"]
         paras = tf.paragraphs
         for i, line in enumerate(lines):
             p = paras[i] if i < len(paras) else tf.add_paragraph()
@@ -256,6 +256,9 @@ for sh in cover.shapes:
 template_n = len(prs.slides)
 
 # ------------------------------------------------------------------ 2: executive summary
+gold_ytd = next(h["perf_eur"] for h in H if "GOLD KG" in h["desc"])
+_wm = [h["perf_eur"] for h in H if any(k in h["desc"] for k in ("CURRENT ACCOUNT IN XAG", "CURRENT ACCOUNT IN XPT", "PLATINUM ETF"))]
+wm_hi, wm_lo = max(_wm), min(_wm)
 s = new_slide("2026 at a glance",
               f"A modestly positive year ({EST_YTD:+.1f}%), built on European value stocks and private equity – and a portfolio that held up well in the November correction.")
 kw = (W - 3 * 120000) // 4
@@ -270,7 +273,7 @@ card(s, L, y, cw, h, "Your portfolio", [
     f"Private assets {pct(ac['Private assets'])}; fixed income {pct(ac['Fixed income'])}"], accent=SKY, body_size=12.5)
 card(s, L + cw + 150000, y, cw, h, "What drove 2026", [
     f"Private equity (+{contrib.get('Private assets',0):.1f} pts) and equities (+{contrib.get('Equities',0):.1f} pts) carried the year",
-    f"Commodities cost {contrib.get('Commodities',0):.1f} pts: gold −12%, silver and platinum −31% to −39%",
+    f"Commodities cost {contrib.get('Commodities',0):.1f} pts: gold {gold_ytd:.0f}%, silver and platinum {wm_hi:.0f}% to {wm_lo:.0f}%".replace("-", "−"),
     "Low exposure to AI and tech limited the damage of the sell-off"], accent=MINT, body_size=12.5)
 card(s, L + 2 * (cw + 150000), y, cw, h, "Looking to 2027", [
     "The relay: the energy shock fades in H1, AI investment takes over in H2",
@@ -301,8 +304,8 @@ cs = {"Physical gold": gold_phys, "Gold miners": gold_miners, "Other metals & co
 donut(s, 6300000, 3620000, 1650000, 1650000, cs, [GOLD, ORANGE, SLATE])
 legend(s, 6300000, 5400000, 3700000, cs, [GOLD, ORANGE, SLATE])
 tb(s, 6300000, 6250000, 3700000, 700000, [(
-    "Silver: half is held in a DCI maturing 27 Nov (strike USD 58), the other half was rolled on 26 Nov "
-    "into a new DCI (16% p.a., strike USD 47.707, 29 Jan 2027).", 9, False, NAVY)], margin=0)
+    "Silver: the DCI maturing on 27 Nov was renewed for two months on half of the position "
+    "(16% p.a., strike USD 47.707, to 29 Jan 2027); the other half is held in the silver account.", 9, False, NAVY)], margin=0)
 source(s, "Source: client portfolio statement, 26 Nov 2026; weights as reported by the custodian. Classification of the six listed securities as commodities per client instruction.")
 
 # ------------------------------------------------------------------ 5: region & currency
@@ -395,6 +398,11 @@ source(s, "Source: client portfolio statement (26 Nov 2026), time-weighted perfo
 divider("The November correction", "What happened in the last days – and why your portfolio held up")
 
 # ------------------------------------------------------------------ 10 + 11: the November correction (client view)
+# Frozen: these two slides keep the figures approved on 30 Nov (26 Nov statement + 23 Oct-22 Nov statement).
+_A26 = json.load(open(sys.argv[5]))
+_eu26 = sum(h["weight"] for h in _A26["holdings"] if h["asset_class"] == "Equities" and h["region"] in EUROPE)
+_pa26 = _A26["asset_class"]["Private assets"]
+_it26 = _A26["eq_sector"].get("Information technology", 0)
 IC = json.load(open(sys.argv[4]))
 ICH = IC["holdings"]
 def ic_ret(f):
@@ -451,16 +459,16 @@ kpi(s, L + (kw4 + 120000), 2350000, kw4, 900000, sgn(c_euch), "European & Swiss 
 kpi(s, L + 2 * (kw4 + 120000), 2350000, kw4, 900000, sgn(c_pe), "Private equity", color=MINT)
 kpi(s, L + 3 * (kw4 + 120000), 2350000, kw4, 900000, sgn(c_total, 2), "Total portfolio", color=TIGER)
 cw3 = (W - 2 * 150000) // 3; cy = 3450000; ch = 2250000
-card(s, L, cy, cw3, ch, f"European & Swiss equities ({pct(eq_eu_w)})", [
+card(s, L, cy, cw3, ch, f"European & Swiss equities ({pct(_eu26)})", [
     f"§Insurers and Swisscom gained – Allianz {sgn(ic_one('ALLIANZ'))}, Swisscom {sgn(ic_one('SWISSCOM'))}, Zurich {sgn(ic_one('ZURICH'))}. "
     "Europe's market is built on banks, insurers, health care and consumer goods, which held up while technology fell 13%."],
      accent=SKY, body_size=12)
-card(s, L + cw3 + 150000, cy, cw3, ch, f"Private equity ({pct(ac['Private assets'])})", [
+card(s, L + cw3 + 150000, cy, cw3, ch, f"Private equity ({pct(_pa26)})", [
     f"§{sgn(c_pe)} over the period, adding stability to the portfolio. Valuations are updated quarterly, "
     "so they do not yet reflect November's market moves; the gain comes from the stronger US dollar."],
      accent=MAUVE, body_size=12)
 card(s, L + 2 * (cw3 + 150000), cy, cw3, ch, "Little technology", [
-    f"§Technology is only {pct(eq_sector.get('Information technology', 0))} of your equities. Your AI-linked holdings fell "
+    f"§Technology is only {pct(_it26)} of your equities. Your AI-linked holdings fell "
     f"{abs(c_ai):.1f}%, against a 9.4% fall for the Nasdaq 100."],
      accent=SLATE, body_size=12)
 tb(s, L, 5850000, W, 1000000, [
@@ -468,33 +476,6 @@ tb(s, L, 5850000, W, 1000000, [
     (f"Gold ({sgn(c_gold)}, market {sgn(GOLD_MKT, 2)}) and silver ({sgn(c_silver)}, market {sgn(SILVER_MKT, 2)}) – "
      "commodities explain most of the decline of the total portfolio over the period.", 12, False, NAVY)],
    fill=LIGHT, margin=90000)
-
-# ------------------------------------------------------------------ 12: house view now
-s = new_slide("Our house view after the correction",
-              "November Investment Committee: valuations upgraded to positive, equity exposure kept neutral, gold still overweight.")
-rows = [["Pillar", "Stance", "Why"],
-        ["Valuations", "Positive ↑", "S&P 500 16.5x (22x a year ago); Europe 13.5x, Japan 13.7x at or below averages"],
-        ["Earnings growth", "Positive", "2026 EPS +34.8% US, +24.1% Europe; 2027 still revised up"],
-        ["Macro", "Neutral", "Cycle intact but cooling; energy prices start to bite outside the US"],
-        ["Market factors", "Neutral ↓", "Trend and technicals turned negative in US and Europe"],
-        ["Liquidity", "Moderately negative ↓", "Policy and financial conditions neutral to mildly restrictive"]]
-def hcol(ri, ci, v):
-    if ci != 1: return None
-    return MINT if v.startswith("Positive") else (TIGER if "negative" in v else SLATE)
-table(s, L, 2350000, 5900000, [1.4, 1.5, 4.0], rows, size=9.5, row_h=430000, colors=hcol)
-card(s, 6750000, 2350000, 3276000, 4500000, "Allocation stance", [
-    "Equities: neutral – strong earnings vs higher real yields and credit stress",
-    "Government bonds 1–10y: upgraded to neutral",
-    "Corporates: neutral, prefer short maturities",
-    "Commodities: downgraded to neutral (energy and industrial metals weaker)",
-    "Gold: overweight – our preferred hedge against currency debasement",
-    "USD: positive short term, weaker over the medium term"], accent=ORANGE, body_size=11)
-tb(s, L, 5100000, 5900000, 1750000, [
-    ("For your portfolio", 11, True, NAVY),
-    ("Our research confirms the profile you chose: value and Europe were rewarded, gold stays a core holding, "
-     "and the cautious view on industrial metals and energy matches your preferences. No changes are proposed in this review.", 10, False, NAVY)],
-   fill=LIGHT, margin=90000)
-source(s, "Source: Syz Investment Conclusions – Summary, November 2026 (five asset-allocation pillars and investment views).")
 
 # ------------------------------------------------------------------ 13: divider
 divider("Outlook 2027", "Macro scenario and investment themes")
