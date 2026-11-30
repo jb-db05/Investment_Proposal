@@ -418,7 +418,8 @@ c_us = ic_ret(lambda h: EQ(h) and h["region"] == "US")
 c_eu = ic_ret(lambda h: EQ(h) and h["region"] in ("Eurozone", "UK"))
 c_ch = ic_ret(lambda h: EQ(h) and h["region"] == "Switzerland")
 c_eq = ic_ret(EQ)
-c_ai = ic_ret(lambda h: h["theme"] == "AI")
+# technology equities only (Equities section): iShares Digital Security ETF + SG China Next Winners certificate
+c_ai = ic_ret(lambda h: EQ(h) and h["sector"] == "Information technology")
 c_gold = ic_ret(lambda h: h["sub"] == "Gold (physical)")
 c_silver = ic_ret(lambda h: "XAG" in h["desc"])
 c_pe = ic_ret(lambda h: h["asset_class"] == "Private assets")
@@ -433,7 +434,7 @@ s = new_slide("Why your portfolio held up",
               "From 23 October to 20 November, your holdings did better than their markets in almost every segment.")
 header(s, L, 2350000, 6100000, "23 Oct – 20 Nov: market vs your holdings")
 cats = ["US equities (S&P 500)", "European equities (Stoxx 600)", "Swiss equities (SPI)", "All equities (MSCI AC World)",
-        "Technology (Nasdaq 100) / your AI-linked", "Gold", "Silver", "Private equity"]
+        "Technology equities (Nasdaq 100)", "Gold", "Silver", "Private equity"]
 mkt = [-6.4, -0.2, 1.1, -5.8, -9.4, GOLD_MKT, SILVER_MKT, None]
 you = [c_us, c_eu, c_ch, c_eq, c_ai, c_gold, c_silver, c_pe]
 hbar(s, L, 2600000, 6100000, 4250000, cats, series=[("Market", mkt), ("Your portfolio", you)],
@@ -468,7 +469,7 @@ card(s, L + cw3 + 150000, cy, cw3, ch, f"Private equity ({pct(_pa26)})", [
     "so they do not yet reflect November's market moves; the gain comes from the stronger US dollar."],
      accent=MAUVE, body_size=12)
 card(s, L + 2 * (cw3 + 150000), cy, cw3, ch, "Little technology", [
-    f"§Technology is only {pct(_it26)} of your equities. Your AI-linked holdings fell "
+    f"§Technology is only {pct(_it26)} of your equities. Your technology equities fell "
     f"{abs(c_ai):.1f}%, against a 9.4% fall for the Nasdaq 100."],
      accent=SLATE, body_size=12)
 tb(s, L, 5850000, W, 1000000, [
