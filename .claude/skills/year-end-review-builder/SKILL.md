@@ -9,6 +9,15 @@ Turns a client's custodian export into a 13-slide review deck that the RM can pr
 It was built and approved on a real client in Nov 2026 (`clients/example_value_client.json`); every
 rule below comes from that RM's review and must be kept.
 
+## Quick mode (default for RMs)
+
+The RM should only have to attach files. When a portfolio Excel arrives: run the analysis straight away, then ask
+in ONE short message for (a) style/preferences, (b) holdings to reclassify, (c) the client's professional sector,
+(d) the key message – proposing defaults from `clients/example_value_client.json` and a suggested message based on
+the numbers. "Default" or no answer = use the example settings and say so. Then deliver the deck + spreadsheet.
+When a new outlook/research file arrives: rebuild the outlook JSON from it, summarise the changes, use it for the
+rest of the conversation, and offer an updated package.
+
 ## Inputs to collect (ask for anything missing – never guess)
 
 1. **Portfolio statement** (.xlsx, custodian layout: section headers in column A, one row per holding, columns
