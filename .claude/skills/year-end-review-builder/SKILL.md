@@ -106,4 +106,5 @@ references/outlook_2027H1.json   house outlook content for the three outlook sli
 references/texts_guide.md        client email + speech guidance and approved examples
 clients/example_value_client.json  approved worked example (incl. market-event config)
 ```
-The template is `investment-proposal-builder/assets/template.pptx` (override with `--template`).
+The template is `assets/template.pptx` when the skill is packaged on its own, otherwise the repository's
+`investment-proposal-builder/assets/template.pptx` (override with `--template`).

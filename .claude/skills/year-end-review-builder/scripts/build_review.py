@@ -22,11 +22,14 @@ from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION, XL_TICK_LABEL_POSITION
 
 SKILL = Path(__file__).resolve().parents[1]
-REPO = Path(__file__).resolve().parents[4]
+_parents = Path(__file__).resolve().parents
+_candidates = [SKILL / "assets" / "template.pptx"] + \
+    ([_parents[4] / "investment-proposal-builder" / "assets" / "template.pptx"] if len(_parents) > 4 else [])
+DEFAULT_TEMPLATE = next((c for c in _candidates if c.exists()), _candidates[0])
 ap = argparse.ArgumentParser()
 ap.add_argument("--analysis", required=True); ap.add_argument("--profile", required=True)
 ap.add_argument("-o", "--output", required=True)
-ap.add_argument("--template", default=str(REPO / "investment-proposal-builder" / "assets" / "template.pptx"))
+ap.add_argument("--template", default=str(DEFAULT_TEMPLATE))
 ap.add_argument("--outlook", default=None)
 ARGS = ap.parse_args()
 A = json.load(open(ARGS.analysis, encoding="utf-8"))
