@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Parse a custodian portfolio export into analysis.json for the year-end review.
+
+Usage:
+  analyse_portfolio.py <statement.xlsx> --profile <client.json> [-o analysis.json] [--allow-unclassified]
+
+- Asset class comes from the statement's own section headers, except holdings the client
+  asks to treat as commodities (profile "commodity_overrides": description substrings).
+- Region / sector / theme / short name come from references/classification.csv
+  (match by ISIN first, then by description substring). Unmatched holdings are listed
+  and the script stops, unless --allow-unclassified: add them to the CSV instead of guessing.
+"""
+import argparse, csv, json, sys
+from collections import defaultdict
+from pathlib import Path
+import openpyxl
+
+SKILL = Path(__file__).resolve().parents[1]
+SECTIONS = {
+    "Cash": "Cash & money market", "Short-term instruments": "Cash & money market", "Bonds": "Fixed income",
+    "Equities": "Equities", "Structured products": "Structured products", "Hedge Funds": "Hedge funds",
+    "Private Assets": "Private assets", "Gold and other commodities": "Commodities", "Other investments": "Digital assets",
+}
+CASH_REGION = {"CHF": "Switzerland", "EUR": "Eurozone", "GBP": "UK", "USD": "US"}
+COL = {  # normalised header -> key
+    "lastoperationdate": "last_op", "isincode": "isin", "description": "desc", "currency": "ccy",
+    "valuation+accr.interest(eur)": "value_eur", "weight(%)": "weight",
+    "twperf.(eur,%)": "perf_eur", "twperf.(qc,%)": "perf_qc",
+}
+norm = lambda s: "".join(str(s).lower().split())
+
+
+def load_classification(path):
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
+    return [r for r in rows if (r.get("match") or r.get("isin"))]
+
+
+def classify(table, isin, desc):
+    for r in table:
+        if r.get("isin") and isin and r["isin"].strip() == isin:
+            return r
+    for r in table:
+        if r.get("match") and r["match"].strip().upper() in desc.upper():
+            return r
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("statement"); ap.add_argument("--profile", required=True)
+    ap.add_argument("-o", "--output", default="analysis.json")
+    ap.add_argument("--classification", default=str(SKILL / "references" / "classification.csv"))
+    ap.add_argument("--allow-unclassified", action="store_true")
+    a = ap.parse_args()
+    profile = json.load(open(a.profile, encoding="utf-8"))
+    overrides = [s.upper() for s in profile.get("commodity_overrides", [])]
+    table = load_classification(a.classification)
+
+    rows = list(openpyxl.load_workbook(a.statement, data_only=True).active.iter_rows(values_only=True))
+    hdr_i = next(i for i, r in enumerate(rows) if any(norm(c) == "lastoperationdate" for c in r if c))
+    idx = {COL[norm(c)]: j for j, c in enumerate(rows[hdr_i]) if c and norm(c) in COL}
+    missing = [k for k in COL.values() if k not in idx]
+    if missing:
+        sys.exit(f"Statement is missing columns: {missing}")
+
+    cur, out, unclassified = None, [], []
+    for r in rows[hdr_i + 1:]:
+        if r[0] in SECTIONS:
+            cur = r[0]; continue
+        desc = r[idx["desc"]]
+        if not desc or cur is None:
+            continue
+        w = r[idx["weight"]] or 0
+        if not isinstance(w, (int, float)) or w <= 0:
+            continue                      # zero-weight lines (e.g. uncalled commitments) are excluded
+        desc = str(desc); ccy = r[idx["ccy"]]; isin = r[idx["isin"]]
+        ac = SECTIONS[cur]
+        if any(k in desc.upper() for k in overrides):
+            ac = "Commodities"
+        is_account = desc.startswith(("CURRENT ACCOUNT", "INCOME TO BE"))
+        c = classify(table, isin, desc)
+        sub, short = "", (c or {}).get("short_name") or ""
+        if ac == "Commodities":
+            region, sector, theme = "Commodities (no region)", "Commodities", ""
+            sub = (c or {}).get("commodity_sub") or (
+                "Gold (physical)" if any(k in desc.upper() for k in ("GOLD KG", "KRUGERRAND", "GOLD BAR", "GOLD COIN"))
+                else "Gold miners" if "GOLD MINERS" in desc.upper() else "Other metals & commodities")
+        elif cur == "Cash":
+            region, sector, theme = CASH_REGION.get(ccy, "Other"), "Cash", ""
+        elif cur == "Short-term instruments" and "FID." in desc.upper():
+            region, sector, theme = CASH_REGION.get(ccy, "Other"), "Money market", ""
+        elif c:
+            region, sector, theme = c["region"], c["sector"], c.get("theme") or ""
+        else:
+            unclassified.append((isin, desc, cur)); region, sector, theme = "Global", "Other", ""
+        out.append(dict(section=cur, asset_class=ac, sub=sub, isin=isin, desc=desc, short_name=short, ccy=ccy,
+                        value_eur=r[idx["value_eur"]] or 0, weight=w, perf_eur=r[idx["perf_eur"]], perf_qc=r[idx["perf_qc"]],
+                        region=region, sector=sector, theme=theme,
+                        last_op=str(r[idx["last_op"]])[:10] if r[idx["last_op"]] else None, is_account=is_account))
+
+    if unclassified:
+        print("UNCLASSIFIED holdings – add them to references/classification.csv (region, sector, theme):")
+        for u in unclassified: print("  ", u)
+        if not a.allow_unclassified:
+            sys.exit(2)
+
+    def agg(key, filt=lambda o: True, normed=False):
+        d = defaultdict(float)
+        for o in out:
+            if filt(o): d[o[key]] += o["weight"]
+        s = sum(d.values())
+        if normed and s: d = {k: v / s * 100 for k, v in d.items()}
+        return dict(sorted(d.items(), key=lambda x: -x[1]))
+
+    perf = [o for o in out if (not o["is_account"] or o["ccy"] in ("XAG", "XPT"))
+            and o["section"] != "Short-term instruments" and o["perf_eur"] is not None and o["value_eur"] > 1000]
+    perf.sort(key=lambda o: -o["perf_eur"])
+    res = dict(total_eur=sum(o["value_eur"] for o in out), n=len(out), holdings=out,
+               asset_class=agg("asset_class"), commodity_sub=agg("sub", lambda o: o["asset_class"] == "Commodities"),
+               region=agg("region"), ccy=agg("ccy"),
+               eq_sector=agg("sector", lambda o: o["asset_class"] == "Equities", True),
+               eq_region=agg("region", lambda o: o["asset_class"] == "Equities", True),
+               theme=agg("theme", lambda o: o["theme"]),
+               perf_sorted=[(o["desc"], o["asset_class"], o["weight"], o["perf_eur"], o["perf_qc"], o["last_op"]) for o in perf])
+    json.dump(res, open(a.output, "w"), indent=1, default=str)
+
+    print(f"positions {res['n']}  total EUR {res['total_eur']:,.0f}  weight sum {sum(o['weight'] for o in out):.2f}")
+    for k in ("asset_class", "commodity_sub", "region", "ccy", "eq_sector", "eq_region", "theme"):
+        print(f"{k:14s}", {x: round(y, 2) for x, y in res[k].items()})
+    print("TOP 5   ", [(o["desc"][:28], round(o["perf_eur"], 1)) for o in perf[:5]])
+    print("BOTTOM 5", [(o["desc"][:28], round(o["perf_eur"], 1)) for o in perf[-5:]])
+    print("saved", a.output)
+
+
+if __name__ == "__main__":
+    main()

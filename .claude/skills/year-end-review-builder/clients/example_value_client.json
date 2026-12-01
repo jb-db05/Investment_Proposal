@@ -1,0 +1,87 @@
+{
+  "_about": "Worked example: the value-oriented EUR client reviewed in Nov 2026 (approved by the RM). Copy this file for a new client and rewrite every text field after reading the analysis output. {placeholders} are filled by build_review.py – see SKILL.md for the list.",
+
+  "cover": {
+    "title": "Year-End\u000bPortfolio Review 2026",
+    "tagline": "Value-oriented EUR portfolio · EUR {total_m}m",
+    "prepared_for": "Prepared for our client",
+    "date_line": "Portfolio data as of 27 November 2026"
+  },
+  "outlook_file": "outlook_2027H1.json",
+
+  "client_profile": {
+    "style": "value approach",
+    "ai_appetite": "low – not interested in investing a lot in AI",
+    "likes": ["gold"],
+    "ok_to_sell": ["silver, platinum and other metal commodities"],
+    "energy_not_diversifier": true,
+    "notes": "Works in the energy sector, so energy is never presented as a diversifier."
+  },
+
+  "commodity_overrides": ["CURRENT ACCOUNT IN XAG", "CURRENT ACCOUNT IN XPT", "BRGF WORLD MINING",
+                          "VANECK GOLD MINERS", "M&R EARTHS", "DCI-XAGUSD"],
+  "commodity_override_labels": "silver and platinum accounts, BGF World Mining, VanEck Gold Miners, M&R Earths ETF and the DCI XAG-USD notes",
+
+  "theme_tiles": [["Defence", "Defence", "SLATE"], ["AI", "AI / mega-cap tech", "TIGER"], ["Energy", "Energy", "MINT"]],
+
+  "text": {
+    "glance_subtitle": "A modestly positive year ({est_ytd}), built on European value stocks and private equity – and a portfolio that held up well in the November correction.",
+    "glance_kpis": [["{total_eur}", "Portfolio value", "TIGER"], ["{gold_pct}", "Gold, % of total portfolio", "TIGER"],
+                    ["{est_ytd}", "Estimated YTD return (EUR)", "MINT"], ["{eu_eq_ytd}", "European & Swiss equities YTD", "MINT"]],
+    "your_portfolio": ["Equities {eq_pct}, two-thirds in Europe & Switzerland, tilted to insurers, banks, defence and Swiss defensives",
+                       "Commodities {com_pct}, mostly physical gold ({gold_phys_pct})",
+                       "Private assets {pa_pct}; fixed income {fi_pct}"],
+    "what_drove": ["Private equity ({contrib_pa} pts) and equities ({contrib_eq} pts) carried the year",
+                   "Commodities cost {contrib_com} pts: gold {gold_ytd}, silver and platinum {white_metals_range}",
+                   "Low exposure to AI and tech limited the damage of the sell-off"],
+    "commodity_note": "Silver: the DCI maturing on 27 Nov was renewed for two months on half of the position (16% p.a., strike USD 47.707, to 29 Jan 2027); the other half is held in the silver account.",
+    "region_subtitle": "Your equities are anchored in Europe and Switzerland – the region that held up best in this year's AI-led correction.",
+    "region_notes": ["Europe, Switzerland and the UK make up {eu_eq_share} of your equities; US equities are only {us_eq_share}, mostly Berkshire Hathaway.",
+                     "USD is {usd_pct} of assets, largely through the private-asset funds."],
+    "sector_subtitle": "A value profile: financials and industrials dominate, technology is small and energy is almost absent.",
+    "exposure_notes": ["Financials: Allianz, Zurich, Hannover Re, Berkshire, Lloyds – the backbone of the value tilt",
+                       "Defence: Airbus, BAE, Dassault, Leonardo, Saab and two defence funds – a 2026 winner overall",
+                       "AI: limited to the Meta/Amazon bonds, two tech notes, the Digital Security ETF and China Next Winners – in line with your preference",
+                       "Energy: only the PKN Orlen bond; given your career in energy, we do not count it as a diversifier"],
+    "results_subtitle": "Estimated YTD return of about {est_ytd} in EUR: private equity and European equities more than offset the fall in gold and metals.",
+    "results_box": ["Within equities", "European, Swiss & UK stocks {eu_eq_ytd} vs {rest_eq_ytd} for the rest of the equity sleeve."],
+    "best_worst_subtitle": "Private equity, Swiss defensives, insurers and European defence led; silver, platinum, rare earths and China tech lagged."
+  },
+
+  "conviction_notes": {
+    "3": "Low tech exposure limits sensitivity to yields",
+    "5": "AI-linked holdings only {ai_pct}, by choice",
+    "9": "Swiss defensives, insurers, EU mid caps fit; no energy for you"
+  },
+  "conviction_highlight": [2, 3, 5, 7, 9],
+
+  "market_event": {
+    "enabled": false,
+    "_about": "Optional 'market event' module (e.g. the Nov 2026 correction). Off by default. Needs a second statement covering the event window (analysed with analyse_portfolio.py) and market returns for the same window from a reliable source (Bloomberg / FactSet).",
+    "statement_analysis": "analysis_event.json",
+    "divider": ["The November correction", "What happened in the last days – and why your portfolio held up"],
+    "window_label": "23 Oct – 20 Nov",
+    "chart_title": "Why your portfolio held up",
+    "chart_subtitle": "From 23 October to 20 November, your holdings did better than their markets in almost every segment.",
+    "pairs": [
+      ["US equities (S&P 500)", -6.4, "us_eq"], ["European equities (Stoxx 600)", -0.2, "eu_eq"], ["Swiss equities (SPI)", 1.1, "ch_eq"],
+      ["All equities (MSCI AC World)", -5.8, "all_eq"], ["Technology equities (Nasdaq 100)", -9.4, "tech_eq"],
+      ["Gold", -11.45, "gold"], ["Silver", -24.58, "silver"], ["Private equity", null, "pe"]
+    ],
+    "chart_note": "Markets in local currency or USD; your holdings in EUR. Private equity: no listed benchmark.",
+    "reasons_title": "What happened in markets",
+    "reasons": [["Not earnings", "Q3 earnings grew 31.9%.", "MINT"],
+                ["AI spending", "Big-tech capex +91% since January; Nvidia −33% from 6 Nov.", "TIGER"],
+                ["Higher rates", "US 10-year at 5.13% in mid-Nov (4.95% on 27 Nov).", "SLATE"]],
+    "resilience_title": "What made your portfolio resilient",
+    "resilience_subtitle": "Not one region, but the overall structure: European and Swiss equities, private equity and little technology.",
+    "resilience_kpis": [["{ev_ex_commodities}", "Portfolio excl. commodities", "MINT"], ["{ev_eu_ch_eq}", "European & Swiss equities", "MINT"],
+                        ["{ev_pe}", "Private equity", "MINT"], ["{ev_total2}", "Total portfolio", "TIGER"]],
+    "resilience_cards": [
+      ["European & Swiss equities ({eu_eq_w})", "Insurers and Swisscom gained – Allianz {ev:ALLIANZ}, Swisscom {ev:SWISSCOM}, Zurich {ev:ZURICH}. Europe's market is built on banks, insurers, health care and consumer goods, which held up while technology fell 13%.", "SKY"],
+      ["Private equity ({pa_pct})", "{ev_pe} over the period, adding stability to the portfolio. Valuations are updated quarterly, so they do not yet reflect November's market moves; the gain comes from the stronger US dollar.", "MAUVE"],
+      ["Little technology", "Technology is only {it_eq_pct} of your equities. Your technology equities fell {ev_tech_eq_abs}, against a 9.4% fall for the Nasdaq 100.", "SLATE"]
+    ],
+    "weighed": ["What weighed", "Gold ({ev_gold}, market −11.45%) and silver ({ev_silver}, market −24.58%) – commodities explain most of the decline of the total portfolio over the period."]
+  }
+}

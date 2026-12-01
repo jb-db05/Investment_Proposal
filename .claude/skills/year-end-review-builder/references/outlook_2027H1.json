@@ -1,0 +1,81 @@
+{
+  "_about": "House-view content for the three outlook slides. Source: Syz Market Outlook 2027-H1 ('The relay cycle'). Replace this file (or add a new one and point the client profile's 'outlook_file' to it) when a new outlook is published. Client notes in 'convictions' use {placeholders} filled from the portfolio analysis (see SKILL.md).",
+  "divider": {"title": "Outlook 2027", "subtitle": "Macro scenario and investment themes"},
+  "looking_ahead": [
+    "The relay: the energy shock fades in H1, AI investment takes over in H2",
+    "Inflation peaks, the hiking cycle ends; bonds become diversifiers again",
+    "Gold remains the core hedge; value leads growth"
+  ],
+  "macro": {
+    "title": "2027 macro: the relay cycle",
+    "subtitle": "From oil shock to AI capex – and the bond market as referee. The energy shock fades in H1, AI investment takes over in H2.",
+    "cards": [
+      {"title": "Growth: extended, dip first", "lines": [
+        "Moderation in H1 as high prices weigh on demand",
+        "Re-acceleration in H2 as energy normalises, carried by AI capex and fiscal support outside the US",
+        "IMF: world growth 3.1% in 2026, 3.3% in 2027"]},
+      {"title": "Inflation peaks, hikes end", "lines": [
+        "US CPI 3.7% today, 2.0–2.5% by end-2027",
+        "Fed: one hike in December, a last one in Q1, then a cut in H2",
+        "'3% is the new 2%': a higher inflation floor than in the 2010s"]},
+      {"title": "Bonds are the referee", "lines": [
+        "US 10-year close to 5%, equity risk premium near zero",
+        "Risk of a 10–15% correction, not a bear market",
+        "Year 3 of the presidential cycle: positive but below-average returns, stronger H2"]}
+    ],
+    "scenarios_header": "2027 scenarios – Syz macro cycle clock",
+    "scenarios": [
+      ["Moderation (base case) 45%", "Growth slows in H1, re-accelerates in H2; gold up, USD down"],
+      ["Overheating 25%", "Inflation spirals, aggressive tightening; value, banks, commodities work"],
+      ["Slowdown 20%", "Consumption or AI capex falters; long sovereigns, quality, Switzerland, CHF protect"],
+      ["Stagflationary trap 10%", "New energy or trade shock; gold, trend-following, linkers work"]
+    ]
+  },
+  "convictions": {
+    "title": "Our ten convictions for 2027 – and your portfolio",
+    "subtitle": "The year will likely reward discipline more than boldness, and diversification more than concentration.",
+    "rows": [
+      ["1  The cycle is extended, with a dip first", "H1 moderation, H2 re-acceleration; base case 45%", "Stay invested; expect a bumpier first half"],
+      ["2  Inflation peaks, the hiking cycle ends", "US CPI 2.0–2.5% by end-2027; next Fed move a cut", "Supportive for bonds and value stocks"],
+      ["3  The bond market is the referee", "Long yields, not policy rates, cap valuations", "Technology is {it_eq_pct} of your equities"],
+      ["4  Year 3 of the presidential cycle", "A tailwind, not a forecast; stronger H2", "Positive but more modest return expectations"],
+      ["5  AI: from who builds to who pays", "Rotation within AI towards scarce capacity", "AI-linked holdings are {ai_pct} of the portfolio"],
+      ["6  Bonds become diversifiers again", "Lock in 5–10y yields; longer bonds on spikes", "Fixed income is {fi_pct} of the portfolio"],
+      ["7  Gold remains the core hedge", "22% correction from January's record = entry point", "Gold is {gold_pct} of the portfolio"],
+      ["8  Do not chase the dollar", "Unwind USD strength; CHF the strongest fiat currency", "USD {usd_pct}, CHF {chf_pct} of assets"],
+      ["9  Tilts, not bets, less concentration", "US, Switzerland, Japan; European mid caps; sector barbell", "Equities: {eu_eq_share} in Europe & Switzerland, {us_eq_share} in the US"],
+      ["10 Add convexity, be selective in credit", "Trend-following, macro, options; non-tech IG", "Hedge funds are {hf_pct} of the portfolio"]
+    ]
+  },
+  "positioning": {
+    "title": "2027 positioning: direction of travel",
+    "subtitle": "Stay invested, but rebalance away from index concentration: from cash into quality bonds and quality equities, using pullbacks.",
+    "asset_classes": [
+      ["Global equities", "Moderate overweight (on pullbacks)"],
+      ["Government bonds 1–10y", "Neutral, staged"],
+      ["Long-dated government bonds", "Tactical only"],
+      ["Inflation-linked bonds", "Overweight"],
+      ["Investment-grade credit", "Neutral – prefer non-tech"],
+      ["High yield", "Neutral – selective BB"],
+      ["Cash", "Underweight, progressively"],
+      ["Gold", "Overweight"],
+      ["Hedge funds (macro, trend)", "Neutral / overweight"],
+      ["Private markets", "Overweight (selective)"],
+      ["Digital assets", "Small strategic allocation"],
+      ["US dollar", "Unwind tactical overweight"]
+    ],
+    "regions": [
+      ["United States", "Overweight", "+16.2% / 17.9x"],
+      ["Switzerland", "Overweight", "+11.5% / 18.3x"],
+      ["Japan", "Overweight", "+15.0% / 14.1x"],
+      ["Europe ex-UK", "Neutral (mid caps)", "+8.3% / 13.8x"],
+      ["United Kingdom", "Neutral", "+3.6% / 12.0x"],
+      ["EM ex-China", "Neutral", "+27.5% / 8.3x"],
+      ["China / HK", "Underweight", "+13.8% / 9.4x"]
+    ],
+    "styles_card": {"title": "Styles & sectors", "lines": [
+      "Value over growth, large over small – except European mid caps",
+      "Growth leg: IT, Industrials, Health Care; hedge leg: Energy, Financials",
+      "European financials report record margins; insurers offer pricing power"]}
+  }
+}

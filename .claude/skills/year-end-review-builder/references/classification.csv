@@ -1,0 +1,59 @@
+match,isin,region,sector,theme,commodity_sub,short_name,note
+COA KONA,,Global,Private equity,,,CoA Kona III (PE),more specific than KONA
+SYZ AM(CH) 1 LIQUID,,US,Money market,,,,
+GOLDMAN FLR,,US,Financials,,,,
+GOLDMAN SACHS JAN33,,US,Financials,,,,
+VONOVIA,,Eurozone,Real estate,,,,
+TEVA,,EM,Health care,,,,
+PHILIP MORRIS,,US,Consumer staples,,,,
+META PLATFORMS,,US,Communication services,AI,,Meta 4.6% 2032,
+AMAZON DEC32,,US,Consumer discretionary,AI,,Amazon 4.7% 2032,
+PKN ORLEN,,EM,Energy,Energy,,,
+BNY MELLON S/D,,Global,Diversified credit,,,,
+STORM II,,Global,Diversified credit,,,,
+SYZ EM BONDS,,EM,Diversified credit,,,,
+AIRBUS,,Eurozone,Industrials,Defence,,Airbus,
+ALLIANZ,,Eurozone,Financials,,,Allianz,
+BAE SYSTEMS,,UK,Industrials,Defence,,BAE Systems,
+BERKSHIRE,,US,Financials,,,Berkshire Hathaway B,
+DASSAULT AVIATION,,Eurozone,Industrials,Defence,,Dassault Aviation,
+DECALIA AEGIS,,Global,Industrials,Defence,,Decalia Aegis Defense,
+FTGF CB INF VAL,,Global,Utilities,,,FTGF ClearBridge Infra Value,
+G SACHS US SMALL,,US,Diversified,,,GS US Small Cap Core,
+GOLDMAN EU HIGH DIV,,Eurozone,Diversified,,,GS Europe High Dividend,
+HANNOVER,,Eurozone,Financials,,,Hannover Re,
+DIGITAL SECURITY,,Global,Information technology,AI,,iShares Digital Security,
+MSCI EUROP MC,,Eurozone,Diversified,,,iShares MSCI Europe Mid Cap,
+LEONARDO (RAGGR),,Eurozone,Industrials,Defence,,Leonardo,
+LLOYDS,,UK,Financials,,,Lloyds Banking Group,
+POLAR BIOTECH,,Global,Health care,,,Polar Biotechnology,
+SAAB,,Eurozone,Industrials,Defence,,Saab B,
+CHINA NEXT WINNERS,,EM,Information technology,AI,,SG China Next Winners,
+SWISSCOM,,Switzerland,Communication services,,,Swisscom,
+UBS(CH) EQ-SWISS INC,,Switzerland,Diversified,,,UBS Swiss Income Equity,
+VANECK VECTORS DEF,,Global,Industrials,Defence,,VanEck Defense ETF,
+ZURICH INSURANCE,,Switzerland,Financials,,,Zurich Insurance,
+NESN,,Switzerland,Consumer staples,,,Nestlé outperf. cert. 2027,
+ABBN-GALD,,Switzerland,Industrials,,,,
+NKY-SPX-SX5E,,Global,Diversified,,,,
+GOOGL-MSFT-AMZN,,US,Information technology,AI,,SG 9.6% Google-Microsoft-Amazon note,
+LEONAI1,,Eurozone,Industrials,Defence,,,
+CLN MSFT,,US,Information technology,AI,,CLN Microsoft (Nomura),
+MILLENNIUM,,Global,Hedge fund,,,,
+ACE BUYOUT,,Global,Private equity,,,,
+ECHO FUND,,Eurozone,Private equity,,,,
+LEFT LANE,,US,Private equity,,,Left Lane II (PE),
+THEMIS,,Global,Private equity,,,,
+BITCOIN,,Global,Digital assets,,,iShares Bitcoin ETF,
+GOLD KG,,,,,Gold (physical),Gold bullion (kg),commodity line (only used when the holding is a commodity)
+KRUGERRAND,,,,,Gold (physical),Krugerrand coins,commodity line (only used when the holding is a commodity)
+VANECK GOLD MINERS,,,,,Gold miners,VanEck Gold Miners,commodity line (only used when the holding is a commodity)
+BRGF WORLD MINING,,,,,Other metals & commodities,BGF World Mining fund,commodity line (only used when the holding is a commodity)
+PLATINUM ETF,,,,,Other metals & commodities,SWC Platinum ETF,commodity line (only used when the holding is a commodity)
+COPPER,,,,,Other metals & commodities,WisdomTree Copper ETC,commodity line (only used when the holding is a commodity)
+ALUMIN,,,,,Other metals & commodities,WisdomTree Aluminium ETC,commodity line (only used when the holding is a commodity)
+AIGCI,,,,,Other metals & commodities,WisdomTree Broad Commodities ETC,commodity line (only used when the holding is a commodity)
+M&R EARTHS,,,,,Other metals & commodities,WisdomTree M&R Earths,commodity line (only used when the holding is a commodity)
+CURRENT ACCOUNT IN XAG,,,,,Other metals & commodities,Silver (XAG) account,commodity line (only used when the holding is a commodity)
+CURRENT ACCOUNT IN XPT,,,,,Other metals & commodities,Platinum (XPT) account,commodity line (only used when the holding is a commodity)
+DCI-XAGUSD,,,,,Other metals & commodities,DCI XAG-USD (silver),commodity line (only used when the holding is a commodity)
