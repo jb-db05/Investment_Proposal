@@ -14,7 +14,7 @@ const HERE = __dirname;
 // ---------- Brand ----------
 const NAVY = "202945", SLATE = "4B5F80", ORANGE = "FF6C0E", AMBER = "FFA400", GOLD = "FFC545";
 const MINT = "3BAF90", MAUVE = "AC5D85", LIGHT = "F3F4F7", TINT = "FFF1E6", GREY = "6B7385", WHITE = "FFFFFF";
-const FONT = "Inter";
+const FONT = "Nunito Sans";
 const THEME = {
   name: "Syz Proposal", headFontFace: FONT, bodyFontFace: FONT,
   colors: { dk1: NAVY, lt1: WHITE, dk2: SLATE, lt2: LIGHT, accent1: ORANGE, accent2: AMBER, accent3: NAVY,
@@ -107,7 +107,7 @@ const T = (text, o = {}) => ({ text, options: o });
     s.addText([T("Advisory", { color: "FF8A00", breakLine: true }), T("Portfolio Proposal", { color: ORANGE })],
       { x: 0.85, y: 3.25, w: 5.6, h: 1.15, fontSize: 30, bold: true, fontFace: FONT, margin: 0, valign: "bottom", isTextBox: true });
     s.addText("Moderate USD portfolio · USD 400,000", { x: 0.85, y: 4.45, w: 5.6, h: 0.45, fontSize: 18, bold: true, color: SLATE, fontFace: FONT, margin: 0, isTextBox: true });
-    s.addText("Prepared for our prospective client", { x: 0.85, y: 5.1, w: 5.6, h: 0.3, fontSize: 13, color: SLATE, fontFace: FONT, margin: 0, isTextBox: true });
+    s.addText("Prepared for our client", { x: 0.85, y: 5.1, w: 5.6, h: 0.3, fontSize: 13, color: SLATE, fontFace: FONT, margin: 0, isTextBox: true });
     s.addText("December 2026", { x: 0.85, y: 5.52, w: 5.6, h: 0.3, fontSize: 13, color: SLATE, fontFace: FONT, margin: 0, isTextBox: true });
   }
 
