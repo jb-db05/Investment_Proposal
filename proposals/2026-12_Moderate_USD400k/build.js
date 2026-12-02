@@ -75,7 +75,7 @@ pres.defineSlideMaster({
   slideNumber: { x: 12.33, y: 7.0, w: 0.4, h: 0.3, fontSize: 9, color: GREY, fontFace: FONT, align: "right" },
   placeholders: [],
 });
-pres.defineSlideMaster({ title: "DARK", background: { color: NAVY }, objects: [] });
+pres.defineSlideMaster({ title: "COVER", background: { color: WHITE }, objects: [] });
 
 function base(title, kicker, section) {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: section });
@@ -101,22 +101,14 @@ const T = (text, o = {}) => ({ text, options: o });
   // =========================== 1. COVER ===========================
   pres.addSection({ title: "Introduction" });
   {
-    const s = pres.addSlide({ masterName: "DARK", sectionTitle: "Introduction" });
-    s.addImage({ path: GRAD, x: 8.2, y: 0, w: 5.133, h: 7.5, sizing: { type: "cover", w: 5.133, h: 7.5 } });
-    s.addImage({ path: LOGO, x: MX, y: 0.6, w: 1.0, h: 0.9 });
-    s.addText("BANQUE SYZ  |  PRIVATE BANKING", { x: MX, y: 2.05, w: 7, h: 0.35, fontSize: 12, bold: true, color: ORANGE, charSpacing: 3, fontFace: FONT, margin: 0, isTextBox: true });
-    s.addText("Advisory Portfolio Proposal", { x: MX, y: 2.45, w: 7.4, h: 1.5, fontSize: 40, bold: true, color: WHITE, fontFace: FONT, margin: 0, isTextBox: true });
-    s.addText("A moderate, income-led US dollar portfolio for 2027", { x: MX, y: 4.1, w: 7.4, h: 0.5, fontSize: 18, color: "C9CEDB", fontFace: FONT, margin: 0, isTextBox: true });
-    s.addText("Prepared for a prospective client  ·  December 2026", { x: MX, y: 6.5, w: 7, h: 0.35, fontSize: 12, color: "9AA3B8", fontFace: FONT, margin: 0, isTextBox: true });
-
-    const rx = 8.75, rw = 4.1;
-    const stats = [["USD 400,000", "Investment amount"], ["Moderate", "Investment profile"], ["10 positions", "Funds, ETFs and one certificate"], ["≤ 5 years", "Target bond duration"]];
-    stats.forEach(([v, l], i) => {
-      const y = 1.25 + i * 1.3;
-      s.addText(v, { x: rx, y, w: rw, h: 0.6, fontSize: 28, bold: true, color: WHITE, fontFace: FONT, margin: 0, isTextBox: true });
-      s.addText(l, { x: rx, y: y + 0.58, w: rw, h: 0.35, fontSize: 13, color: NAVY, fontFace: FONT, margin: 0, isTextBox: true });
-    });
-    s.addNotes("Cover. Proposal for a prospective client: USD 400,000, Moderate profile, 10 positions, fixed income duration target max 5 years.");
+    const s = pres.addSlide({ masterName: "COVER", sectionTitle: "Introduction" });
+    s.addImage({ path: path.join(HERE, "rowing.jpg"), x: W / 2, y: 0, w: W / 2, h: H, sizing: { type: "cover", w: W / 2, h: H } });
+    s.addImage({ path: LOGO, x: 0.85, y: 0.9, w: 1.6, h: 1.44 });
+    s.addText([T("Advisory", { color: "FF8A00", breakLine: true }), T("Portfolio Proposal", { color: ORANGE })],
+      { x: 0.85, y: 3.25, w: 5.6, h: 1.15, fontSize: 30, bold: true, fontFace: FONT, margin: 0, valign: "bottom", isTextBox: true });
+    s.addText("Moderate USD portfolio · USD 400,000", { x: 0.85, y: 4.45, w: 5.6, h: 0.45, fontSize: 18, bold: true, color: SLATE, fontFace: FONT, margin: 0, isTextBox: true });
+    s.addText("Prepared for our prospective client", { x: 0.85, y: 5.1, w: 5.6, h: 0.3, fontSize: 13, color: SLATE, fontFace: FONT, margin: 0, isTextBox: true });
+    s.addText("December 2026", { x: 0.85, y: 5.52, w: 5.6, h: 0.3, fontSize: 13, color: SLATE, fontFace: FONT, margin: 0, isTextBox: true });
   }
 
   // =========================== 2. AT A GLANCE ===========================
@@ -180,7 +172,6 @@ const T = (text, o = {}) => ({ text, options: o });
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: MX, y: 5.85, w: CW, h: 0.62, rectRadius: 0.1, fill: { color: NAVY }, line: { color: NAVY } });
     s.addText([T("House view:  ", { bold: true, color: GOLD }), T("neutral equities  ·  moderate underweight fixed income (favour 1–10y)  ·  overweight cash and gold  ·  neutral hedge funds", { color: WHITE })],
       { x: MX + 0.3, y: 5.85, w: CW - 0.6, h: 0.62, fontSize: 12.5, valign: "middle", fontFace: FONT, margin: 0, isTextBox: true });
-    source(s, "Source: Banque Syz, Investment Conclusions – Long Version, November 2026.");
   }
 
   // =========================== 4. SCENARIOS + EARNINGS ===========================
@@ -212,7 +203,6 @@ const T = (text, o = {}) => ({ text, options: o });
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: rx, y: 5.1, w: rw, h: 1.1, rectRadius: 0.1, fill: { color: NAVY }, line: { color: NAVY } });
     s.addText([T("For this portfolio: ", { bold: true, color: GOLD }), T("earnings support equities, but higher yields and the cost of financing AI investment raise volatility. We keep equities measured and lock in yields at short-to-intermediate maturities.", { color: WHITE })],
       { x: rx + 0.25, y: 5.1, w: rw - 0.5, h: 1.1, fontSize: 11.5, valign: "middle", fontFace: FONT, margin: 0, isTextBox: true });
-    source(s, "Sources: Banque Syz Investment Conclusions, Nov 2026 (scenarios); Syz Earnings Pulse, 23 Nov 2026, citing FactSet and Bloomberg (earnings data as of 13 Nov, 91% reported).");
   }
 
   // =========================== 5. HOUSE VIEW -> PORTFOLIO ===========================
@@ -235,7 +225,6 @@ const T = (text, o = {}) => ({ text, options: o });
       data.push([{ text: r[0], options: { bold: true, color: NAVY, fill } }, { text: r[1], options: { color: SLATE, fill } }, { text: r[2], options: { color: NAVY, fill } }]);
     });
     s.addTable(data, { x: MX, y: 1.75, w: CW, colW: [2.4, 5.0, 4.733], fontSize: 11.5, fontFace: FONT, rowH: 0.56, valign: "middle", margin: [0.04, 0.12, 0.04, 0.12], border: { type: "solid", color: "E3E6ED", pt: 0.75 } });
-    source(s, "Sources: Banque Syz Investment Conclusions, Nov 2026 (tactical preference matrix and investment views); Syz Global Outlook 2027 (equity blending, diversifiers).");
   }
 
   // =========================== 6. ASSET ALLOCATION ===========================
@@ -363,7 +352,6 @@ const T = (text, o = {}) => ({ text, options: o });
       T("In Q3 2026 the other 493 S&P 500 companies grew earnings faster than the Magnificent 7, for the first time since Q4 2022. ", { color: WHITE }),
       T("Earnings growth is broadening beyond AI, while the largest stocks carry the most risk around heavy AI capital spending. An equal-weight sleeve captures that broadening.", { color: WHITE }),
     ], { x: rx + 0.3, y: 4.25, w: rw - 0.6, h: 2.2, fontSize: 12, valign: "middle", fontFace: FONT, margin: 0, paraSpaceAfter: 6, isTextBox: true });
-    source(s, "Source: Syz Earnings Pulse, 23 Nov 2026, citing FactSet (Mag 7 vs other 493 as of 30 Oct 2026, before NVIDIA's results).");
   }
 
   // =========================== 10. DIVERSIFIERS ===========================
@@ -396,9 +384,9 @@ const T = (text, o = {}) => ({ text, options: o });
   }
 
   // =========================== 11. RISKS ===========================
-  pres.addSection({ title: "Risks and next steps" });
+  pres.addSection({ title: "Risks" });
   {
-    const s = base("The risks we watch, and how the portfolio responds", "Our three main risks to the 2027 outlook", "Risks and next steps");
+    const s = base("The risks we watch, and how the portfolio responds", "Our three main risks to the 2027 outlook", "Risks");
     const R = [
       [fa.FaUniversity, "Hawkish central banks and the AI capex cycle", "Rate hikes and a US 10-year yield above 5% raise the cost of financing an estimated USD 595bn hyperscaler funding gap in 2027–28.",
         "Bond duration capped at 5 years; the equal-weight sleeve limits reliance on mega-cap AI names."],
@@ -421,35 +409,6 @@ const T = (text, o = {}) => ({ text, options: o });
       card(s, rx, y, rw, h, LIGHT, "resp" + i);
       s.addText(resp, { x: rx + 0.3, y, w: rw - 0.6, h, fontSize: 12.5, color: NAVY, fontFace: FONT, margin: 0, valign: "middle", isTextBox: true });
     }
-    source(s, "Sources: Banque Syz Investment Conclusions, Nov 2026 (major risks, scenarios); Syz Earnings Pulse, 23 Nov 2026 (funding gap, 10-year yield as of 16 Nov).");
-  }
-
-  // =========================== 12. NEXT STEPS + DISCLAIMER ===========================
-  {
-    const s = base("Next steps", "From proposal to a portfolio that works for you", "Risks and next steps");
-    const N = [
-      ["Review together", "Discuss the proposal and confirm your objectives, horizon and Moderate profile."],
-      ["Onboarding", "Complete account opening and the suitability and appropriateness documentation."],
-      ["Implementation", "Invest the USD 400,000 at the target weights, in one step or in stages."],
-      ["Ongoing monitoring", "Regular reviews with your advisor and rebalancing as our house view evolves."],
-    ];
-    const lw = 6.0;
-    N.forEach(([t, d], i) => {
-      const y = 1.8 + i * 1.18;
-      s.addShape(pres.shapes.OVAL, { x: MX, y, w: 0.62, h: 0.62, fill: { color: ORANGE }, line: { color: ORANGE } });
-      s.addText(String(i + 1), { x: MX, y, w: 0.62, h: 0.62, fontSize: 18, bold: true, color: WHITE, align: "center", valign: "middle", fontFace: FONT, margin: 0, isTextBox: true });
-      s.addText(t, { x: MX + 0.85, y: y - 0.02, w: lw - 0.85, h: 0.34, fontSize: 15, bold: true, color: NAVY, fontFace: FONT, margin: 0, isTextBox: true });
-      s.addText(d, { x: MX + 0.85, y: y + 0.32, w: lw - 0.85, h: 0.6, fontSize: 12, color: SLATE, fontFace: FONT, margin: 0, valign: "top", isTextBox: true });
-    });
-    const rx = 7.0, rw = W - MX - rx;
-    card(s, rx, 1.75, rw, 4.95, LIGHT, "disclaimer");
-    s.addText([
-      T("Important information", { bold: true, color: ORANGE, fontSize: 13, breakLine: true }),
-      T("This document is for information purposes only. It does not constitute an offer or a personalised recommendation to buy or sell a financial instrument, and does not replace the suitability assessment carried out before any investment.", { breakLine: true }),
-      T("Market views and figures reflect Banque Syz research as of November 2026 and may change without notice. Third-party data have been obtained from sources believed to be reliable but have not been independently verified.", { breakLine: true }),
-      T("Past performance is not a reliable indicator of future results. The value of investments and the income from them can fall as well as rise, and you may get back less than you invest. Exchange-rate movements may affect the value of investments.", { breakLine: true }),
-      T("Nothing in this document constitutes investment, legal, accounting or tax advice. Before investing, please read the prospectus, key information document and factsheet of each instrument."),
-    ], { x: rx + 0.3, y: 1.9, w: rw - 0.6, h: 4.7, fontSize: 11, color: SLATE, fontFace: FONT, margin: 0, valign: "top", paraSpaceAfter: 8, isTextBox: true });
   }
 
   await pres.writeFile({ fileName: OUT });
