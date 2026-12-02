@@ -48,13 +48,14 @@ BODY = "Nunito Sans"; BOLD = "Nunito Sans ExtraBold"
 
 AC_COLORS = {"Equities": SKY, "Commodities": MINT, "Private assets": MAUVE, "Fixed income": SLATE,
              "Structured products": PEACH, "Cash & money market": GOLD, "Digital assets": ORANGE,
-             "Hedge funds": NAVY}
+             "Hedge funds": NAVY, "Multi-asset": GREY}
 
 L = 666000; R = 10026000; W = R - L          # content box
 TOTAL = A["total_eur"]
+BASE = A.get("base_ccy") or "EUR"   # reference currency of the statement
 
-def eur_m(w):  # weight % -> EUR m string
-    return f"EUR {w/100*TOTAL/1e6:,.2f}m"
+def eur_m(w):  # weight % -> "<BASE> m" string
+    return f"{BASE} {w/100*TOTAL/1e6:,.2f}m"
 
 def pct(v, d=1, sign=False):
     if v is None: return "n/a"
@@ -218,7 +219,7 @@ COLOR = {"NAVY": NAVY, "GOLD": GOLD, "SLATE": SLATE, "MINT": MINT, "ORANGE": ORA
          "MAUVE": MAUVE, "SKY": SKY, "PEACH": PEACH, "GREY": GREY}
 H = A["holdings"]
 AC_ORDER = ["Equities", "Commodities", "Private assets", "Fixed income", "Structured products",
-            "Cash & money market", "Digital assets", "Hedge funds"]
+            "Cash & money market", "Digital assets", "Hedge funds", "Multi-asset"]
 ac = {k: A["asset_class"].get(k, 0) for k in AC_ORDER}
 REG_LABEL = {"Eurozone": "Europe ex-UK & CH", "Commodities (no region)": "Gold & commodities (no region)",
              "Global": "Global / multi-region", "EM": "Emerging markets"}
@@ -272,7 +273,7 @@ wm = [h["perf_eur"] for h in H if h["asset_class"] == "Commodities" and perf_ok(
       and "DCI" not in h["desc"].upper()]       # spot exposure only: DCIs carry a coupon and a different start date
 
 M = {  # placeholders available to profile / outlook texts
-    "total_m": f"{A['total_eur']/1e6:.1f}", "total_eur": f"EUR {A['total_eur']/1e6:.1f}m", "n": str(A["n"]),
+    "total_m": f"{A['total_eur']/1e6:.1f}", "total_eur": f"{BASE} {A['total_eur']/1e6:.1f}m", "base": BASE, "n": str(A["n"]),
     "est_ytd": sgn(EST_YTD), "eu_eq_ytd": sgn(eq_eu_ret), "rest_eq_ytd": sgn(eq_rest_ret),
     "gold_pct": pct(gold_phys + gold_miners), "gold_phys_pct": pct(gold_phys),
     "gold_ytd": f"{bh_return([h for h in H if h['sub'] == 'Gold (physical)']) or 0:.0f}%".replace("-", "−"),
@@ -392,7 +393,7 @@ cdata = {k: contrib.get(k, 0) for k in sorted(contrib, key=lambda k: -contrib[k]
 lo = min(cdata.values()); hi = max(cdata.values())
 hbar(s, L, 2650000, 5300000, 3700000, cdata, colors=[MINT if v >= 0 else TIGER for v in cdata.values()],
      num_fmt='+0.0;-0.0', minv=min(-1, lo * 1.25), maxv=max(1, hi * 1.25))
-rows = [["Sleeve", "Weight", "YTD (EUR)"]]
+rows = [["Sleeve", "Weight", f"YTD ({BASE})"]]
 for k in AC_ORDER:
     if ac[k] <= 0: continue
     r = bh_return([h for h in H if h["asset_class"] == k])
@@ -415,9 +416,9 @@ def short(d):
 def wlab(w): return "<0.1%" if w < 0.05 else f"{w:.1f}%"
 top = {f"{short(d)}  ({wlab(w)})": p for d, a_, w, p, q, lo_ in ps[:10]}
 bot = {f"{short(d)}  ({wlab(w)})": p for d, a_, w, p, q, lo_ in ps[-10:][::-1]}
-header(s, L, 2350000, 4600000, "Top 10 – performance in EUR (weight)")
+header(s, L, 2350000, 4600000, f"Top 10 – performance in {BASE} (weight)")
 hbar(s, L, 2650000, 4600000, 4200000, top, color=MINT, num_fmt='+0.0"%";-0.0"%"', maxv=max(10, max(top.values()) * 1.25))
-header(s, 5418000, 2350000, 4600000, "Bottom 10 – performance in EUR (weight)")
+header(s, 5418000, 2350000, 4600000, f"Bottom 10 – performance in {BASE} (weight)")
 hbar(s, 5418000, 2650000, 4600000, 4200000, bot, color=TIGER, num_fmt='+0.0"%";-0.0"%"',
      minv=min(-10, min(bot.values()) * 1.3), maxv=max(0, max(bot.values()) * 1.3))
 
@@ -526,5 +527,6 @@ for el in ids:
 for el in keep[1:]:
     sldIdLst.remove(el); sldIdLst.append(el)
 prs.save(OUT)
+if __import__("os").environ.get("YER_DUMP"): json.dump({"M": M, "contrib": contrib, "sleeves": {k: bh_return([h for h in H if h["asset_class"] == k]) for k in AC_ORDER if ac[k] > 0}}, open(__import__("os").environ["YER_DUMP"], "w"), indent=1)
 print(f"saved {OUT}: {len(prs.slides)} slides | est. YTD {EST_YTD:+.2f}% | Europe+CH+UK equities {eq_eu_ret:+.1f}% vs rest {eq_rest_ret:+.1f}%"
       + (f" | event total {M['ev_total2']}" if EV.get("enabled") else ""))

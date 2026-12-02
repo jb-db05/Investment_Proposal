@@ -57,3 +57,35 @@ M&R EARTHS,,,,,Other metals & commodities,WisdomTree M&R Earths,commodity line (
 CURRENT ACCOUNT IN XAG,,,,,Other metals & commodities,Silver (XAG) account,commodity line (only used when the holding is a commodity)
 CURRENT ACCOUNT IN XPT,,,,,Other metals & commodities,Platinum (XPT) account,commodity line (only used when the holding is a commodity)
 DCI-XAGUSD,,,,,Other metals & commodities,DCI XAG-USD (silver),commodity line (only used when the holding is a commodity)
+,US040114GM64,EM,Government,,,Argentina GDP warrant 2035,Argentina sovereign (GDP-linked)
+,US040114HX11,EM,Government,,,Argentina 2029,Argentina sovereign
+,US040114HV54,EM,Government,,,Argentina 2041,Argentina sovereign
+GLENCORE,,Switzerland,Materials,,,Glencore 2031,Swiss-domiciled miner/trader
+JOHN DEERE,,US,Industrials,,,John Deere 2028,
+BAT INTL,,UK,Consumer staples,,,BAT 2028,
+STARBUCKS,,US,Consumer discretionary,,,Starbucks 2033,
+5% RBC,,Canada,Financials,,,RBC 2033,Royal Bank of Canada
+GENERAL MOTORS,,US,Consumer discretionary,,,General Motors 2028,
+EBAY,,US,Consumer discretionary,,,eBay 2032,
+AWF GBL INFL,,Global,Government,,,AXA Global Inflation Short Duration,inflation-linked govt bond fund
+HIGH QUALITY CREDIT 2030,,Global,Diversified credit,,,High Quality Credit 2030,
+JPM EM MAR CORP,,EM,Diversified credit,,,JPM EM Corporate Bonds,
+BBVA CLN SOFTB,,Japan,Communication services,AI,,SoftBank CLN 2031 (BBVA),credit-linked note on SoftBank Group – credit risk not equity
+,US0378331005,US,Information technology,AI,,Apple,
+INDITEX,,Eurozone,Consumer discretionary,,,Inditex,
+INVESCO EM M EQ,,EM,Diversified,,,Invesco EM Equity,
+INVESCO QQQ,,US,Information technology,AI,,Invesco QQQ (Nasdaq 100),Nasdaq 100 tracker – tech-heavy
+ISHARES GBL ENERGY,,Global,Energy,Energy,,iShares Global Energy,
+ISHARES MSCI WLD VAL,,Global,Diversified,,,iShares MSCI World Value,
+ISHARES RUSSELL 2000,,US,Diversified,,,iShares Russell 2000,
+ISHARES SEMICONDUTOR,,US,Information technology,AI,,iShares Semiconductor,
+STATE STREET S&P 500,,US,Diversified,,,SPDR S&P 500 ETF,
+SYZ CORE 32,,Global,Diversified,,,Syz Core equity certificate,UBS tracker on Syz core equity basket
+YPF,,EM,Energy,Energy,,YPF,Argentina oil & gas
+BNP 100% KG SPX-GOLD,,Global,Diversified,,,BNP 100% capital-protected S&P 500 / gold note,
+SHARK-N URA-REMX,,Global,Materials,,,MS uranium / rare earths shark note,
+SCRED CAYMAN,,Global,Hedge fund,,,SCRED Cayman,
+SYZ CAPITAL UNCOR,,Global,Hedge fund,,,Syz Capital Uncorrelated,
+IMGP GL DIV INC,,Global,Multi-asset,,,iMGP Global Diversified Income,
+SPDR GOLD TRUST,,,,,Gold (physical),SPDR Gold Trust,physically backed gold ETF
+WISDOMT.ETC-COPPER,,,,,Other metals & commodities,WisdomTree Copper,

@@ -3,6 +3,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 A = json.load(open(sys.argv[1])); H = A["holdings"]; OUT = sys.argv[2]
+BASE = A.get("base_ccy") or "EUR"
 REGION = {"Eurozone": "Europe ex-UK & CH", "UK": "United Kingdom", "Switzerland": "Switzerland", "US": "United States",
           "Global": "Global / multi-region", "EM": "Emerging markets", "Commodities (no region)": "—"}
 NAVY = "202945"; GOLDF = "FFC545"
@@ -23,7 +24,7 @@ def widths(ws, w):
 wb = Workbook()
 # ---- equities by sector
 we = wb.active; we.title = "Equities by sector"
-header_row(we, ["Sector", "Holding", "ISIN", "Region", "Type", "Currency", "Value (EUR)", "Weight in portfolio (%)", "Weight in equity sleeve (%)"])
+header_row(we, ["Sector", "Holding", "ISIN", "Region", "Type", "Currency", f"Value ({BASE})", "Weight in portfolio (%)", "Weight in equity sleeve (%)"])
 eq = sorted([h for h in H if h["asset_class"] == "Equities"], key=lambda h: (h["sector"], -h["weight"]))
 last = len(eq) + 1
 for i, h in enumerate(eq, start=2):
@@ -36,7 +37,7 @@ widths(we, [24, 34, 15, 22, 18, 9, 14, 13, 13]); we.freeze_panes = "A2"; we.auto
 
 # ---- themes
 wt = wb.create_sheet("Themes")
-header_row(wt, ["Theme", "Holding", "ISIN", "Asset class", "Region", "Currency", "Value (EUR)", "Weight in portfolio (%)"])
+header_row(wt, ["Theme", "Holding", "ISIN", "Asset class", "Region", "Currency", f"Value ({BASE})", "Weight in portfolio (%)"])
 th = sorted([h for h in H if h["theme"]], key=lambda h: ({"Defence": 0, "AI": 1, "Energy": 2}[h["theme"]], -h["weight"]))
 tlast = len(th) + 1
 for h in th:

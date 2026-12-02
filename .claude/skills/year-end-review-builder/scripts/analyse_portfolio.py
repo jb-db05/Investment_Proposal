@@ -10,7 +10,7 @@ Usage:
   (match by ISIN first, then by description substring). Unmatched holdings are listed
   and the script stops, unless --allow-unclassified: add them to the CSV instead of guessing.
 """
-import argparse, csv, json, sys
+import argparse, csv, json, re, sys
 from collections import defaultdict
 from pathlib import Path
 import openpyxl
@@ -24,10 +24,28 @@ SECTIONS = {
 CASH_REGION = {"CHF": "Switzerland", "EUR": "Eurozone", "GBP": "UK", "USD": "US"}
 COL = {  # normalised header -> key
     "lastoperationdate": "last_op", "isincode": "isin", "description": "desc", "currency": "ccy",
-    "valuation+accr.interest(eur)": "value_eur", "weight(%)": "weight",
-    "twperf.(eur,%)": "perf_eur", "twperf.(qc,%)": "perf_qc",
+    "weight(%)": "weight", "twperf.(qc,%)": "perf_qc",
 }
 norm = lambda s: "".join(str(s).lower().split())
+# Reference-currency columns: "Valuation + accr. interest (EUR|USD|CHF…)" and "TW Perf. (EUR|USD|…, %)".
+# The keys stay value_eur / perf_eur for compatibility; analysis["base_ccy"] says which currency they are in.
+BASE_COLS = [(re.compile(r"^valuation\+accr\.interest\(([a-z]{3})\)$"), "value_eur"),
+             (re.compile(r"^twperf\.\(([a-z]{3}),%\)$"), "perf_eur")]
+
+
+def header_map(hdr):
+    idx, base = {}, set()
+    for j, c in enumerate(hdr):
+        if not c: continue
+        n = norm(c)
+        if n in COL: idx[COL[n]] = j; continue
+        for rx, key in BASE_COLS:
+            m = rx.match(n)
+            if m and m.group(1) != "qc":
+                idx[key] = j; base.add(m.group(1).upper())
+    if len(base) > 1:
+        sys.exit(f"Statement mixes reference currencies: {sorted(base)}")
+    return idx, (base.pop() if base else None)
 
 
 def load_classification(path):
@@ -54,12 +72,13 @@ def main():
     a = ap.parse_args()
     profile = json.load(open(a.profile, encoding="utf-8"))
     overrides = [s.upper() for s in profile.get("commodity_overrides", [])]
+    ac_overrides = {k.upper(): v for k, v in profile.get("asset_class_overrides", {}).items()}
     table = load_classification(a.classification)
 
     rows = list(openpyxl.load_workbook(a.statement, data_only=True).active.iter_rows(values_only=True))
     hdr_i = next(i for i, r in enumerate(rows) if any(norm(c) == "lastoperationdate" for c in r if c))
-    idx = {COL[norm(c)]: j for j, c in enumerate(rows[hdr_i]) if c and norm(c) in COL}
-    missing = [k for k in COL.values() if k not in idx]
+    idx, base_ccy = header_map(rows[hdr_i])
+    missing = [k for k in list(COL.values()) + ["value_eur", "perf_eur"] if k not in idx]
     if missing:
         sys.exit(f"Statement is missing columns: {missing}")
 
@@ -77,6 +96,8 @@ def main():
         ac = SECTIONS[cur]
         if any(k in desc.upper() for k in overrides):
             ac = "Commodities"
+        for k, v in ac_overrides.items():
+            if k in desc.upper(): ac = v
         is_account = desc.startswith(("CURRENT ACCOUNT", "INCOME TO BE"))
         c = classify(table, isin, desc)
         sub, short = "", (c or {}).get("short_name") or ""
@@ -115,7 +136,7 @@ def main():
     perf = [o for o in out if (not o["is_account"] or o["ccy"] in ("XAG", "XPT"))
             and o["section"] != "Short-term instruments" and o["perf_eur"] is not None and o["value_eur"] > 1000]
     perf.sort(key=lambda o: -o["perf_eur"])
-    res = dict(total_eur=sum(o["value_eur"] for o in out), n=len(out), holdings=out,
+    res = dict(base_ccy=base_ccy, total_eur=sum(o["value_eur"] for o in out), n=len(out), holdings=out,
                asset_class=agg("asset_class"), commodity_sub=agg("sub", lambda o: o["asset_class"] == "Commodities"),
                region=agg("region"), ccy=agg("ccy"),
                eq_sector=agg("sector", lambda o: o["asset_class"] == "Equities", True),
@@ -124,7 +145,7 @@ def main():
                perf_sorted=[(o["desc"], o["asset_class"], o["weight"], o["perf_eur"], o["perf_qc"], o["last_op"]) for o in perf])
     json.dump(res, open(a.output, "w"), indent=1, default=str)
 
-    print(f"positions {res['n']}  total EUR {res['total_eur']:,.0f}  weight sum {sum(o['weight'] for o in out):.2f}")
+    print(f"positions {res['n']}  total {base_ccy} {res['total_eur']:,.0f}  weight sum {sum(o['weight'] for o in out):.2f}")
     for k in ("asset_class", "commodity_sub", "region", "ccy", "eq_sector", "eq_region", "theme"):
         print(f"{k:14s}", {x: round(y, 2) for x, y in res[k].items()})
     print("TOP 5   ", [(o["desc"][:28], round(o["perf_eur"], 1)) for o in perf[:5]])
