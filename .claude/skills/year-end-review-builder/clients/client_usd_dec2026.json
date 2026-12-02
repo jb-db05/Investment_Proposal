@@ -1,38 +1,36 @@
 {
- "_about": "Worked example: the value-oriented EUR client reviewed in Nov 2026 (approved by the RM). Copy this file for a new client and rewrite every text field after reading the analysis output. {placeholders} are filled by build_review.py – see SKILL.md for the list.",
+ "_about": "Growth-oriented USD client, year-end review Dec 2026 (statement of 1 Dec 2026). Performance = statement TW figures only, no estimates (RM's instruction).",
  "cover": {
   "title": "Year-End\u000bPortfolio Review 2026",
-  "tagline": "Value-oriented EUR portfolio · EUR {total_m}m",
+  "tagline": "Growth-oriented USD portfolio · {total_eur}",
   "prepared_for": "Prepared for our client",
-  "date_line": "Portfolio data as of 27 November 2026"
+  "date_line": "Portfolio data as of 1 December 2026"
  },
  "outlook_file": "outlook_2027H1.json",
  "client_profile": {
-  "style": "value approach",
-  "ai_appetite": "low – not interested in investing a lot in AI",
+  "style": "growth approach",
+  "ai_appetite": "high – interested in AI",
   "likes": [
-   "gold"
+   "growth",
+   "technology / AI"
   ],
-  "ok_to_sell": [
-   "silver, platinum and other metal commodities"
-  ],
+  "ok_to_sell": [],
   "energy_not_diversifier": true,
-  "notes": "Works in the energy sector, so energy is never presented as a diversifier."
+  "notes": "Young client. Professional sector not given – example default (energy) kept, so energy is never presented as a diversifier."
  },
  "commodity_overrides": [
   "CURRENT ACCOUNT IN XAG"
  ],
- "commodity_override_labels": "the silver account",
  "theme_tiles": [
+  [
+   "AI",
+   "AI / tech",
+   "TIGER"
+  ],
   [
    "Defence",
    "Defence",
    "SLATE"
-  ],
-  [
-   "AI",
-   "AI / mega-cap tech",
-   "TIGER"
   ],
   [
    "Energy",
@@ -41,7 +39,7 @@
   ]
  ],
  "text": {
-  "glance_subtitle": "A modestly positive year ({est_ytd}), built on European value stocks and private equity – and a portfolio that held up well in the November correction.",
+  "glance_subtitle": "Growth and technology equities moved ahead this year, while gold, other metals and part of the bond book fell back.",
   "glance_kpis": [
    [
     "{total_eur}",
@@ -54,56 +52,54 @@
     "TIGER"
    ],
    [
-    "{est_ytd}",
-    "Estimated YTD return (EUR)",
+    "{eq_pct}",
+    "Equities, % of total portfolio",
     "MINT"
    ],
    [
-    "{eu_eq_ytd}",
-    "European & Swiss equities YTD",
+    "{ai_pct}",
+    "AI-linked, % of total portfolio",
     "MINT"
    ]
   ],
   "your_portfolio": [
-   "Equities {eq_pct}, two-thirds in Europe & Switzerland, tilted to insurers, banks, defence and Swiss defensives",
-   "Commodities {com_pct}, mostly physical gold ({gold_phys_pct})",
-   "Private assets {pa_pct}; fixed income {fi_pct}"
+   "Equities {eq_pct}, built on US index funds (S&P 500, Nasdaq 100) plus growth and value tilts",
+   "Fixed income {fi_pct}: US corporate bonds, Argentina and emerging-market credit",
+   "Commodities {com_pct}, of which gold {gold_pct}; hedge funds {hf_pct}"
   ],
   "what_drove": [
-   "Private equity ({contrib_pa} pts) and equities ({contrib_eq} pts) carried the year",
-   "Commodities cost {contrib_com} pts: gold {gold_ytd}, silver and platinum {white_metals_range}",
-   "Low exposure to AI and tech limited the damage of the sell-off"
+   "Technology and energy led: the semiconductor ETF, the global energy ETF and Apple were the best equity holdings",
+   "Gold, silver and copper fell; the defence fund and the China tech note were the weakest equities",
+   "Bonds were mixed: short US corporates positive, Argentina 2041 and the SoftBank note lower"
   ],
-  "commodity_note": "Silver: the DCI maturing on 27 Nov was renewed for two months on half of the position (16% p.a., strike USD 47.707, to 29 Jan 2027); the other half is held in the silver account.",
-  "region_subtitle": "Your equities are anchored in Europe and Switzerland – the region that held up best in this year's AI-led correction.",
+  "commodity_note": "Gold is held through the SPDR Gold Trust, a physically backed ETF; other metals are the silver account and the WisdomTree copper ETC.",
+  "region_subtitle": "A US-centred portfolio in US dollars: the US is the largest single country for both your equities and your bonds.",
   "region_notes": [
-   "Europe, Switzerland and the UK make up {eu_eq_share} of your equities; US equities are only {us_eq_share}, mostly Berkshire Hathaway.",
-   "USD is {usd_pct} of assets, largely through the private-asset funds."
+   "US stocks are {us_eq_share} of your equities; Europe & Switzerland {eu_eq_share} (Inditex, Goldman Sachs Europe High Dividend, UBS Swiss Equity Income).",
+   "USD is {usd_pct} of assets; EUR {eur_pct}, mainly the High Quality Credit 2030 note, Inditex and the Goldman fund."
   ],
-  "sector_subtitle": "A value profile: financials and industrials dominate, technology is small and energy is almost absent.",
+  "sector_subtitle": "A growth tilt: technology is {it_eq_pct} of your equities, the largest sector after broad index funds.",
+  "sector_footnote": "'Diversified' = broad equity index and multi-sector funds (S&P 500, MSCI World Value, Russell 2000, EM equity, Syz Core certificate). % of equities.",
   "exposure_notes": [
-   "Financials: Allianz, Zurich, Hannover Re, Berkshire, Lloyds – the backbone of the value tilt",
-   "Defence: Airbus, BAE, Dassault, Leonardo, Saab and two defence funds – a 2026 winner overall",
-   "AI: limited to the Meta/Amazon bonds, two tech notes, the Digital Security ETF and China Next Winners – in line with your preference",
-   "Energy: only the PKN Orlen bond; given your career in energy, we do not count it as a diversifier"
+   "AI {ai_pct} of the total portfolio: Invesco QQQ, the semiconductor ETF, Apple, the China Next Winners note and the SoftBank credit note",
+   "Technology {it_eq_pct} of equities, through QQQ, the semiconductor ETF, Apple and China Next Winners",
+   "Defence {defence_pct}: the Decalia Aegis Defense fund, this year's weakest holding",
+   "Energy {energy_pct}: the iShares Global Energy ETF and YPF"
   ],
-  "results_subtitle": "Estimated YTD return of about {est_ytd} in EUR: private equity and European equities more than offset the fall in gold and metals.",
-  "results_box": [
-   "Within equities",
-   "European, Swiss & UK stocks {eu_eq_ytd} vs {rest_eq_ytd} for the rest of the equity sleeve."
-  ],
-  "best_worst_subtitle": "Private equity, Swiss defensives, insurers and European defence led; silver, platinum, rare earths and China tech lagged."
+  "results_title": "2026 performance by holding",
+  "results_subtitle": "Time-weighted performance of each holding as reported in your statement, in USD. Most equities gained; commodities and several bonds fell.",
+  "best_worst_subtitle": "Semiconductors, energy, Apple and global value led; the defence fund, China tech, silver, copper and gold lagged."
  },
  "conviction_notes": {
-  "3": "Low tech exposure limits sensitivity to yields",
-  "5": "AI-linked holdings only {ai_pct}, by choice",
-  "9": "Swiss defensives, insurers, EU mid caps fit; no energy for you"
+  "3": "Technology is {it_eq_pct} of your equities: sensitive to long yields",
+  "5": "AI-linked holdings are {ai_pct}: room to build on pullbacks",
+  "9": "Equities: {us_eq_share} in the US, {eu_eq_share} in Europe & Switzerland"
  },
  "conviction_highlight": [
-  2,
+  1,
   3,
   5,
-  7,
+  6,
   9
  ],
  "market_event": {
@@ -226,5 +222,7 @@
  },
  "asset_class_overrides": {
   "IMGP GL DIV INC": "Multi-asset"
- }
+ },
+ "performance": "statement",
+ "commodity_override_labels": "the silver account"
 }

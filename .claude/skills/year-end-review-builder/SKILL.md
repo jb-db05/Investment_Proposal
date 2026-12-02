@@ -29,6 +29,15 @@ rest of the conversation, and offer an updated package.
    If the RM sends a newer outlook, create a new JSON with the same keys and point the profile's `outlook_file` to it.
 4. The message the RM wants the review to carry (one sentence).
 
+**Reference currency**: any statement currency works (EUR, USD, CHF…) – it is read from the
+`Valuation + accr. interest (XXX)` / `TW Perf. (XXX, %)` headers and used for every label; the analysis keys stay
+`value_eur` / `perf_eur` for compatibility, with `base_ccy` saying which currency they are in.
+**Performance source**: set `"performance": "statement"` in the profile when the RM does not want estimates – the deck
+then shows only each holding's TW performance from the statement (results slide = per-holding table by asset class),
+and the estimate placeholders (`{est_ytd}`, `{contrib_*}`, `{eu_eq_ytd}`, `{rest_eq_ytd}`, `{gold_ytd}`) are unavailable.
+**Other asset classes**: `"asset_class_overrides": {"<description substring>": "<asset class>"}` moves a holding
+(e.g. a multi-asset fund booked under "Other investments" → `Multi-asset`).
+
 No switches / proposals in this deck. The market-event module (e.g. the Nov 2026 correction) is **off by default**.
 
 ## Workflow

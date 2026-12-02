@@ -146,7 +146,7 @@ def table(slide, x, y, w, col_w, rows, *, header_fill=GOLD, size=9, row_h=255000
             else: c.fill.fore_color.rgb = WHITE if ri % 2 else LIGHT
             tf = c.text_frame; tf.word_wrap = True
             p = tf.paragraphs[0]; p.text = ""
-            r = p.add_run(); r.text = str(val)
+            p.font.size = Pt(size); r = p.add_run(); r.text = str(val)
             b = ri == 0 or ri in bold_rows
             r.font.size = Pt(size); r.font.bold = b; r.font.name = BOLD if b else BODY
             col = NAVY
@@ -289,6 +289,12 @@ M = {  # placeholders available to profile / outlook texts
     "contrib_com": pts(contrib.get("Commodities", 0)),
 }
 EV_ONE = {}
+# "performance": "statement" -> use only the statement's own per-holding TW performance; no estimated
+# portfolio / sleeve returns or contributions (the RM's choice when no official portfolio figure is given).
+STATEMENT_ONLY = P.get("performance") == "statement"
+if STATEMENT_ONLY:
+    for k in ("est_ytd", "eu_eq_ytd", "rest_eq_ytd", "gold_ytd", "contrib_pa", "contrib_eq", "contrib_com"):
+        M.pop(k, None)
 
 
 def F(text):
@@ -344,7 +350,8 @@ s = new_slide("Allocation by asset class",
               F("Commodities include " + P["commodity_override_labels"] + ".") if P.get("commodity_override_labels") else None)
 kw = (W - 4 * 120000) // 5; ky = 2380000
 for i, (v, c) in enumerate([(M["total_eur"], "Total value"), (M["n"], "Positions"), (M["eq_pct"], "Equities"),
-                            (M["gold_phys_pct"], "Physical gold"), (M["pa_pct"], "Private assets")]):
+                            (M["gold_phys_pct"], "Physical gold"),
+                            (M["pa_pct"], "Private assets") if ac["Private assets"] > 0 else (M["fi_pct"], "Fixed income")]):
     kpi(s, L + i * (kw + 120000), ky, kw, 720000, v, c)
 header(s, L, 3300000, 5000000, "Allocation by asset class")
 acd = {k: v for k, v in ac.items() if v > 0}
@@ -387,24 +394,47 @@ if tiles:
 card(s, 5418000, 3650000, 4600000, 3200000, "Reading the exposures", [F(x) for x in T["exposure_notes"]], accent=ORANGE, body_size=10)
 
 # ------------------------------------------------------------------ results
-s = new_slide("2026 results: what added and what cost", F(T["results_subtitle"]))
-header(s, L, 2350000, 5300000, "Contribution to YTD return by asset class (% points)")
-cdata = {k: contrib.get(k, 0) for k in sorted(contrib, key=lambda k: -contrib[k]) if abs(contrib.get(k, 0)) >= 0.005}
-lo = min(cdata.values()); hi = max(cdata.values())
-hbar(s, L, 2650000, 5300000, 3700000, cdata, colors=[MINT if v >= 0 else TIGER for v in cdata.values()],
-     num_fmt='+0.0;-0.0', minv=min(-1, lo * 1.25), maxv=max(1, hi * 1.25))
-rows = [["Sleeve", "Weight", f"YTD ({BASE})"]]
-for k in AC_ORDER:
-    if ac[k] <= 0: continue
-    r = bh_return([h for h in H if h["asset_class"] == k])
-    rows.append([k, pct(ac[k]), sgn(r)])
-def rcol(ri, ci, v):
-    if ci == 2: return MINT if v.startswith("+") else TIGER
-table(s, 6200000, 2650000, 3826000, [2.0, 0.9, 1.0], rows, size=9.5, row_h=330000, colors=rcol,
-      aligns=[PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT])
-if T.get("results_box"):
-    tb(s, 6200000, 5700000, 3826000, 1100000, [(F(T["results_box"][0]), 11, True, NAVY), (F(T["results_box"][1]), 10, False, NAVY)],
-       fill=LIGHT, margin=90000)
+if STATEMENT_ONLY:
+    s = new_slide(T.get("results_title", "2026 performance by holding"), F(T["results_subtitle"]))
+    SN = {h["desc"]: h.get("short_name") or h["desc"].title() for h in H}
+    hp = [h for h in H if perf_ok(h) and h["value_eur"] > 1000 and h["section"] != "Short-term instruments"]
+    def prow(h): return [SN[h["desc"]], wlab0(h["weight"]), sgn(h["perf_eur"])]
+    def wlab0(w): return "<0.1%" if w < 0.05 else f"{w:.1f}%"
+    def pc(ri, ci, v):
+        if ci == 2 and v[:1] in "+−-": return MINT if v.startswith("+") else TIGER
+    eqs = sorted([h for h in hp if EQ(h)], key=lambda h: -h["perf_eur"])
+    rest = []; bold = set()
+    for k in AC_ORDER:
+        if k == "Equities": continue
+        grp = sorted([h for h in hp if h["asset_class"] == k], key=lambda h: -h["perf_eur"])
+        if not grp: continue
+        rest.append([k, "\u00a0", "\u00a0"]); bold.add(len(rest))
+        rest += [prow(h) for h in grp]
+    rh = min(230000, 4500000 // (max(len(eqs), len(rest)) + 1))
+    al = [PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT]
+    table(s, L, 2350000, 4600000, [2.6, 0.8, 0.9], [["Equities", "Weight", f"Perf. ({BASE})"]] + [prow(h) for h in eqs],
+          size=8, row_h=rh, colors=pc, aligns=al)
+    table(s, 5418000, 2350000, 4608000, [2.6, 0.8, 0.9], [["Other asset classes", "Weight", f"Perf. ({BASE})"]] + rest,
+          size=8, row_h=rh, colors=pc, aligns=al, bold_rows=bold, fills={r: RGBColor(0xE4, 0xE7, 0xEE) for r in bold})
+else:
+    s = new_slide("2026 results: what added and what cost", F(T["results_subtitle"]))
+    header(s, L, 2350000, 5300000, "Contribution to YTD return by asset class (% points)")
+    cdata = {k: contrib.get(k, 0) for k in sorted(contrib, key=lambda k: -contrib[k]) if abs(contrib.get(k, 0)) >= 0.005}
+    lo = min(cdata.values()); hi = max(cdata.values())
+    hbar(s, L, 2650000, 5300000, 3700000, cdata, colors=[MINT if v >= 0 else TIGER for v in cdata.values()],
+         num_fmt='+0.0;-0.0', minv=min(-1, lo * 1.25), maxv=max(1, hi * 1.25))
+    rows = [["Sleeve", "Weight", f"YTD ({BASE})"]]
+    for k in AC_ORDER:
+        if ac[k] <= 0: continue
+        r = bh_return([h for h in H if h["asset_class"] == k])
+        rows.append([k, pct(ac[k]), sgn(r)])
+    def rcol(ri, ci, v):
+        if ci == 2: return MINT if v.startswith("+") else TIGER
+    table(s, 6200000, 2650000, 3826000, [2.0, 0.9, 1.0], rows, size=9.5, row_h=330000, colors=rcol,
+          aligns=[PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT])
+    if T.get("results_box"):
+        tb(s, 6200000, 5700000, 3826000, 1100000, [(F(T["results_box"][0]), 11, True, NAVY), (F(T["results_box"][1]), 10, False, NAVY)],
+           fill=LIGHT, margin=90000)
 
 # ------------------------------------------------------------------ best & worst
 s = new_slide("Best and worst performers year to date", F(T["best_worst_subtitle"]))
@@ -528,5 +558,5 @@ for el in keep[1:]:
     sldIdLst.remove(el); sldIdLst.append(el)
 prs.save(OUT)
 if __import__("os").environ.get("YER_DUMP"): json.dump({"M": M, "contrib": contrib, "sleeves": {k: bh_return([h for h in H if h["asset_class"] == k]) for k in AC_ORDER if ac[k] > 0}}, open(__import__("os").environ["YER_DUMP"], "w"), indent=1)
-print(f"saved {OUT}: {len(prs.slides)} slides | est. YTD {EST_YTD:+.2f}% | Europe+CH+UK equities {eq_eu_ret:+.1f}% vs rest {eq_rest_ret:+.1f}%"
+print(f"saved {OUT}: {len(prs.slides)} slides" + ("" if STATEMENT_ONLY else f" | est. YTD {EST_YTD:+.2f}% | Europe+CH+UK equities {eq_eu_ret:+.1f}% vs rest {eq_rest_ret:+.1f}%")
       + (f" | event total {M['ev_total2']}" if EV.get("enabled") else ""))
