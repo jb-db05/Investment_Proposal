@@ -34,7 +34,7 @@ rest of the conversation, and offer an updated package.
 `value_eur` / `perf_eur` for compatibility, with `base_ccy` saying which currency they are in.
 **Performance source**: set `"performance": "statement"` in the profile when the RM does not want estimates – the deck
 then shows only each holding's TW performance from the statement (results slide = per-holding table by asset class),
-and the estimate placeholders (`{est_ytd}`, `{contrib_*}`, `{eu_eq_ytd}`, `{rest_eq_ytd}`, `{gold_ytd}`) are unavailable.
+an official portfolio return can be given as `"official_ytd": <number in %>` (placeholder `{ytd}`); the estimate placeholders (`{est_ytd}`, `{contrib_*}`, `{eu_eq_ytd}`, `{rest_eq_ytd}`, `{gold_ytd}`) are unavailable.
 **Other asset classes**: `"asset_class_overrides": {"<description substring>": "<asset class>"}` moves a holding
 (e.g. a multi-asset fund booked under "Other investments" → `Multi-asset`).
 

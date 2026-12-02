@@ -295,6 +295,9 @@ STATEMENT_ONLY = P.get("performance") == "statement"
 if STATEMENT_ONLY:
     for k in ("est_ytd", "eu_eq_ytd", "rest_eq_ytd", "gold_ytd", "contrib_pa", "contrib_eq", "contrib_com"):
         M.pop(k, None)
+# Official portfolio return given by the RM (profile "official_ytd", in %): placeholder {ytd}.
+if P.get("official_ytd") is not None:
+    M["ytd"] = sgn(float(P["official_ytd"]))
 
 
 def F(text):

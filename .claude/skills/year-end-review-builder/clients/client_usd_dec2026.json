@@ -39,7 +39,7 @@
   ]
  ],
  "text": {
-  "glance_subtitle": "Growth and technology equities moved ahead this year, while gold, other metals and part of the bond book fell back.",
+  "glance_subtitle": "A negative year ({ytd} in USD): growth and technology equities moved ahead, but gold, other metals and part of the bond book fell back.",
   "glance_kpis": [
    [
     "{total_eur}",
@@ -52,8 +52,8 @@
     "TIGER"
    ],
    [
-    "{eq_pct}",
-    "Equities, % of total portfolio",
+    "{ytd}",
+    "YTD return (USD)",
     "MINT"
    ],
    [
@@ -87,7 +87,7 @@
    "Energy {energy_pct}: the iShares Global Energy ETF and YPF"
   ],
   "results_title": "2026 performance by holding",
-  "results_subtitle": "Time-weighted performance of each holding as reported in your statement, in USD. Most equities gained; commodities and several bonds fell.",
+  "results_subtitle": "Your portfolio's official return year to date is {ytd} in USD. Below, the time-weighted performance of each holding as reported in your statement.",
   "best_worst_subtitle": "Semiconductors, energy, Apple and global value led; the defence fund, China tech, silver, copper and gold lagged."
  },
  "conviction_notes": {
@@ -224,5 +224,6 @@
   "IMGP GL DIV INC": "Multi-asset"
  },
  "performance": "statement",
- "commodity_override_labels": "the silver account"
+ "commodity_override_labels": "the silver account",
+ "official_ytd": -3.0
 }
