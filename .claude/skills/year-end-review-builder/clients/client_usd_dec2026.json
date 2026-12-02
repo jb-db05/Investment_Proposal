@@ -81,7 +81,7 @@
   "sector_subtitle": "A growth tilt: technology is {it_eq_pct} of your equities, the largest sector after broad index funds.",
   "sector_footnote": "'Diversified' = broad equity index and multi-sector funds (S&P 500, MSCI World Value, Russell 2000, EM equity, Syz Core certificate). % of equities.",
   "exposure_notes": [
-   "AI {ai_pct} of the total portfolio: Invesco QQQ, the semiconductor ETF, Apple, the China Next Winners note and the SoftBank credit note",
+   "AI {ai_pct} of the total portfolio: Invesco QQQ, the semiconductor ETF, Apple and the China Next Winners note",
    "Technology {it_eq_pct} of equities, through QQQ, the semiconductor ETF, Apple and China Next Winners",
    "Defence {defence_pct}: the Decalia Aegis Defense fund, this year's weakest holding",
    "Energy {energy_pct}: the iShares Global Energy ETF and YPF"

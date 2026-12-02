@@ -448,9 +448,16 @@ top = {f"{short(d)}  ({wlab(w)})": p for d, a_, w, p, q, lo_ in ps[:10]}
 bot = {f"{short(d)}  ({wlab(w)})": p for d, a_, w, p, q, lo_ in ps[-10:][::-1]}
 header(s, L, 2350000, 4600000, f"Top 10 – performance in {BASE} (weight)")
 hbar(s, L, 2650000, 4600000, 4200000, top, color=MINT, num_fmt='+0.0"%";-0.0"%"', maxv=max(10, max(top.values()) * 1.25))
-header(s, 5418000, 2350000, 4600000, f"Bottom 10 – performance in {BASE} (weight)")
-hbar(s, 5418000, 2650000, 4600000, 4200000, bot, color=TIGER, num_fmt='+0.0"%";-0.0"%"',
-     minv=min(-10, min(bot.values()) * 1.3), maxv=max(0, max(bot.values()) * 1.3))
+if all(v <= 0 for v in bot.values()):
+    # Losses drawn as bar lengths growing to the right (same geometry as the top-10 chart), the minus sign is in
+    # the label and the title: a negative-only axis (max = 0) did not render in some PowerPoint viewers.
+    header(s, 5418000, 2350000, 4600000, f"Bottom 10 – losses in {BASE} (weight)")
+    hbar(s, 5418000, 2650000, 4600000, 4200000, {k: -v for k, v in bot.items()}, color=TIGER, num_fmt='"−"0.0"%"',
+         maxv=max(10, max(-v for v in bot.values()) * 1.25))
+else:
+    header(s, 5418000, 2350000, 4600000, f"Bottom 10 – performance in {BASE} (weight)")
+    hbar(s, 5418000, 2650000, 4600000, 4200000, bot, color=TIGER, num_fmt='+0.0"%";-0.0"%"',
+         minv=min(-10, min(bot.values()) * 1.3), maxv=max(0, max(bot.values()) * 1.3))
 
 # ------------------------------------------------------------------ optional market-event module
 EV = P.get("market_event") or {}
