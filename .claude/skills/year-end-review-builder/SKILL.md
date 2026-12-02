@@ -103,6 +103,12 @@ Market-event module only: `{ev_<segment>}`, `{ev_<segment>_abs}`, `{ev_total2}`,
 
 See `references/texts_guide.md`: client email paragraph and outlook speech notes, with the approved examples.
 
+## Translating the deck
+
+`scripts/translate_deck.py <deck> <map.json> -o <translated deck>` swaps text by exact match (layout, numbers, colours
+and charts untouched). Dump a new deck's strings with `--dump`, write the map, keep holding names in English.
+Spanish example: `references/translations/es_usd_client_dec2026.json`.
+
 ## Optional market-event module
 
 Set `market_event.enabled: true` in the profile, analyse a second statement covering the event window
