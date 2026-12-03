@@ -418,12 +418,28 @@ if STATEMENT_ONLY:
         if not grp: continue
         rest.append([k, "\u00a0", "\u00a0"]); bold.add(len(rest))
         rest += [prow(h) for h in grp]
-    rh = min(230000, 4500000 // (max(len(eqs), len(rest)) + 1))
+    left = [prow(h) for h in eqs]; lbold = set()
+    if len(rest) > 26 and len(rest) > len(left) + 4:
+        # Long statements: balance the two columns. The first rows of the other asset classes continue under the
+        # equities (left), and a group split across the columns repeats its header on the right.
+        m = max(0, (len(left) + len(rest) + 1) // 2 - len(left))
+        for i, r in enumerate(rest[:m]):
+            left.append(r)
+            if i + 1 in bold: lbold.add(len(left))
+        tail = rest[m:]; tbold = {i - m for i in bold if i > m}
+        if tail and (m + 1) not in bold:
+            hdr = next(rest[i - 1] for i in sorted(bold, reverse=True) if i <= m)
+            tail = [hdr] + tail; tbold = {1} | {i + 1 for i in tbold}
+        rest, bold = tail, tbold
+    n = max(len(left), len(rest))
+    fs = 8 if n <= 26 else 7.5
+    rh = min(230000, 4700000 // (n + 1))
     al = [PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT]
-    table(s, L, 2350000, 4600000, [2.6, 0.8, 0.9], [["Equities", "Weight", f"Perf. ({BASE})"]] + [prow(h) for h in eqs],
-          size=8, row_h=rh, colors=pc, aligns=al)
+    grey = RGBColor(0xE4, 0xE7, 0xEE)
+    table(s, L, 2350000, 4600000, [2.6, 0.8, 0.9], [["Equities", "Weight", f"Perf. ({BASE})"]] + left,
+          size=fs, row_h=rh, colors=pc, aligns=al, bold_rows=lbold, fills={r: grey for r in lbold})
     table(s, 5418000, 2350000, 4608000, [2.6, 0.8, 0.9], [["Other asset classes", "Weight", f"Perf. ({BASE})"]] + rest,
-          size=8, row_h=rh, colors=pc, aligns=al, bold_rows=bold, fills={r: RGBColor(0xE4, 0xE7, 0xEE) for r in bold})
+          size=fs, row_h=rh, colors=pc, aligns=al, bold_rows=bold, fills={r: grey for r in bold})
 else:
     s = new_slide("2026 results: what added and what cost", F(T["results_subtitle"]))
     header(s, L, 2350000, 5300000, "Contribution to YTD return by asset class (% points)")

@@ -95,7 +95,7 @@ def main():
     if missing:
         sys.exit(f"Statement is missing columns: {missing}")
 
-    cur, out, unclassified = None, [], []
+    cur, out, unclassified, netted = None, [], [], []
     for r in rows[hdr_i + 1:]:
         if r[0] in SECTIONS:
             cur = r[0]; continue
@@ -103,6 +103,16 @@ def main():
         if not desc or cur is None:
             continue
         w = num(r[idx["weight"]]) or 0
+        if isinstance(w, (int, float)) and w < 0:
+            # A negative line (e.g. a 'Transmitted' sale not yet settled) nets against the same ISIN above,
+            # so the holdings add up to the statement total; a fully offset position drops out.
+            isin_ = r[idx["isin"]]
+            prev = next((o for o in out if isin_ and o["isin"] == isin_), None)
+            if prev:
+                prev["weight"] += w; prev["value_eur"] += num(r[idx["value_eur"]]) or 0
+                if prev["weight"] <= 1e-9:
+                    out.remove(prev); netted.append((isin_, prev["desc"]))
+            continue
         if not isinstance(w, (int, float)) or w <= 0:
             continue                      # zero-weight lines (e.g. uncalled commitments) are excluded
         desc = str(desc); ccy = r[idx["ccy"]]; isin = r[idx["isin"]]
@@ -139,6 +149,8 @@ def main():
                         last_op=str(r[idx["last_op"]])[:10] if r[idx["last_op"]] else None, is_account=is_account,
                         ac_source=ac_src, class_source=cls_src, class_note=cls_note))
 
+    for n_ in netted:
+        print("NETTED OUT (offsetting negative line, e.g. pending sale):", n_)
     if unclassified:
         print("UNCLASSIFIED holdings – add them to references/classification.csv (region, sector, theme):")
         for u in unclassified: print("  ", u)
