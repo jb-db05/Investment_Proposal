@@ -70,7 +70,7 @@
   "commodity_note": "Gold and silver are held mainly through metal accounts (XAU, XAG), plus the iShares Silver Trust.",
   "region_subtitle": "The US is the largest region, mainly through technology and growth stocks, followed by the Eurozone and emerging markets.",
   "region_notes": [
-   "US stocks are {us_eq_share} of your equities; Europe {eu_eq_share} (utilities, insurers, banks, Safran, Schneider, Siemens Energy, ABB, Holcim).",
+   "US stocks are {us_eq_share} of your equities; Europe {eu_eq_share} (utilities, insurers, banks, Safran, Schneider, Siemens Energy, Nebius, ABB, Holcim).",
    "USD is {usd_pct} of assets; EUR {eur_pct}, CHF 7.3%, JPY 4.2% and GBP 3.6% come from European, Swiss, Japanese and UK stocks."
   ],
   "sector_subtitle": "Technology is the largest sector at {it_eq_pct} of your equities, followed by industrials and financials.",

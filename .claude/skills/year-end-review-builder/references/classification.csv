@@ -164,7 +164,7 @@ ALLUR/C/WTS,,US,Other,,,Allurion warrants 2029,warrant – near-zero value
 ,CH1146882308,Global,Digital assets,,,21Shares ByteTree BOLD (bitcoin + gold),ETP: risk-weighted bitcoin and gold
 ISHARES SILVER TRUST,,,,,Other metals & commodities,iShares Silver Trust,physically backed silver ETF
 CURRENT ACCOUNT IN XAU,,,,,Gold (physical),Gold (XAU) account,commodity line (RM: XAU account is a commodity)
-,US0886061086,Global,Materials,,,BHP,Australian miner (ADR)
+,US0886061086,Australia,Materials,,,BHP,Australian miner (ADR) – RM: Australia
 ,US88160R1014,US,Consumer discretionary,,,Tesla,
 ,US02079K3059,US,Communication services,AI,,Alphabet A,
 ,US69608A1088,US,Information technology,AI,,Palantir,
@@ -195,7 +195,7 @@ CURRENT ACCOUNT IN XAU,,,,,Gold (physical),Gold (XAU) account,commodity line (RM
 ,NL0011540547,Eurozone,Financials,,,ABN AMRO,
 ,IT0003242622,Eurozone,Utilities,Energy,,Terna,
 ,US0640581007,US,Financials,,,BNY Mellon,
-,NL0009805522,Global,Information technology,AI,,Nebius,AI cloud (Netherlands-domiciled)
+,NL0009805522,Eurozone,Information technology,AI,,Nebius,AI cloud (Netherlands) – RM: Netherlands
 ,US7731211089,US,Industrials,Defence,,Rocket Lab,space launch
 ,US91324P1021,US,Health care,,,UnitedHealth,
 ,US7707001027,US,Financials,,,Robinhood,
