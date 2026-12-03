@@ -454,18 +454,38 @@ def short(d):
 def wlab(w): return "<0.1%" if w < 0.05 else f"{w:.1f}%"
 top = {f"{short(d)}  ({wlab(w)})": p for d, a_, w, p, q, lo_ in ps[:10]}
 bot = {f"{short(d)}  ({wlab(w)})": p for d, a_, w, p, q, lo_ in ps[-10:][::-1]}
-header(s, L, 2350000, 4600000, f"Top 10 – performance in {BASE} (weight)")
+header(s, L, 2350000, 4600000, f"Top 10 – performance in {BASE} (% of portfolio)")
 hbar(s, L, 2650000, 4600000, 4200000, top, color=MINT, num_fmt='+0.0"%";-0.0"%"', maxv=max(10, max(top.values()) * 1.25))
 if all(v <= 0 for v in bot.values()):
     # Losses drawn as bar lengths growing to the right (same geometry as the top-10 chart), the minus sign is in
     # the label and the title: a negative-only axis (max = 0) did not render in some PowerPoint viewers.
-    header(s, 5418000, 2350000, 4600000, f"Bottom 10 – losses in {BASE} (weight)")
+    header(s, 5418000, 2350000, 4600000, f"Bottom 10 – losses in {BASE} (% of portfolio)")
     hbar(s, 5418000, 2650000, 4600000, 4200000, {k: -v for k, v in bot.items()}, color=TIGER, num_fmt='"−"0.0"%"',
          maxv=max(10, max(-v for v in bot.values()) * 1.25))
 else:
-    header(s, 5418000, 2350000, 4600000, f"Bottom 10 – performance in {BASE} (weight)")
+    header(s, 5418000, 2350000, 4600000, f"Bottom 10 – performance in {BASE} (% of portfolio)")
     hbar(s, 5418000, 2650000, 4600000, 4200000, bot, color=TIGER, num_fmt='+0.0"%";-0.0"%"',
          minv=min(-10, min(bot.values()) * 1.3), maxv=max(0, max(bot.values()) * 1.3))
+
+# ------------------------------------------------------------------ contributors & detractors
+# Contribution of each holding to the YTD return, in percentage points: start-of-period weight x performance
+# (start weight = weight / (1 + TW return), normalised over the portfolio) – RM request, 3 Dec 2026.
+if P.get("contributors_slide", True):
+    hc = {h["desc"]: start[id(h)] * (h["perf_eur"] / 100) / SW * 100 for h in H if perf_ok(h) and h["value_eur"] > 1000}
+    pos = sorted([(d, v) for d, v in hc.items() if v > 0], key=lambda x: -x[1])[:10]
+    neg = sorted([(d, v) for d, v in hc.items() if v < 0], key=lambda x: x[1])[:10]
+    WT = {h["desc"]: h["weight"] for h in H}
+    s = new_slide(T.get("contributors_title", "Main contributors and detractors"),
+                  F(T.get("contributors_subtitle", "Contribution of each holding to the year's return: its weight in the portfolio multiplied by its performance, in percentage points. In brackets, % of the portfolio.")))
+    if pos:
+        header(s, L, 2350000, 4600000, "Top 10 contributors (% points)")
+        cp = {f"{short(d)}  ({wlab(WT[d])})": v for d, v in pos}
+        hbar(s, L, 2650000, 4600000, 4200000, cp, color=MINT, num_fmt='+0.00', maxv=max(cp.values()) * 1.3)
+    if neg:
+        header(s, 5418000, 2350000, 4600000, "Top 10 detractors (% points)")
+        cn = {f"{short(d)}  ({wlab(WT[d])})": -v for d, v in neg}
+        hbar(s, 5418000, 2650000, 4600000, 4200000, cn, color=TIGER, num_fmt='"−"0.00', maxv=max(cn.values()) * 1.3)
+    print(f"contributions: sum {sum(hc.values()):+.2f} pts over {len(hc)} holdings")
 
 # ------------------------------------------------------------------ optional market-event module
 EV = P.get("market_event") or {}

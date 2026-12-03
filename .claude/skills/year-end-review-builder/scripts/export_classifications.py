@@ -23,30 +23,35 @@ wb = Workbook()
 ws = wb.active; ws.title = "Holdings"
 cols = ["Holding (statement)", "Name in deck", "ISIN", "Statement section", "Asset class (deck)", "Asset-class source",
         "Region", "Region (deck label)", "Sector", "Theme", "Commodity sub-class", "Currency",
-        f"Value ({BASE})", "Weight in portfolio (%)", f"TW perf. ({BASE}, %)", "Classification source", "Note"]
+        f"Value ({BASE})", "Weight in portfolio (%)", f"TW perf. ({BASE}, %)", "Classification source", "Note",
+        "Contribution to YTD (% points)"]
 ws.append(cols)
 for c in ws[1]:
     c.font = hdr; c.fill = PatternFill("solid", fgColor=GOLDF); c.alignment = Alignment(wrap_text=True, vertical="center")
 order = ["Cash & money market", "Fixed income", "Equities", "Structured products", "Hedge funds", "Private assets",
          "Commodities", "Multi-asset", "Digital assets"]
 H = sorted(H, key=lambda h: (order.index(h["asset_class"]) if h["asset_class"] in order else 99, -h["weight"]))
+ok = lambda h: h["perf_eur"] is not None and not (h["is_account"] and h["ccy"] not in ("XAG", "XPT"))
+_sw = sum(h["weight"] / (1 + h["perf_eur"] / 100) if ok(h) else h["weight"] for h in H)
+contrib = lambda h: round(h["weight"] / (1 + h["perf_eur"] / 100) * h["perf_eur"] / _sw, 3) if ok(h) and h["value_eur"] > 1000 else None
 for h in H:
     ws.append([h["desc"], h.get("short_name") or "", h["isin"] or "", h["section"], h["asset_class"], h.get("ac_source", ""),
                h["region"], REG.get(h["region"], h["region"]), h["sector"], h["theme"] or "", h["sub"] or "", h["ccy"],
                round(h["value_eur"], 2), round(h["weight"], 4),
-               None if h["perf_eur"] is None else round(h["perf_eur"], 2), h.get("class_source", ""), h.get("class_note", "")])
+               None if h["perf_eur"] is None else round(h["perf_eur"], 2), h.get("class_source", ""), h.get("class_note", ""), contrib(h)])
 n = len(H) + 1
 for row in ws.iter_rows(min_row=2, max_row=n):
     for c in row: c.font = body; c.border = Border(bottom=thin)
     row[12].number_format = "#,##0"; row[13].number_format = "0.00"; row[14].number_format = "+0.00;-0.00;0.00"
+    row[17].number_format = "+0.000;-0.000;0.000"
 ws.append([])
 ws.append(["Total", None, None, None, None, None, None, None, None, None, None, None,
            f"=SUM(M2:M{n})", f"=SUM(N2:N{n})"])
 for c in ws[n + 2]: c.font = bold
 ws[f"M{n+2}"].number_format = "#,##0"; ws[f"N{n+2}"].number_format = "0.00"
-for i, w in enumerate([38, 34, 15, 22, 20, 26, 22, 26, 24, 10, 24, 9, 14, 12, 12, 40, 50], 1):
+for i, w in enumerate([38, 34, 15, 22, 20, 26, 22, 26, 24, 10, 24, 9, 14, 12, 12, 40, 50, 14], 1):
     ws.column_dimensions[get_column_letter(i)].width = w
-ws.freeze_panes = "B2"; ws.auto_filter.ref = f"A1:Q{n}"
+ws.freeze_panes = "B2"; ws.auto_filter.ref = f"A1:R{n}"
 
 # ---- chart data with live formulas
 cd = wb.create_sheet("Chart data")
