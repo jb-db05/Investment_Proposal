@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Translate a built review deck with an exact-match string map (layout, numbers and colours untouched).
 
-Usage: translate_deck.py <deck.pptx> <map.json> -o <translated.pptx>
+Usage: translate_deck.py <deck.pptx> <map.json> [<client map.json> ...] -o <translated.pptx>
 The map is {"English text": "translated text"} for text runs, table cells and chart category labels.
 Unmapped strings that contain letters are printed (usually proper names, which stay as they are).
 Build the map for a new deck by dumping its strings first: translate_deck.py <deck.pptx> --dump strings.json
@@ -10,10 +10,12 @@ Example map: references/translations/es_usd_client_dec2026.json (Spanish).
 import argparse, json, re
 from pptx import Presentation
 C = "{http://schemas.openxmlformats.org/drawingml/2006/chart}"
-ap = argparse.ArgumentParser(); ap.add_argument("deck"); ap.add_argument("map", nargs="?")
+ap = argparse.ArgumentParser(); ap.add_argument("deck"); ap.add_argument("map", nargs="*", help="one or more maps; later ones win")
 ap.add_argument("-o", "--output"); ap.add_argument("--dump")
 a = ap.parse_args()
-D = json.load(open(a.map, encoding="utf-8")) if a.map else {}
+D = {}
+for m_ in a.map:
+    D.update(json.load(open(m_, encoding="utf-8")))
 # Number-agnostic fallback: a map entry written for one statement also translates the same sentence with new
 # figures (e.g. "Equities 44.3% ..." -> "Equities 44.2% ..."), provided the numbers appear in the same order in
 # the English and the translated text. Labels that are only numbers are never touched.
@@ -27,8 +29,14 @@ for k, v in D.items():
         TPL.append((rx, NUM.split(v)))
 
 
+SUFFIX = re.compile(r"^(.*?)(\s+\([^()]*\d[^()]*\))$")   # chart labels like "Name  (2.9%)"
+
+
 def lookup(t):
     if t in D: return D[t]
+    m = SUFFIX.match(t)
+    if m and m.group(1) in D:
+        return D[m.group(1)] + m.group(2)
     for rx, vparts in TPL:
         m = rx.match(t)
         if m:

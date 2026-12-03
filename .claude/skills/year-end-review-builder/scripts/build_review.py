@@ -222,14 +222,16 @@ AC_ORDER = ["Equities", "Commodities", "Private assets", "Fixed income", "Struct
             "Cash & money market", "Digital assets", "Hedge funds", "Multi-asset"]
 ac = {k: A["asset_class"].get(k, 0) for k in AC_ORDER}
 REG_LABEL = {"Eurozone": "Europe ex-UK & CH", "Commodities (no region)": "Gold & commodities (no region)",
-             "Global": "Global / multi-region", "EM": "Emerging markets"}
-EUROPE = ("Eurozone", "Switzerland", "UK")
+             "Global": "Global / multi-region", "EM": "Emerging markets",
+             "Europe": "Europe (incl. UK & CH)"}
+EUROPE = ("Eurozone", "Switzerland", "UK", "Europe")   # "Europe" = pan-European funds incl. UK & CH
 region = {REG_LABEL.get(k, k): v for k, v in A["region"].items() if v >= 0.05}
 eq_region = {REG_LABEL.get(k, k): v for k, v in A["eq_region"].items()}
 eq_sector = A["eq_sector"]
 METAL_CCY = ("XAU", "XAG", "XPT", "XPD")      # metal accounts are not currencies: always under "Other"
 ccy = {k: v for k, v in A["ccy"].items() if v >= 2 and k not in METAL_CCY}
 ccy["Other"] = sum(v for k, v in A["ccy"].items() if k not in ccy)
+if ccy["Other"] < 0.05: ccy.pop("Other")
 gold_phys = A["commodity_sub"].get("Gold (physical)", 0)
 gold_miners = A["commodity_sub"].get("Gold miners", 0)
 other_metals = A["commodity_sub"].get("Other metals & commodities", 0)
@@ -238,7 +240,9 @@ T = P.get("text", {})
 
 
 def sgn(v, d=1):
-    return "n/a" if v is None else f"{v:+.{d}f}%".replace("-", "−")
+    if v is None: return "n/a"
+    if round(v, d) == 0: return f"{0:.{d}f}%"          # no "−0.0%" / "+0.0%"
+    return f"{v:+.{d}f}%".replace("-", "−")
 
 
 def pts(v):
@@ -281,7 +285,7 @@ M = {  # placeholders available to profile / outlook texts
     "white_metals_range": (f"{max(wm):.0f}% to {min(wm):.0f}%".replace("-", "−") if wm else "n/a"),
     "ai_pct": pct(theme.get("AI", 0)), "defence_pct": pct(theme.get("Defence", 0)), "energy_pct": pct(theme.get("Energy", 0)),
     "eq_pct": pct(ac["Equities"]), "com_pct": pct(ac["Commodities"]), "pa_pct": pct(ac["Private assets"]),
-    "fi_pct": pct(ac["Fixed income"]), "hf_pct": pct(ac["Hedge funds"]), "cash_pct": pct(ac["Cash & money market"]),
+    "fi_pct": pct(ac["Fixed income"]), "sp_pct": pct(ac["Structured products"]), "hf_pct": pct(ac["Hedge funds"]), "cash_pct": pct(ac["Cash & money market"]),
     "usd_pct": pct(A["ccy"].get("USD", 0)), "chf_pct": pct(A["ccy"].get("CHF", 0)), "eur_pct": pct(A["ccy"].get("EUR", 0)),
     "it_eq_pct": pct(eq_sector.get("Information technology", 0)),
     "eu_eq_share": pct(sum(A["eq_region"].get(k, 0) for k in EUROPE)), "us_eq_share": pct(A["eq_region"].get("US", 0)),
@@ -377,7 +381,7 @@ header(s, L, 2350000, 4600000, "Whole portfolio by region")
 hbar(s, L, 2650000, 4600000, 3000000, region, colors=[MINT if "Gold" in k else SLATE for k in region])
 header(s, 5418000, 2350000, 4600000, "Equity sleeve by region")
 hbar(s, 5418000, 2600000, 4600000, 1950000, eq_region,
-     colors=[SKY if k in ("Europe ex-UK & CH", "Switzerland", "UK") else RGBColor(0xC5, 0xCB, 0xD8) for k in eq_region], size=8.5)
+     colors=[SKY if k in ("Europe ex-UK & CH", "Switzerland", "UK", "Europe") else RGBColor(0xC5, 0xCB, 0xD8) for k in eq_region], size=8.5)
 header(s, 5418000, 4600000, 4600000, "Currency exposure")
 hbar(s, 5418000, 4880000, 4600000, 2150000, ccy, color=GOLD, size=8.5, gap=40)
 tb(s, L, 5750000, 4600000, 1250000, [("What stands out", 11, True, NAVY)] + [(F(x), 9.5, False, NAVY) for x in T["region_notes"]],
