@@ -583,8 +583,8 @@ table(s, 5550000, 2350000, 4476000, [1.5, 1.4, 1.4], rows, size=9.5, row_h=33000
 card(s, 5550000, 5100000, 4476000, 1800000, po["styles_card"]["title"], po["styles_card"]["lines"], accent=MAUVE, body_size=11)
 
 # ------------------------------------------------------------------ Important Information (disclaimer)
-# Template layout "Disclaimer (general)" carries the English text; the slide sits third from last
-# (antepenultimate) in every deck – RM request, 3 Dec 2026. "disclaimer_slide": false turns it off.
+# Template layout "Disclaimer (general)" carries the English text; the slide is the penultimate one
+# (just before the closing page) in every deck – RM request, 3 Dec 2026 (corrected from antepenultimate). "disclaimer_slide": false turns it off.
 disc = None
 if P.get("disclaimer_slide", True):
     disc = prs.slides.add_slide(next(l for l in prs.slide_layouts if l.name == "Disclaimer (general)"))
@@ -598,7 +598,7 @@ ids = list(sldIdLst)
 final_page = ids[template_n - 1]
 keep = [ids[0]] + [i for i in ids[template_n:] if i is not disc] + [final_page]
 if disc is not None:
-    keep.insert(len(keep) - 2, disc)
+    keep.insert(len(keep) - 1, disc)
 for el in ids:
     if el not in keep:
         prs.part.drop_rel(el.get('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id'))
