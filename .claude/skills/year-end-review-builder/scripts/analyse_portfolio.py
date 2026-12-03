@@ -48,6 +48,19 @@ def header_map(hdr):
     return idx, (base.pop() if base else None)
 
 
+def num(v):
+    """Custodian exports sometimes carry a date/time cell format on numeric columns, so openpyxl returns
+    datetime/time objects: convert them back to the underlying Excel serial number."""
+    import datetime as _dt
+    if isinstance(v, _dt.datetime):
+        # openpyxl maps serials 1..59 from 1899-12-31 (Excel's 1900 leap-year quirk), the rest from 1899-12-30
+        base = _dt.datetime(1899, 12, 31) if _dt.datetime(1900, 1, 1) <= v < _dt.datetime(1900, 3, 1) else _dt.datetime(1899, 12, 30)
+        return (v - base).total_seconds() / 86400
+    if isinstance(v, _dt.time):
+        return (v.hour * 3600 + v.minute * 60 + v.second + v.microsecond / 1e6) / 86400
+    return v
+
+
 def load_classification(path):
     rows = list(csv.DictReader(open(path, encoding="utf-8")))
     return [r for r in rows if (r.get("match") or r.get("isin"))]
@@ -89,7 +102,7 @@ def main():
         desc = r[idx["desc"]]
         if not desc or cur is None:
             continue
-        w = r[idx["weight"]] or 0
+        w = num(r[idx["weight"]]) or 0
         if not isinstance(w, (int, float)) or w <= 0:
             continue                      # zero-weight lines (e.g. uncalled commitments) are excluded
         desc = str(desc); ccy = r[idx["ccy"]]; isin = r[idx["isin"]]
@@ -115,7 +128,7 @@ def main():
         else:
             unclassified.append((isin, desc, cur)); region, sector, theme = "Global", "Other", ""
         out.append(dict(section=cur, asset_class=ac, sub=sub, isin=isin, desc=desc, short_name=short, ccy=ccy,
-                        value_eur=r[idx["value_eur"]] or 0, weight=w, perf_eur=r[idx["perf_eur"]], perf_qc=r[idx["perf_qc"]],
+                        value_eur=num(r[idx["value_eur"]]) or 0, weight=w, perf_eur=num(r[idx["perf_eur"]]), perf_qc=num(r[idx["perf_qc"]]),
                         region=region, sector=sector, theme=theme,
                         last_op=str(r[idx["last_op"]])[:10] if r[idx["last_op"]] else None, is_account=is_account))
 

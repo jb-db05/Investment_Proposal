@@ -227,8 +227,9 @@ EUROPE = ("Eurozone", "Switzerland", "UK")
 region = {REG_LABEL.get(k, k): v for k, v in A["region"].items() if v >= 0.05}
 eq_region = {REG_LABEL.get(k, k): v for k, v in A["eq_region"].items()}
 eq_sector = A["eq_sector"]
-ccy = {k: v for k, v in A["ccy"].items() if v >= 2}
-ccy["Other"] = sum(v for k, v in A["ccy"].items() if v < 2)
+METAL_CCY = ("XAU", "XAG", "XPT", "XPD")      # metal accounts are not currencies: always under "Other"
+ccy = {k: v for k, v in A["ccy"].items() if v >= 2 and k not in METAL_CCY}
+ccy["Other"] = sum(v for k, v in A["ccy"].items() if k not in ccy)
 gold_phys = A["commodity_sub"].get("Gold (physical)", 0)
 gold_miners = A["commodity_sub"].get("Gold miners", 0)
 other_metals = A["commodity_sub"].get("Other metals & commodities", 0)
@@ -297,7 +298,7 @@ if STATEMENT_ONLY:
         M.pop(k, None)
 # Official portfolio return given by the RM (profile "official_ytd", in %): placeholder {ytd}.
 if P.get("official_ytd") is not None:
-    M["ytd"] = sgn(float(P["official_ytd"]))
+    M["ytd"] = sgn(float(P["official_ytd"]), int(P.get("official_ytd_decimals", 1)))
 
 
 def F(text):

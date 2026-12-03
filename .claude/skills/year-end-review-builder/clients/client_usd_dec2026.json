@@ -1,10 +1,10 @@
 {
- "_about": "Growth-oriented USD client, year-end review Dec 2026 (statement of 1 Dec 2026). Performance = statement TW figures only, no estimates (RM's instruction).",
+ "_about": "Growth-oriented USD client, year-end review Dec 2026 (statement of 2 Dec 2026 (first built on 1 Dec)). Performance = statement TW figures only, no estimates (RM's instruction).",
  "cover": {
   "title": "Year-End\u000bPortfolio Review 2026",
   "tagline": "Growth-oriented USD portfolio · {total_eur}",
   "prepared_for": "Prepared for our client",
-  "date_line": "Portfolio data as of 1 December 2026"
+  "date_line": "Portfolio data as of 2 December 2026"
  },
  "outlook_file": "outlook_2027H1.json",
  "client_profile": {
@@ -225,5 +225,6 @@
  },
  "performance": "statement",
  "commodity_override_labels": "the silver account",
- "official_ytd": -3.0
+ "official_ytd": -2.77,
+ "official_ytd_decimals": 2
 }

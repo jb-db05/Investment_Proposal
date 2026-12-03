@@ -7,19 +7,41 @@ Unmapped strings that contain letters are printed (usually proper names, which s
 Build the map for a new deck by dumping its strings first: translate_deck.py <deck.pptx> --dump strings.json
 Example map: references/translations/es_usd_client_dec2026.json (Spanish).
 """
-import argparse, json
+import argparse, json, re
 from pptx import Presentation
 C = "{http://schemas.openxmlformats.org/drawingml/2006/chart}"
 ap = argparse.ArgumentParser(); ap.add_argument("deck"); ap.add_argument("map", nargs="?")
 ap.add_argument("-o", "--output"); ap.add_argument("--dump")
 a = ap.parse_args()
 D = json.load(open(a.map, encoding="utf-8")) if a.map else {}
+# Number-agnostic fallback: a map entry written for one statement also translates the same sentence with new
+# figures (e.g. "Equities 44.3% ..." -> "Equities 44.2% ..."), provided the numbers appear in the same order in
+# the English and the translated text. Labels that are only numbers are never touched.
+NUM = re.compile(r"[+−-]?\d+(?:[.,]\d+)?")
+TPL = []
+for k, v in D.items():
+    nk, nv = NUM.findall(k), NUM.findall(v)
+    if nk and nk == nv and NUM.sub("", k).strip(" %().,/·–-"):
+        parts = NUM.split(k)
+        rx = re.compile("^" + "([+−-]?\\d+(?:[.,]\\d+)?)".join(re.escape(x) for x in parts) + "$")
+        TPL.append((rx, NUM.split(v)))
+
+
+def lookup(t):
+    if t in D: return D[t]
+    for rx, vparts in TPL:
+        m = rx.match(t)
+        if m:
+            g = m.groups()
+            return "".join(vp + (g[i] if i < len(g) else "") for i, vp in enumerate(vparts))
+    return None
 prs = Presentation(a.deck); seen, miss = [], set()
 
 def run(r):
     t = r.text
     if t.strip() and t not in seen: seen.append(t)
-    if t in D: r.text = D[t]
+    tt = lookup(t)
+    if tt is not None: r.text = tt
     elif any(c.isalpha() for c in t): miss.add(t)
 
 def walk(shapes):
@@ -37,7 +59,8 @@ def walk(shapes):
             for cat in sh.chart._chartSpace.iter(C + "cat"):
                 for v in cat.iter(C + "v"):
                     if v.text and v.text not in seen: seen.append(v.text)
-                    if v.text in D: v.text = D[v.text]
+                    tt = lookup(v.text or "")
+                    if tt is not None: v.text = tt
 
 for s in prs.slides: walk(s.shapes)
 if a.dump:
