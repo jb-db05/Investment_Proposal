@@ -15,17 +15,14 @@
   "energy_not_diversifier": true,
   "notes": "Only the risk profile was given; other settings are the defaults."
  },
- "commodity_overrides": [],
+ "commodity_overrides": [
+  "M&R EARTHS"
+ ],
  "theme_tiles": [
   [
    "AI",
    "AI / tech",
    "TIGER"
-  ],
-  [
-   "Defence",
-   "Defence",
-   "SLATE"
   ]
  ],
  "text": {
@@ -55,14 +52,14 @@
   "your_portfolio": [
    "Fixed income {fi_pct}: US corporate and high-yield bond funds, emerging-market debt and a few direct bonds",
    "Equities {eq_pct}, mainly US index funds (S&P 500, equal-weight S&P 500, Nasdaq 100)",
-   "Structured products {sp_pct}; cash and liquidity fund {cash_pct}; gold {gold_pct}"
+   "Structured products {sp_pct}; cash and liquidity fund {cash_pct}; commodities {com_pct}, of which gold {gold_pct}"
   ],
   "what_drove": [
    "US equities led: the equal-weight S&P 500, Nasdaq 100, global financials and S&P 500 funds were the best holdings",
    "The uranium and rare-earths bonus note and the M&R Earths ETF fell most; gold also declined",
    "Bonds were mixed: short-dated US credit positive; Argentina, the EUR bond ETF and the Nestlé bond (in USD) lower"
   ],
-  "commodity_note": "Gold is held through the SPDR Gold Trust, a physically backed ETF.",
+  "commodity_note": "Gold is held through the SPDR Gold Trust, a physically backed ETF; the other commodity holding is the WisdomTree M&R Earths ETF (rare-earth and strategic metals).",
   "region_subtitle": "A US-centred portfolio in US dollars: almost half of your assets are in the US, and a quarter in global funds.",
   "region_notes": [
    "US stocks are {us_eq_share} of your equities; the rest is mainly global funds and the Syz Core certificate.",
@@ -71,10 +68,9 @@
   "sector_subtitle": "Broad index funds dominate: technology, through the Nasdaq 100 fund, is {it_eq_pct} of your equities.",
   "sector_footnote": "'Diversified' = broad equity index and multi-sector funds (S&P 500, equal-weight S&P 500, Dow Jones, Europe 350, MFS global, Syz Core certificate). % of equities.",
   "exposure_notes": [
-   "AI {ai_pct} of the total portfolio: the Invesco QQQ (Nasdaq 100) fund",
-   "Defence {defence_pct}: the TCM capital-protected note on Leonardo",
-   "Uranium and rare earths: the BIL bonus note and the WisdomTree M&R Earths ETF, the two weakest holdings this year",
-   "Energy: no meaningful exposure"
+   "AI {ai_pct} of the total portfolio: the Invesco QQQ (Nasdaq 100) fund and the TCM capital-protected note on the Leonteq Select AI Equity Index",
+   "Uranium and rare earths: the BIL bonus note (structured products) and the WisdomTree M&R Earths ETF (commodities), the two weakest holdings this year",
+   "Defence and energy: no meaningful exposure"
   ],
   "results_title": "2026 performance by holding",
   "results_subtitle": "Your portfolio's official return year to date is {ytd} in USD. Below, the time-weighted performance of each holding as reported in your statement.",
@@ -217,7 +213,7 @@
   "FRANKLIN WEST H/Y": "Fixed income"
  },
  "performance": "statement",
- "commodity_override_labels": "",
+ "commodity_override_labels": "the WisdomTree M&R Earths ETF",
  "official_ytd": -1.77,
  "official_ytd_decimals": 2
 }
