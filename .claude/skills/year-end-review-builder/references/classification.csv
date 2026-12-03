@@ -113,3 +113,30 @@ DOLPHIN NOTE SX5E-SMI-SPX,,Global,Diversified,,,Dolphin note Euro Stoxx 50 / SMI
 BIL BONUS 20% URA-REMX,,Global,Materials,,,BIL bonus note uranium / rare earths,
 BNP CPN EWZ-INDA-EIDO-EWW,,EM,Diversified,,,BNP coupon note Brazil / India / Indonesia / Mexico,
 ,IE000KHX9DX6,Global,Materials,,,WisdomTree M&R Earths ETF,held as equity unless the client classifies it as a commodity
+ISHARES USD SH/DUR BD,,US,Diversified credit,,,iShares USD Short Duration Corp Bond ETF,
+ISHARES USD TREAS 20+,,US,Government,,,iShares USD Treasury 20+y ETF,
+MFS MERIDIAN EM DB LOC,,EM,Government,,,MFS EM Debt Local Currency,
+PIMCO CAP SEC,,Global,Financials,,,PIMCO Capital Securities,bank capital securities
+,US922646AT10,EM,Government,,,Venezuela 2018 (in default),defaulted sovereign
+,US922646AS37,EM,Government,,,Venezuela 2027 (in default),defaulted sovereign
+3% HYUNDAI FEB27,,US,Consumer discretionary,,,Hyundai Capital America 2027,
+,XS1422866456,EM,Government,,,City of Buenos Aires 2027,
+HCA JUN28,,US,Health care,,,HCA 2028,
+GOLDM SACHS AUG28,,US,Financials,,,Goldman Sachs 2028,
+,XS2200244072,EM,Government,,,Argentina 2029 (EUR),
+,US040114HT09,EM,Government,,,Argentina 2035,
+B/AIRES PROV 37,,EM,Government,,,Buenos Aires Province 2037,
+ADIDAS,,Eurozone,Consumer discretionary,,,Adidas,
+ARK ETF NEXT GEN INTERNET,,US,Information technology,AI,,ARK Next Generation Internet ETF,
+DEFIANCE QUANTUM,,US,Information technology,AI,,Defiance Quantum ETF,
+FRANK TEMP EUROLAND,,Eurozone,Diversified,,,Franklin Templeton Euroland,
+GLOBAL X CLOUD,,US,Information technology,AI,,Global X Cloud Computing ETF,
+,LU1001145348,Eurozone,Diversified,,,GS Europe High Dividend (USD),
+GRANAHAN US FOC GRWTH,,US,Diversified,,,Granahan US Focused Growth,
+ISHARES STOXX EUROPE 600,,Europe,Diversified,,,iShares Stoxx Europe 600,
+ISHRS NASDAQ 100,,US,Information technology,AI,,iShares Nasdaq 100 ETF,
+KRANESHARES CSI CHINA INT,,EM,Communication services,,,KraneShares CSI China Internet,
+ALLUR/C/WTS,,US,Other,,,Allurion warrants 2029,warrant – near-zero value
+,US3899302075,Global,Digital assets,,,Grayscale Bitcoin Mini Trust ETF,
+,US3896371099,Global,Digital assets,,,Grayscale Bitcoin Trust ETF,
+,USP989MJBL47,EM,Energy,Energy,,YPF 2027,YPF bond

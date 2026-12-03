@@ -19,7 +19,7 @@ SKILL = Path(__file__).resolve().parents[1]
 SECTIONS = {
     "Cash": "Cash & money market", "Short-term instruments": "Cash & money market", "Bonds": "Fixed income",
     "Equities": "Equities", "Structured products": "Structured products", "Hedge Funds": "Hedge funds",
-    "Private Assets": "Private assets", "Gold and other commodities": "Commodities", "Other investments": "Digital assets",
+    "Private Assets": "Private assets", "Gold and other commodities": "Commodities", "Other investments": "Digital assets", "Derivatives": "Derivatives",
 }
 CASH_REGION = {"CHF": "Switzerland", "EUR": "Eurozone", "GBP": "UK", "USD": "US"}
 COL = {  # normalised header -> key

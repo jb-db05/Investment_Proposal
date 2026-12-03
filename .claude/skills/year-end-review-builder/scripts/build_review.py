@@ -48,7 +48,7 @@ BODY = "Nunito Sans"; BOLD = "Nunito Sans ExtraBold"
 
 AC_COLORS = {"Equities": SKY, "Commodities": MINT, "Private assets": MAUVE, "Fixed income": SLATE,
              "Structured products": PEACH, "Cash & money market": GOLD, "Digital assets": ORANGE,
-             "Hedge funds": NAVY, "Multi-asset": GREY}
+             "Hedge funds": NAVY, "Multi-asset": GREY, "Derivatives": PEACH}
 
 L = 666000; R = 10026000; W = R - L          # content box
 TOTAL = A["total_eur"]
@@ -219,7 +219,7 @@ COLOR = {"NAVY": NAVY, "GOLD": GOLD, "SLATE": SLATE, "MINT": MINT, "ORANGE": ORA
          "MAUVE": MAUVE, "SKY": SKY, "PEACH": PEACH, "GREY": GREY}
 H = A["holdings"]
 AC_ORDER = ["Equities", "Commodities", "Private assets", "Fixed income", "Structured products",
-            "Cash & money market", "Digital assets", "Hedge funds", "Multi-asset"]
+            "Cash & money market", "Digital assets", "Hedge funds", "Multi-asset", "Derivatives"]
 ac = {k: A["asset_class"].get(k, 0) for k in AC_ORDER}
 REG_LABEL = {"Eurozone": "Europe ex-UK & CH", "Commodities (no region)": "Gold & commodities (no region)",
              "Global": "Global / multi-region", "EM": "Emerging markets",
@@ -285,7 +285,7 @@ M = {  # placeholders available to profile / outlook texts
     "white_metals_range": (f"{max(wm):.0f}% to {min(wm):.0f}%".replace("-", "−") if wm else "n/a"),
     "ai_pct": pct(theme.get("AI", 0)), "defence_pct": pct(theme.get("Defence", 0)), "energy_pct": pct(theme.get("Energy", 0)),
     "eq_pct": pct(ac["Equities"]), "com_pct": pct(ac["Commodities"]), "pa_pct": pct(ac["Private assets"]),
-    "fi_pct": pct(ac["Fixed income"]), "sp_pct": pct(ac["Structured products"]), "hf_pct": pct(ac["Hedge funds"]), "cash_pct": pct(ac["Cash & money market"]),
+    "fi_pct": pct(ac["Fixed income"]), "sp_pct": pct(ac["Structured products"]), "da_pct": pct(ac["Digital assets"]), "hf_pct": pct(ac["Hedge funds"]), "cash_pct": pct(ac["Cash & money market"]),
     "usd_pct": pct(A["ccy"].get("USD", 0)), "chf_pct": pct(A["ccy"].get("CHF", 0)), "eur_pct": pct(A["ccy"].get("EUR", 0)),
     "it_eq_pct": pct(eq_sector.get("Information technology", 0)),
     "eu_eq_share": pct(sum(A["eq_region"].get(k, 0) for k in EUROPE)), "us_eq_share": pct(A["eq_region"].get("US", 0)),
@@ -362,7 +362,7 @@ for i, (v, c) in enumerate([(M["total_eur"], "Total value"), (M["n"], "Positions
                             (M["pa_pct"], "Private assets") if ac["Private assets"] > 0 else (M["fi_pct"], "Fixed income")]):
     kpi(s, L + i * (kw + 120000), ky, kw, 720000, v, c)
 header(s, L, 3300000, 5000000, "Allocation by asset class")
-acd = {k: v for k, v in ac.items() if v > 0}
+acd = {k: v for k, v in ac.items() if v >= 0.05}   # negligible lines (e.g. a near-zero warrant) are not drawn
 cols = [AC_COLORS[k] for k in acd]
 donut(s, L, 3620000, 2500000, 2500000, acd, cols)
 legend(s, L + 2600000, 3700000, 2700000, acd, cols)
