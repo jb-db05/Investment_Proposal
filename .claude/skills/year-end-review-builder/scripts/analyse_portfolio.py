@@ -155,6 +155,16 @@ def main():
                         last_op=str(r[idx["last_op"]])[:10] if r[idx["last_op"]] else None, is_account=is_account,
                         ac_source=ac_src, class_source=cls_src, class_note=cls_note))
 
+    excl = set(profile.get("exclude_asset_classes", []))
+    if excl:
+        # RM asks to review only part of the portfolio (e.g. equities, cash and commodities): the other asset classes
+        # are dropped and the weights are rescaled to the remaining value.
+        dropped = [o for o in out if o["asset_class"] in excl]
+        out = [o for o in out if o["asset_class"] not in excl]
+        tot = sum(o["value_eur"] for o in out)
+        for o in out: o["weight"] = o["value_eur"] / tot * 100
+        unclassified = [u for u in unclassified if any(o["desc"] == u[1] for o in out)]
+        print(f"EXCLUDED {len(dropped)} holdings in {sorted(excl)}: USD/EUR {sum(o['value_eur'] for o in dropped):,.0f}")
     for n_ in netted:
         print("NETTED OUT (offsetting negative line, e.g. pending sale):", n_)
     if unclassified:

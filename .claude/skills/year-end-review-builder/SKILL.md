@@ -37,6 +37,7 @@ then shows only each holding's TW performance from the statement (results slide 
 an official portfolio return can be given as `"official_ytd": <number in %>` (placeholder `{ytd}`); the estimate placeholders (`{est_ytd}`, `{contrib_*}`, `{eu_eq_ytd}`, `{rest_eq_ytd}`, `{gold_ytd}`) are unavailable.
 The "Main contributors and detractors" slide (start weight × YTD return, in % points) is on by default (`"contributors_slide": false` turns it off). `"performers_slide": false` drops the "Best and worst performers" slide when the RM wants the contributors slide to replace it.
 Every deck carries the **Important Information** (disclaimer) slide from the template layout "Disclaimer (general)", in English, as the penultimate slide (just before the closing page) – RM standing rule from 3 Dec 2026; `"disclaimer_slide": false` only if the RM asks.
+`"exclude_asset_classes": [...]` drops whole asset classes (e.g. structured products, options, crypto ETFs) and rescales the weights when the RM wants a partial review; the YTD KPI is then labelled as the total portfolio's.
 **Other asset classes**: `"asset_class_overrides": {"<description substring>": "<asset class>"}` moves a holding
 (e.g. a multi-asset fund booked under "Other investments" → `Multi-asset`).
 

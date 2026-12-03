@@ -363,7 +363,8 @@ kw = (W - 4 * 120000) // 5; ky = 2380000
 for i, (v, c) in enumerate([(M["total_eur"], "Total value"), (M["n"], "Positions"), (M["eq_pct"], "Equities"),
                             (M["gold_phys_pct"], "Physical gold"),
                             (M["pa_pct"], "Private assets") if ac["Private assets"] > 0 else
-                            (M["fi_pct"], "Fixed income") if ac["Fixed income"] > 0 else (M["sp_pct"], "Structured products")]):
+                            (M["fi_pct"], "Fixed income") if ac["Fixed income"] > 0 else
+                            (M["sp_pct"], "Structured products") if ac["Structured products"] > 0 else (M["cash_pct"], "Cash")]):
     kpi(s, L + i * (kw + 120000), ky, kw, 720000, v, c)
 header(s, L, 3300000, 5000000, "Allocation by asset class")
 acd = {k: v for k, v in ac.items() if v >= 0.05}   # negligible lines (e.g. a near-zero warrant) are not drawn
