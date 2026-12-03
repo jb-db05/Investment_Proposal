@@ -51,6 +51,9 @@ python3 $SK/scripts/analyse_portfolio.py "<statement.xlsx>" --profile $SK/client
 # 3. build the deck and the slide-6 spreadsheet
 python3 $SK/scripts/build_review.py --analysis analysis.json --profile $SK/clients/<client>.json -o "Year-End Portfolio Review 2026 - <client>.pptx"
 python3 $SK/scripts/export_sectors.py analysis.json "Equities by sector and themes - <date>.xlsx"
+# ALWAYS deliver the classification workbook with the deck (RM request, 3 Dec 2026): every holding with the
+# class / region / sector / theme used, its source, and the chart data rebuilt with live formulas
+python3 $SK/scripts/export_classifications.py analysis.json "Classifications - <client> - <date>.xlsx"
 python3 /mnt/skills/public/xlsx/scripts/recalc.py "Equities by sector and themes - <date>.xlsx"   # if available
 ```
 
@@ -96,7 +99,8 @@ Market-event module only: `{ev_<segment>}`, `{ev_<segment>_abs}`, `{ev_total2}`,
 2. Grep the deck text for `~`, `≈`, `n/a`, `Source:`, `{` – all must be absent.
 3. Render (`soffice --headless --convert-to pdf`, then `pdftoppm`) and look at every slide: no overflow,
    no truncated chart labels, no empty cards.
-4. Report to the RM: valuation date, total, estimated YTD, top/bottom performers, any new classifications,
+4. Recalc the classification workbook (no formula errors) and check its "Chart data" totals match the deck.
+5. Report to the RM: valuation date, total, estimated YTD, top/bottom performers, any new classifications,
    and anything you could not verify.
 
 ## Companion texts (write them when asked, in the RM's language and in English)

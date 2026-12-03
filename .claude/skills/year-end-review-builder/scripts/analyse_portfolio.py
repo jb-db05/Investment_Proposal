@@ -106,11 +106,11 @@ def main():
         if not isinstance(w, (int, float)) or w <= 0:
             continue                      # zero-weight lines (e.g. uncalled commitments) are excluded
         desc = str(desc); ccy = r[idx["ccy"]]; isin = r[idx["isin"]]
-        ac = SECTIONS[cur]
+        ac = SECTIONS[cur]; ac_src = "Statement section"
         if any(k in desc.upper() for k in overrides):
-            ac = "Commodities"
+            ac = "Commodities"; ac_src = "Client override (commodity)"
         for k, v in ac_overrides.items():
-            if k in desc.upper(): ac = v
+            if k in desc.upper(): ac = v; ac_src = f"Client override ({v})"
         is_account = desc.startswith(("CURRENT ACCOUNT", "INCOME TO BE"))
         c = classify(table, isin, desc)
         sub, short = "", (c or {}).get("short_name") or ""
@@ -121,16 +121,23 @@ def main():
                 else "Gold miners" if "GOLD MINERS" in desc.upper() else "Other metals & commodities")
         elif cur == "Cash":
             region, sector, theme = CASH_REGION.get(ccy, "Other"), "Cash", ""
+            c = None
         elif cur == "Short-term instruments" and "FID." in desc.upper():
             region, sector, theme = CASH_REGION.get(ccy, "Other"), "Money market", ""
         elif c:
             region, sector, theme = c["region"], c["sector"], c.get("theme") or ""
         else:
             unclassified.append((isin, desc, cur)); region, sector, theme = "Global", "Other", ""
+        cls_src = ("Commodity rule" if ac == "Commodities" and not (c and c.get("commodity_sub")) else
+                   "Cash rule (account currency)" if cur == "Cash" else
+                   (f"Classification list – ISIN {c['isin']}" if c.get("isin") else f"Classification list – match '{c['match']}'") if c else
+                   "Money-market rule" if cur == "Short-term instruments" else "UNCLASSIFIED")
+        cls_note = (c or {}).get("note") or ""
         out.append(dict(section=cur, asset_class=ac, sub=sub, isin=isin, desc=desc, short_name=short, ccy=ccy,
                         value_eur=num(r[idx["value_eur"]]) or 0, weight=w, perf_eur=num(r[idx["perf_eur"]]), perf_qc=num(r[idx["perf_qc"]]),
                         region=region, sector=sector, theme=theme,
-                        last_op=str(r[idx["last_op"]])[:10] if r[idx["last_op"]] else None, is_account=is_account))
+                        last_op=str(r[idx["last_op"]])[:10] if r[idx["last_op"]] else None, is_account=is_account,
+                        ac_source=ac_src, class_source=cls_src, class_note=cls_note))
 
     if unclassified:
         print("UNCLASSIFIED holdings – add them to references/classification.csv (region, sector, theme):")
