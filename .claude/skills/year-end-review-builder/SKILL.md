@@ -97,7 +97,7 @@ Market-event module only: `{ev_<segment>}`, `{ev_<segment>_abs}`, `{ev_total2}`,
 
 1. `python3 /mnt/skills/public/pptx/scripts/office/validate.py <deck> --original <template>` → must pass.
 2. Grep the deck text for `~`, `≈`, `n/a`, `Source:`, `{` – all must be absent.
-3. Render (`soffice --headless --convert-to pdf`, then `pdftoppm`) and look at every slide: no overflow,
+3. Export the PDF with `scripts/export_pdf.py deck.pptx` (plain `soffice` turns the orange gradient titles black), render with `pdftoppm` and look at every slide: no overflow,
    no truncated chart labels, no empty cards.
 4. Recalc the classification workbook (no formula errors) and check its "Chart data" totals match the deck.
 5. Report to the RM: valuation date, total, estimated YTD, top/bottom performers, any new classifications,
