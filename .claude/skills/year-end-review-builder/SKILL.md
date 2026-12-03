@@ -35,6 +35,7 @@ rest of the conversation, and offer an updated package.
 **Performance source**: set `"performance": "statement"` in the profile when the RM does not want estimates – the deck
 then shows only each holding's TW performance from the statement (results slide = per-holding table by asset class),
 an official portfolio return can be given as `"official_ytd": <number in %>` (placeholder `{ytd}`); the estimate placeholders (`{est_ytd}`, `{contrib_*}`, `{eu_eq_ytd}`, `{rest_eq_ytd}`, `{gold_ytd}`) are unavailable.
+The "Main contributors and detractors" slide (start weight × YTD return, in % points) is on by default (`"contributors_slide": false` turns it off). `"performers_slide": false` drops the "Best and worst performers" slide when the RM wants the contributors slide to replace it.
 **Other asset classes**: `"asset_class_overrides": {"<description substring>": "<asset class>"}` moves a holding
 (e.g. a multi-asset fund booked under "Other investments" → `Multi-asset`).
 
