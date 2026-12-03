@@ -163,3 +163,78 @@ ALLUR/C/WTS,,US,Other,,,Allurion warrants 2029,warrant – near-zero value
 ,US97717X7012,Eurozone,Diversified,,,WisdomTree Europe Hedged Equity,
 ,CH1146882308,Global,Digital assets,,,21Shares ByteTree BOLD (bitcoin + gold),ETP: risk-weighted bitcoin and gold
 ISHARES SILVER TRUST,,,,,Other metals & commodities,iShares Silver Trust,physically backed silver ETF
+CURRENT ACCOUNT IN XAU,,,,,Gold (physical),Gold (XAU) account,commodity line (RM: XAU account is a commodity)
+,US0886061086,Global,Materials,,,BHP,Australian miner (ADR)
+,US88160R1014,US,Consumer discretionary,,,Tesla,
+,US02079K3059,US,Communication services,AI,,Alphabet A,
+,US69608A1088,US,Information technology,AI,,Palantir,
+,CNE1000003G1,EM,Financials,,,ICBC (H),China
+,KYG6683N1034,EM,Financials,,,Nu Holdings,Brazil fintech
+,GB00B63H8491,UK,Industrials,Defence,,Rolls-Royce,
+,CH0012214059,Switzerland,Materials,,,Holcim,
+,US8740391003,EM,Information technology,AI,,TSMC (ADR),Taiwan
+,US00287Y1091,US,Health care,,,AbbVie,
+,US5951121038,US,Information technology,AI,,Micron Technology,
+,US67066G1040,US,Information technology,AI,,Nvidia,
+,KYG4124C1096,EM,Industrials,,,Grab,South-East Asia
+,IT0003128367,Eurozone,Utilities,Energy,,Enel,
+,ES0144580Y14,Eurozone,Utilities,Energy,,Iberdrola,
+,US0231351067,US,Consumer discretionary,AI,,Amazon,
+,CH0012221716,Switzerland,Industrials,,,ABB,
+,US21037T1097,US,Utilities,Energy,,Constellation Energy,
+,US4432011082,US,Industrials,Defence,,Howmet Aerospace,
+,FR0000073272,Eurozone,Industrials,Defence,,Safran,
+,LU0950671825,Japan,Diversified,,,UBS Core MSCI Japan ETF,
+,IE00B5L8K969,EM,Diversified,,,iShares MSCI EM Asia ETF,
+,CH0031768937,Switzerland,Diversified,,,iShares SLI ETF,
+,IE00004PGEY9,Eurozone,Diversified,,,JPM Eurozone Research Enhanced ETF,
+,JP3893600001,Japan,Industrials,,,Mitsui & Co,
+,JP3890350006,Japan,Financials,,,Sumitomo Mitsui Financial,
+,GB00BYWVDP49,UK,Financials,,,Sabre Insurance,
+,CH0237935637,Switzerland,Diversified,,,iShares Swiss Dividend ETF,
+,NL0011540547,Eurozone,Financials,,,ABN AMRO,
+,IT0003242622,Eurozone,Utilities,Energy,,Terna,
+,US0640581007,US,Financials,,,BNY Mellon,
+,NL0009805522,Global,Information technology,AI,,Nebius,AI cloud (Netherlands-domiciled)
+,US7731211089,US,Industrials,Defence,,Rocket Lab,space launch
+,US91324P1021,US,Health care,,,UnitedHealth,
+,US7707001027,US,Financials,,,Robinhood,
+,KYG651631007,US,Industrials,,,Joby Aviation,
+,US04626A1034,US,Information technology,AI,,Astera Labs,
+,US00217D1000,US,Communication services,,,AST SpaceMobile,
+,US09175A2069,US,Financials,,,Bitmine Immersion,ether treasury company
+,FR0000121972,Eurozone,Industrials,Energy,,Schneider Electric,electrification
+,DE000ENER6Y0,Eurozone,Industrials,Energy,,Siemens Energy,
+,US1491231015,US,Industrials,,,Caterpillar,
+,US82621A2033,Eurozone,Industrials,Energy,,Siemens Energy (ADR),
+,US2193501051,US,Information technology,AI,,Corning,
+,GB00BDR05C01,UK,Utilities,Energy,,National Grid,
+,US9113631090,US,Industrials,,,United Rentals,
+,US5324571083,US,Health care,,,Eli Lilly,
+,US1717793095,US,Information technology,AI,,Ciena,
+,US75734B1008,US,Communication services,,,Reddit,
+,US31816X1063,US,Industrials,Defence,,Firefly Aerospace,
+,US4612021034,US,Information technology,,,Intuit,
+,IE00BZCQB185,EM,Diversified,,,iShares MSCI India ETF,
+,IE00B27YCK28,EM,Diversified,,,iShares MSCI EM Latin America ETF,
+,US78392B2060,EM,Information technology,AI,,SK Hynix (ADS),Korea
+,US46222L1089,US,Information technology,AI,,IonQ,quantum computing
+,US98956A1051,US,Information technology,,,Zeta Global,
+,US4642864007,EM,Diversified,,,iShares MSCI Brazil ETF,
+,CH1453399078,US,Utilities,Energy,,Autocall Bloom / Constellation / Cummins,structured product
+,CH1525989294,Global,Materials,,,Autocall gold / copper,structured product
+,CH1476726497,US,Information technology,AI,,Autocall Lemonade / Palantir,structured product
+,CH1453394012,US,Information technology,AI,,Autocall Robinhood / AppLovin / Astera Labs,structured product
+,CH1491773623,US,Financials,,,Note Robinhood / Coinbase / Bitmine (EUR),structured product
+,CH1491773631,US,Financials,,,Note Robinhood / Coinbase / Bitmine (USD),structured product
+,CH1556902976,US,Information technology,AI,,Note Alphabet / Ciena / IonQ,structured product
+,CH1569384493,US,Information technology,AI,,Autocall KLA / Lam Research / Agilent,structured product
+,CH1497149273,Global,Industrials,Defence,,Autocall Leonardo / Rocket Lab / Safran,structured product
+,CH1497149265,US,Industrials,,,Autocall Caterpillar / Symbotic,structured product
+,CH1590060112,US,Information technology,AI,,Note AMD / Intel / SanDisk,structured product
+,CH1530337950,US,Utilities,Energy,,Autocall Bloom / Constellation / Vistra,structured product
+,CH1555857700,US,Information technology,AI,,Autocall Applied Digital / Nebius,structured product
+,CH1556909435,US,Industrials,Defence,,Autocall AST SpaceMobile / Rocket Lab,structured product
+,XS3426348937,EM,Diversified,,,Autocall MSCI Korea ETF,structured product
+,CH1593774057,US,Information technology,AI,,Autocall Broadcom / Ciena / Corning,structured product
+,US46438R2040,Global,Digital assets,,,iShares Ethereum Trust ETF,

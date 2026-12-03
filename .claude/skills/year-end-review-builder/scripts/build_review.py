@@ -250,7 +250,8 @@ def pts(v):
 
 
 def perf_ok(h):
-    return h["perf_eur"] is not None and not (h["is_account"] and h["ccy"] not in ("XAG", "XPT"))
+    # written options: the statement TW perf of a short option is not meaningful for a client deck
+    return h["perf_eur"] is not None and h["asset_class"] != "Derivatives" and not (h["is_account"] and h["ccy"] not in ("XAU", "XAG", "XPT"))
 
 
 def bh_return(hs):
@@ -284,6 +285,7 @@ M = {  # placeholders available to profile / outlook texts
     "gold_ytd": f"{bh_return([h for h in H if h['sub'] == 'Gold (physical)']) or 0:.0f}%".replace("-", "−"),
     "white_metals_range": (f"{max(wm):.0f}% to {min(wm):.0f}%".replace("-", "−") if wm else "n/a"),
     "ai_pct": pct(theme.get("AI", 0)), "defence_pct": pct(theme.get("Defence", 0)), "energy_pct": pct(theme.get("Energy", 0)),
+    "deriv_pct": pct(ac.get("Derivatives", 0)).replace("-", "−"),
     "eq_pct": pct(ac["Equities"]), "com_pct": pct(ac["Commodities"]), "pa_pct": pct(ac["Private assets"]),
     "fi_pct": pct(ac["Fixed income"]), "sp_pct": pct(ac["Structured products"]), "da_pct": pct(ac["Digital assets"]), "hf_pct": pct(ac["Hedge funds"]), "cash_pct": pct(ac["Cash & money market"]),
     "usd_pct": pct(A["ccy"].get("USD", 0)), "chf_pct": pct(A["ccy"].get("CHF", 0)), "eur_pct": pct(A["ccy"].get("EUR", 0)),
@@ -355,11 +357,13 @@ divider(dv[0], dv[1])
 
 # ------------------------------------------------------------------ asset class
 s = new_slide("Allocation by asset class",
+              F(T["asset_class_subtitle"]) if T.get("asset_class_subtitle") else
               F("Commodities include " + P["commodity_override_labels"] + ".") if P.get("commodity_override_labels") else None)
 kw = (W - 4 * 120000) // 5; ky = 2380000
 for i, (v, c) in enumerate([(M["total_eur"], "Total value"), (M["n"], "Positions"), (M["eq_pct"], "Equities"),
                             (M["gold_phys_pct"], "Physical gold"),
-                            (M["pa_pct"], "Private assets") if ac["Private assets"] > 0 else (M["fi_pct"], "Fixed income")]):
+                            (M["pa_pct"], "Private assets") if ac["Private assets"] > 0 else
+                            (M["fi_pct"], "Fixed income") if ac["Fixed income"] > 0 else (M["sp_pct"], "Structured products")]):
     kpi(s, L + i * (kw + 120000), ky, kw, 720000, v, c)
 header(s, L, 3300000, 5000000, "Allocation by asset class")
 acd = {k: v for k, v in ac.items() if v >= 0.05}   # negligible lines (e.g. a near-zero warrant) are not drawn
@@ -418,6 +422,32 @@ if STATEMENT_ONLY:
         if not grp: continue
         rest.append([k, "\u00a0", "\u00a0"]); bold.add(len(rest))
         rest += [prow(h) for h in grp]
+    al = [PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT]
+    grey = RGBColor(0xE4, 0xE7, 0xEE)
+    PAGE_ROWS = 27                     # rows per column that still read at 8 pt
+if STATEMENT_ONLY and len(eqs) + len(rest) > 2 * PAGE_ROWS:
+    # Very long statements (e.g. 60+ single stocks): the table runs over as many slides as needed, two columns
+    # per slide, each group with its own header row (repeated when a group continues in the next column).
+    flat = [(["Equities", "\u00a0", "\u00a0"], True)] + [(prow(h), False) for h in eqs] + \
+           [(r, i + 1 in bold) for i, r in enumerate(rest)]
+    cols, cur_hdr = [], None
+    col = []
+    for r, is_h in flat:
+        if is_h: cur_hdr = r
+        if len(col) == PAGE_ROWS or (is_h and len(col) >= PAGE_ROWS - 2):   # no orphan group header at the bottom
+            cols.append(col); col = [] if is_h else [(cur_hdr, True)]
+        col.append((r, is_h))
+    cols.append(col)
+    rh = min(230000, 4700000 // (PAGE_ROWS + 1))
+    for pi in range(0, len(cols), 2):
+        if pi:
+            s = new_slide(T.get("results_title", "2026 performance by holding") + " (continued)")
+        for ci, c in enumerate(cols[pi:pi + 2]):
+            hb = {i + 1 for i, (_, h_) in enumerate(c) if h_}
+            table(s, L if ci == 0 else 5418000, 2350000, 4600000, [2.6, 0.8, 0.9],
+                  [["Holding", "Weight", f"Perf. ({BASE})"]] + [r for r, _ in c],
+                  size=8, row_h=rh, colors=pc, aligns=al, bold_rows=hb, fills={r: grey for r in hb})
+elif STATEMENT_ONLY:
     left = [prow(h) for h in eqs]; lbold = set()
     if len(rest) > 26 and len(rest) > len(left) + 4:
         # Long statements: balance the two columns. The first rows of the other asset classes continue under the
@@ -434,8 +464,6 @@ if STATEMENT_ONLY:
     n = max(len(left), len(rest))
     fs = 8 if n <= 26 else 7.5
     rh = min(230000, 4700000 // (n + 1))
-    al = [PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT]
-    grey = RGBColor(0xE4, 0xE7, 0xEE)
     table(s, L, 2350000, 4600000, [2.6, 0.8, 0.9], [["Equities", "Weight", f"Perf. ({BASE})"]] + left,
           size=fs, row_h=rh, colors=pc, aligns=al, bold_rows=lbold, fills={r: grey for r in lbold})
     table(s, 5418000, 2350000, 4608000, [2.6, 0.8, 0.9], [["Other asset classes", "Weight", f"Perf. ({BASE})"]] + rest,

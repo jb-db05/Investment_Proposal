@@ -112,8 +112,11 @@ def main():
                 prev["weight"] += w; prev["value_eur"] += num(r[idx["value_eur"]]) or 0
                 if prev["weight"] <= 1e-9:
                     out.remove(prev); netted.append((isin_, prev["desc"]))
-            continue
-        if not isinstance(w, (int, float)) or w <= 0:
+                continue
+            if cur != "Derivatives":
+                continue
+            # written options (short calls/puts) are liabilities: kept with their negative value and weight
+        elif not isinstance(w, (int, float)) or w <= 0:
             continue                      # zero-weight lines (e.g. uncalled commitments) are excluded
         desc = str(desc); ccy = r[idx["ccy"]]; isin = r[idx["isin"]]
         ac = SECTIONS[cur]; ac_src = "Statement section"
@@ -134,6 +137,8 @@ def main():
             c = None
         elif cur == "Short-term instruments" and "FID." in desc.upper():
             region, sector, theme = CASH_REGION.get(ccy, "Other"), "Money market", ""
+        elif cur == "Derivatives" and not c:
+            region, sector, theme = "Global", "Options", ""     # written options: no performance, no region of their own
         elif c:
             region, sector, theme = c["region"], c["sector"], c.get("theme") or ""
         else:
@@ -141,7 +146,8 @@ def main():
         cls_src = ("Commodity rule" if ac == "Commodities" and not (c and c.get("commodity_sub")) else
                    "Cash rule (account currency)" if cur == "Cash" else
                    (f"Classification list – ISIN {c['isin']}" if c.get("isin") else f"Classification list – match '{c['match']}'") if c else
-                   "Money-market rule" if cur == "Short-term instruments" else "UNCLASSIFIED")
+                   "Money-market rule" if cur == "Short-term instruments" else
+                   "Derivatives rule (written option)" if cur == "Derivatives" else "UNCLASSIFIED")
         cls_note = (c or {}).get("note") or ""
         out.append(dict(section=cur, asset_class=ac, sub=sub, isin=isin, desc=desc, short_name=short, ccy=ccy,
                         value_eur=num(r[idx["value_eur"]]) or 0, weight=w, perf_eur=num(r[idx["perf_eur"]]), perf_qc=num(r[idx["perf_qc"]]),
@@ -165,8 +171,8 @@ def main():
         if normed and s: d = {k: v / s * 100 for k, v in d.items()}
         return dict(sorted(d.items(), key=lambda x: -x[1]))
 
-    perf = [o for o in out if (not o["is_account"] or o["ccy"] in ("XAG", "XPT"))
-            and o["section"] != "Short-term instruments" and o["perf_eur"] is not None and o["value_eur"] > 1000]
+    perf = [o for o in out if (not o["is_account"] or o["ccy"] in ("XAU", "XAG", "XPT"))
+            and o["section"] not in ("Short-term instruments", "Derivatives") and o["perf_eur"] is not None and o["value_eur"] > 1000]
     perf.sort(key=lambda o: -o["perf_eur"])
     res = dict(base_ccy=base_ccy, total_eur=sum(o["value_eur"] for o in out), n=len(out), holdings=out,
                asset_class=agg("asset_class"), commodity_sub=agg("sub", lambda o: o["asset_class"] == "Commodities"),
