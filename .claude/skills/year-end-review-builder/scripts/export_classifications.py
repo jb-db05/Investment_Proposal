@@ -32,8 +32,9 @@ order = ["Cash & money market", "Fixed income", "Equities", "Structured products
          "Commodities", "Multi-asset", "Digital assets"]
 H = sorted(H, key=lambda h: (order.index(h["asset_class"]) if h["asset_class"] in order else 99, -h["weight"]))
 ok = lambda h: h["perf_eur"] is not None and h["asset_class"] != "Derivatives" and not (h["is_account"] and h["ccy"] not in ("XAU", "XAG", "XPT"))
-_sw = sum(h["weight"] / (1 + h["perf_eur"] / 100) if ok(h) else h["weight"] for h in H)
-contrib = lambda h: round(h["weight"] / (1 + h["perf_eur"] / 100) * h["perf_eur"] / _sw, 3) if ok(h) and h["value_eur"] > 1000 else None
+_st = lambda h: h.get("start_weight") or h["weight"] / (1 + h["perf_eur"] / 100)
+_sw = sum(_st(h) if ok(h) else h["weight"] for h in H)
+contrib = lambda h: round(_st(h) * h["perf_eur"] / _sw, 3) if ok(h) and (h["value_eur"] > 1000 or h.get("written_off")) else None
 for h in H:
     ws.append([h["desc"], h.get("short_name") or "", h["isin"] or "", h["section"], h["asset_class"], h.get("ac_source", ""),
                h["region"], REG.get(h["region"], h["region"]), h["sector"], h["theme"] or "", h["sub"] or "", h["ccy"],

@@ -257,7 +257,7 @@ def perf_ok(h):
 def bh_return(hs):
     """Buy-and-hold return of a group: current weights vs start weights w/(1+r)."""
     hs = [h for h in hs if perf_ok(h)]
-    sw = sum(h["weight"] / (1 + h["perf_eur"] / 100) for h in hs)
+    sw = sum(h.get("start_weight") or h["weight"] / (1 + h["perf_eur"] / 100) for h in hs)
     return (sum(h["weight"] for h in hs) / sw - 1) * 100 if sw else None
 
 
@@ -265,7 +265,7 @@ def bh_return(hs):
 start, contrib = {}, {}
 for h in H:
     r = (h["perf_eur"] or 0) / 100 if perf_ok(h) else 0.0
-    sw = h["weight"] / (1 + r); start[id(h)] = sw
+    sw = h.get("start_weight") or h["weight"] / (1 + r); start[id(h)] = sw
     contrib[h["asset_class"]] = contrib.get(h["asset_class"], 0.0) + sw * r
 SW = sum(start.values())
 contrib = {k: v / SW * 100 for k, v in contrib.items()}
@@ -410,9 +410,9 @@ card(s, 5418000, 3650000, 4600000, 3200000, "Reading the exposures", [F(x) for x
 if STATEMENT_ONLY:
     s = new_slide(T.get("results_title", "2026 performance by holding"), F(T["results_subtitle"]))
     SN = {h["desc"]: h.get("short_name") or h["desc"].title() for h in H}
-    hp = [h for h in H if perf_ok(h) and h["value_eur"] > 1000 and h["section"] != "Short-term instruments"]
+    hp = [h for h in H if perf_ok(h) and (h["value_eur"] > 1000 or h.get("written_off")) and h["section"] != "Short-term instruments"]
     def prow(h): return [SN[h["desc"]], wlab0(h["weight"]), sgn(h["perf_eur"])]
-    def wlab0(w): return "<0.1%" if w < 0.05 else f"{w:.1f}%"
+    def wlab0(w): return "0.0%" if w == 0 else "<0.1%" if w < 0.05 else f"{w:.1f}%"
     def pc(ri, ci, v):
         if ci == 2 and v[:1] in "+−-": return MINT if v.startswith("+") else TIGER
     eqs = sorted([h for h in hp if EQ(h)], key=lambda h: -h["perf_eur"])
@@ -454,6 +454,7 @@ elif STATEMENT_ONLY:
         # Long statements: balance the two columns. The first rows of the other asset classes continue under the
         # equities (left), and a group split across the columns repeats its header on the right.
         m = max(0, (len(left) + len(rest) + 1) // 2 - len(left))
+        while m > 0 and m in bold: m -= 1       # never leave a group header alone at the bottom of the left column
         for i, r in enumerate(rest[:m]):
             left.append(r)
             if i + 1 in bold: lbold.add(len(left))
@@ -495,7 +496,7 @@ SHORT = {h["desc"]: h.get("short_name") or "" for h in H}
 def short(d):
     s_ = SHORT.get(d) or d.title()
     return s_
-def wlab(w): return "<0.1%" if w < 0.05 else f"{w:.1f}%"
+def wlab(w): return "0.0%" if w == 0 else "<0.1%" if w < 0.05 else f"{w:.1f}%"
 if P.get("performers_slide", True):
     s = new_slide("Best and worst performers year to date", F(T["best_worst_subtitle"]))
     ps = [x for x in A["perf_sorted"] if x[3] is not None]
@@ -518,7 +519,7 @@ if P.get("performers_slide", True):
 # Contribution of each holding to the YTD return, in percentage points: start-of-period weight x performance
 # (start weight = weight / (1 + TW return), normalised over the portfolio) – RM request, 3 Dec 2026.
 if P.get("contributors_slide", True):
-    hc = {h["desc"]: start[id(h)] * (h["perf_eur"] / 100) / SW * 100 for h in H if perf_ok(h) and h["value_eur"] > 1000}
+    hc = {h["desc"]: start[id(h)] * (h["perf_eur"] / 100) / SW * 100 for h in H if perf_ok(h) and (h["value_eur"] > 1000 or h.get("written_off"))}
     pos = sorted([(d, v) for d, v in hc.items() if v > 0], key=lambda x: -x[1])[:10]
     neg = sorted([(d, v) for d, v in hc.items() if v < 0], key=lambda x: x[1])[:10]
     WT = {h["desc"]: h["weight"] for h in H}

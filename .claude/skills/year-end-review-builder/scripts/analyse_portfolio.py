@@ -165,6 +165,19 @@ def main():
         for o in out: o["weight"] = o["value_eur"] / tot * 100
         unclassified = [u for u in unclassified if any(o["desc"] == u[1] for o in out)]
         print(f"EXCLUDED {len(dropped)} holdings in {sorted(excl)}: USD/EUR {sum(o['value_eur'] for o in dropped):,.0f}")
+    # Positions that fell to zero during the year are not in the statement ('non-zero-balance positions' only).
+    # The RM gives them in the profile: "written_off": [{"desc", "short_name", "asset_class", "start_value",
+    # "region", "sector", "theme"}]. They enter with weight 0, performance -100% and an explicit start weight.
+    tot_now = sum(o["value_eur"] for o in out)
+    for wo in profile.get("written_off", []):
+        out.append(dict(section="Written off (not in statement)", asset_class=wo.get("asset_class", "Equities"), sub="",
+                        isin=wo.get("isin"), desc=wo["desc"], short_name=wo.get("short_name", ""), ccy=wo.get("ccy", base_ccy),
+                        value_eur=0.0, weight=0.0, perf_eur=-100.0, perf_qc=-100.0,
+                        region=wo.get("region", "Global"), sector=wo.get("sector", "Other"), theme=wo.get("theme", ""),
+                        last_op=None, is_account=False, written_off=True,
+                        start_weight=wo["start_value"] / tot_now * 100, start_value=wo["start_value"],
+                        ac_source="RM (written off, not in statement)", class_source="RM (written off, not in statement)",
+                        class_note=wo.get("note", f"Position written off in 2026; start value {wo['start_value']:,.0f} given by the RM")))
     for n_ in netted:
         print("NETTED OUT (offsetting negative line, e.g. pending sale):", n_)
     if unclassified:
@@ -182,7 +195,7 @@ def main():
         return dict(sorted(d.items(), key=lambda x: -x[1]))
 
     perf = [o for o in out if (not o["is_account"] or o["ccy"] in ("XAU", "XAG", "XPT"))
-            and o["section"] not in ("Short-term instruments", "Derivatives") and o["perf_eur"] is not None and o["value_eur"] > 1000]
+            and o["section"] not in ("Short-term instruments", "Derivatives") and o["perf_eur"] is not None and (o["value_eur"] > 1000 or o.get("written_off"))]
     perf.sort(key=lambda o: -o["perf_eur"])
     res = dict(base_ccy=base_ccy, total_eur=sum(o["value_eur"] for o in out), n=len(out), holdings=out,
                asset_class=agg("asset_class"), commodity_sub=agg("sub", lambda o: o["asset_class"] == "Commodities"),
