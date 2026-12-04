@@ -39,7 +39,7 @@
   ]
  ],
  "text": {
-  "glance_subtitle": "A negative year ({ytd} in USD): growth and technology equities moved ahead, but the Verso Eat Just certificate was written off, and gold, other metals and part of the bond book fell back.",
+  "glance_subtitle": "A negative year ({ytd} in USD): growth and technology equities moved ahead, but gold, other metals and part of the bond book fell back.",
   "glance_kpis": [
    [
     "{total_eur}",
@@ -69,7 +69,7 @@
   ],
   "what_drove": [
    "Technology and energy led: the semiconductor ETF, the global energy ETF and Apple were the best equity holdings",
-   "The Verso certificate on Eat Just was written off (−100%), the largest loss; gold, silver and copper also fell",
+   "Gold, silver and copper fell; the defence fund and the China tech note were the weakest equities",
    "Bonds were mixed: short US corporates positive, Argentina 2041 and the SoftBank note lower"
   ],
   "commodity_note": "Gold is held through the SPDR Gold Trust, a physically backed ETF; other metals are the silver account and the WisdomTree copper ETC.",
@@ -83,12 +83,12 @@
   "exposure_notes": [
    "AI {ai_pct} of the total portfolio: Invesco QQQ, the semiconductor ETF, Apple and the China Next Winners note",
    "Technology {it_eq_pct} of equities, through QQQ, the semiconductor ETF, Apple and China Next Winners",
-   "Defence {defence_pct}: the Decalia Aegis Defense fund, the weakest listed equity this year",
+   "Defence {defence_pct}: the Decalia Aegis Defense fund, this year's weakest holding",
    "Energy {energy_pct}: the iShares Global Energy ETF and YPF"
   ],
   "results_title": "2026 performance by holding",
   "results_subtitle": "Your portfolio's official return year to date is {ytd} in USD. Below, the time-weighted performance of each holding as reported in your statement.",
-  "best_worst_subtitle": "Semiconductors, energy, Apple and global value led; the Verso Eat Just certificate (written off), the defence fund, China tech, silver, copper and gold lagged."
+  "best_worst_subtitle": "Semiconductors, energy, Apple and global value led; the defence fund, China tech, silver, copper and gold lagged."
  },
  "conviction_notes": {
   "3": "Technology is {it_eq_pct} of your equities: sensitive to long yields",
@@ -226,16 +226,5 @@
  "performance": "statement",
  "commodity_override_labels": "the silver account",
  "official_ytd": -2.77,
- "official_ytd_decimals": 2,
- "written_off": [
-  {
-   "desc": "VERSO-CT EAT JUST",
-   "short_name": "Verso certificate on Eat Just",
-   "asset_class": "Equities",
-   "start_value": 50000,
-   "region": "US",
-   "sector": "Consumer staples",
-   "note": "Verso certificate on Eat Just (private food-tech company); USD 50k on 1 Jan 2026, written off during 2026 – RM, 4 Dec 2026"
-  }
- ]
+ "official_ytd_decimals": 2
 }

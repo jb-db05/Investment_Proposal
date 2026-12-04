@@ -26,7 +26,7 @@
   ]
  ],
  "text": {
-  "glance_subtitle": "A negative year ({ytd} in USD): US equities and short-dated credit gained, while gold, the uranium and rare-earths positions and some bonds fell.",
+  "glance_subtitle": "A negative year ({ytd} in USD): US equities and short-dated credit gained; the Verso Eat Just certificate lost all its value, and gold and the uranium and rare-earths positions fell.",
   "glance_kpis": [
    [
     "{total_eur}",
@@ -56,7 +56,7 @@
   ],
   "what_drove": [
    "US equities led: the equal-weight S&P 500, Nasdaq 100, global financials and S&P 500 funds were the best holdings",
-   "The uranium and rare-earths bonus note and the M&R Earths ETF fell most; gold also declined",
+   "The Verso certificate on Eat Just lost all its value (−100%), the worst performer; the uranium and rare-earths positions and gold also fell",
    "Bonds were mixed: short-dated US credit positive; Argentina, the EUR bond ETF and the Nestlé bond (in USD) lower"
   ],
   "commodity_note": "Gold is held through the SPDR Gold Trust, a physically backed ETF; the other commodity holding is the WisdomTree M&R Earths ETF (rare-earth and strategic metals).",
@@ -69,12 +69,12 @@
   "sector_footnote": "'Diversified' = broad equity index and multi-sector funds (S&P 500, equal-weight S&P 500, Dow Jones, Europe 350, MFS global, Syz Core certificate). % of equities.",
   "exposure_notes": [
    "AI {ai_pct} of the total portfolio: the Invesco QQQ (Nasdaq 100) fund and the TCM capital-protected note on the Leonteq Select AI Equity Index",
-   "Uranium and rare earths: the BIL bonus note (structured products) and the WisdomTree M&R Earths ETF (commodities), the two weakest holdings this year",
+   "Uranium and rare earths: the BIL bonus note (structured products) and the WisdomTree M&R Earths ETF (commodities), the weakest listed holdings this year",
    "Defence and energy: no meaningful exposure"
   ],
   "results_title": "2026 performance by holding",
   "results_subtitle": "Your portfolio's official return year to date is {ytd} in USD. Below, the time-weighted performance of each holding as reported in your statement.",
-  "best_worst_subtitle": "US equity funds, global financials and the Dolphin note led; the uranium and rare-earths positions, gold and some EUR and Argentine bonds lagged."
+  "best_worst_subtitle": "US equity funds, global financials and the Dolphin note led; the Verso Eat Just certificate, the uranium and rare-earths positions and gold lagged."
  },
  "conviction_notes": {
   "3": "Technology is {it_eq_pct} of your equities",
@@ -215,5 +215,17 @@
  "performance": "statement",
  "commodity_override_labels": "the WisdomTree M&R Earths ETF",
  "official_ytd": -1.77,
- "official_ytd_decimals": 2
+ "official_ytd_decimals": 2,
+ "written_off": [
+  {
+   "desc": "VERSO-CT-EAT JUST JUL28",
+   "isin": "XX9971366564",
+   "short_name": "Verso certificate on Eat Just",
+   "asset_class": "Hedge funds",
+   "start_value": 50000,
+   "region": "US",
+   "sector": "Consumer staples",
+   "note": "Verso certificate on Eat Just (private food-tech company), booked under Hedge Funds; USD 50k on 1 Jan 2026, now valued at 0 – RM, 4 Dec 2026"
+  }
+ ]
 }
