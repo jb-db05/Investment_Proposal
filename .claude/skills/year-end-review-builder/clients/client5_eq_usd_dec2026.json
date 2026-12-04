@@ -1,6 +1,6 @@
 {
  "performers_slide": false,
- "_about": "Client 5, equity/cash/commodities view (RM 3 Dec 2026): structured products, written options and crypto ETFs excluded.",
+ "_about": "Client 5, equities/cash/commodities + crypto ETFs view (RM 3–4 Dec 2026): structured products and written options excluded.",
  "cover": {
   "title": "Year-End\u000bPortfolio Review 2026",
   "tagline": "USD portfolio · {total_eur}",
@@ -34,11 +34,11 @@
   ]
  ],
  "text": {
-  "glance_subtitle": "A negative year ({ytd} in USD for the total portfolio): Amazon, Micron, Nebius, TSMC and financials such as BNY Mellon gained; AST SpaceMobile, Robinhood, Nvidia, Grab and silver weighed.",
+  "glance_subtitle": "A negative year ({ytd} in USD for the total portfolio): Amazon, Micron, Nebius, TSMC and financials such as BNY Mellon gained; AST SpaceMobile, Robinhood, Nvidia, Grab, silver and bitcoin weighed.",
   "glance_kpis": [
    [
     "{total_eur}",
-    "Equities, cash & commodities",
+    "Value of this review",
     "TIGER"
    ],
    [
@@ -59,13 +59,13 @@
   ],
   "your_portfolio": [
    "Equities {eq_pct}: 52 stocks, led by Palantir, Nvidia, Tesla, Amazon and Alphabet, plus 7 regional ETFs (Japan, Eurozone, Switzerland, emerging markets)",
-   "Gold and silver {com_pct}; cash {cash_pct}",
-   "This review covers equities, cash and commodities only: structured products, written options and crypto ETFs are left out"
+   "Gold and silver {com_pct}; bitcoin and ether ETFs {da_pct}; cash {cash_pct}",
+   "This review leaves out the structured products and written options"
   ],
   "what_drove": [
    "Winners: Amazon, Micron, Nebius and TSMC in technology, and financials such as BNY Mellon and Sabre Insurance",
    "Main detractors: AST SpaceMobile, Robinhood, Nvidia and Grab",
-   "Silver (−37%) and gold (−19%) also weighed"
+   "Silver (−37%), bitcoin (−32%) and gold (−19%) also weighed"
   ],
   "commodity_note": "Gold and silver are held mainly through metal accounts (XAU, XAG), plus the iShares Silver Trust.",
   "region_subtitle": "The US is the largest region, mainly through technology and growth stocks, followed by the Eurozone and emerging markets.",
@@ -82,9 +82,9 @@
    "Technology {it_eq_pct} of equities"
   ],
   "results_title": "2026 performance by holding",
-  "results_subtitle": "The official return of your total portfolio year to date is {ytd} in USD. Below, the time-weighted performance of each equity and commodity holding as reported in your statement.",
+  "results_subtitle": "The official return of your total portfolio year to date is {ytd} in USD. Below, the time-weighted performance of each holding in this review as reported in your statement.",
   "best_worst_subtitle": "Not shown (performers slide off).",
-  "asset_class_subtitle": "This review covers only equities, cash and commodities ({total_eur}); structured products, written options and crypto ETFs are left out."
+  "asset_class_subtitle": "This review covers equities, cash, commodities and crypto ETFs ({total_eur}); structured products and written options are left out."
  },
  "conviction_notes": {
   "3": "Technology is {it_eq_pct} of your equities",
@@ -226,7 +226,6 @@
  "official_ytd_decimals": 2,
  "exclude_asset_classes": [
   "Structured products",
-  "Derivatives",
-  "Digital assets"
+  "Derivatives"
  ]
 }
