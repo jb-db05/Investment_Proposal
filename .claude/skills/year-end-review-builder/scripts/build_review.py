@@ -305,6 +305,10 @@ if STATEMENT_ONLY:
 # Official portfolio return given by the RM (profile "official_ytd", in %): placeholder {ytd}.
 if P.get("official_ytd") is not None:
     M["ytd"] = sgn(float(P["official_ytd"]), int(P.get("official_ytd_decimals", 1)))
+# Several accounts combined (no combined figure from the RM): "official_ytd_accounts": {"00": 0.32, "01": -3.51}
+# gives one placeholder per account, {ytd_00}, {ytd_01}… – the deck never blends them into one number.
+for k_, v_ in (P.get("official_ytd_accounts") or {}).items():
+    M[f"ytd_{k_}"] = sgn(float(v_), int(P.get("official_ytd_decimals", 1)))
 
 
 def F(text):

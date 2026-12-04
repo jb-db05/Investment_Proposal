@@ -238,3 +238,51 @@ CURRENT ACCOUNT IN XAU,,,,,Gold (physical),Gold (XAU) account,commodity line (RM
 ,XS3426348937,EM,Diversified,,,Autocall MSCI Korea ETF,structured product
 ,CH1593774057,US,Information technology,AI,,Autocall Broadcom / Ciena / Corning,structured product
 ,US46438R2040,Global,Digital assets,,,iShares Ethereum Trust ETF,
+,IE00BDZRXR46,EM,Diversified credit,,,NB EM Debt Short Duration,
+,USP7807HAT25,EM,Energy,Energy,,PDVSA 2024 (in default),Venezuela state oil company
+,XS0294364954,EM,Energy,Energy,,PDVSA 2027 (in default),Venezuela state oil company
+,XS0294367205,EM,Energy,Energy,,PDVSA 2037 (in default),Venezuela state oil company
+,USE7S78BAB82,EM,Energy,Energy,,Pan American Energy 2027,Argentina
+,USP8388TAB00,EM,Government,,,Province of Salta 2027,Argentine province
+,USP58809BH95,EM,Real estate,,,IRSA 2028,Argentina
+,US71647NBE85,EM,Energy,Energy,,Petrobras 2030,Brazil
+,XS3261834314,EM,Government,,,Ukraine 2032,
+,XS3237223311,EM,Government,,,City of Buenos Aires 2033,
+,US900123AY60,EM,Government,,,Turkey 2036,
+,USP25619AC41,EM,Government,,,Province of Chubut 2036,Argentine province
+,XS2385151738,EM,Government,,,Buenos Aires Province 2037 (3.5%),Argentine province
+,US040114HU71,EM,Government,,,Argentina 2038,Argentina sovereign
+,US105756BW95,EM,Government,,,Brazil 2045,
+,US105756CA66,EM,Government,,,Brazil 2029,
+,ES0113900J37,Eurozone,Financials,,,Banco Santander,
+,US0594603039,EM,Financials,,,Bradesco (ADR),Brazil
+,US19260Q1076,US,Financials,,,Coinbase,
+,US4642871846,EM,Diversified,,,iShares China Large-Cap ETF,
+,IE00B5BMR087,US,Diversified,,,iShares Core S&P 500 ETF,
+,US46434V5140,EM,Diversified,,,iShares MSCI China ETF,
+,IE00BF2K4B19,Global,Utilities,,,ClearBridge Infrastructure Value,listed infrastructure
+,FR0010251744,Eurozone,Diversified,,,Amundi IBEX 35 ETF,Spain
+,IE00BLNMYC90,US,Diversified,,,Xtrackers S&P 500 Equal Weight,
+,XS3209155384,US,Information technology,AI,,Note Alphabet / Amazon / Microsoft,structured product
+,CH0496454155,Global,Digital assets,,,21Shares Binance Coin ETP,structured product (crypto ETP)
+,IE00B1FZS467,Global,Utilities,,,iShares Global Infrastructure ETF,statement section 'Infrastructure'
+,CH0445689208,Global,Digital assets,,,21Shares Crypto Basket ETP,
+,US83368TBR86,Eurozone,Financials,,,Société Générale 2029,
+,XS2747456577,EM,Energy,Energy,,Natixis CLN on Pemex 2029,credit-linked note on Pemex (Mexico)
+,USQ3919KAN11,Australia,Materials,,,Fortescue 2031,Australian iron-ore miner
+,US279158AP43,EM,Energy,Energy,,Ecopetrol 2031,Colombia
+,XS2482504375,US,Information technology,AI,,GS CLN on Apple 2034,credit-linked note on Apple
+,CH0347185966,Switzerland,Diversified,,,BCV Swiss Small & Mid Caps,
+,IE00B4L5Y983,Global,Diversified,,,iShares Core MSCI World ETF,
+,US92837L1098,EM,Energy,Energy,,Vista Energy (ADR),Argentina
+,CH1631099541,Global,Materials,,,DCI silver / USD 2026,dual-currency investment on silver (XAG)
+,CH1631099533,Global,Materials,,,DCI gold / USD 2026,dual-currency investment on gold (XAU)
+,XX9991029459,US,Hedge fund,,,Ares Strategic Income Fund,private credit
+,XX9971253243,Global,Digital assets,,,SyzCrest Digital,
+SWISS POSITIVE GOLD,,,,,Gold (physical),Swiss Positive Gold fund,gold fund
+SCHRODER AL SOL COM,,,,,Other metals & commodities,Schroder Alternative Solutions Commodity,commodity fund
+WISDOMTREE-ETC-P/MET,,,,,Other metals & commodities,WisdomTree Precious Metals basket ETC,gold / silver / platinum / palladium basket
+,LU3153038347,Global,Diversified credit,,,Storm Bond Fund II,
+,USP989MJBT72,EM,Energy,Energy,,YPF 2033,YPF bond
+,USP989MJBS99,EM,Energy,Energy,,YPF 2029,YPF bond
+,US9842451000,EM,Energy,Energy,,YPF (ADR),

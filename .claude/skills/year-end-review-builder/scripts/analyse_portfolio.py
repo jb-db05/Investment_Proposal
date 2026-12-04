@@ -20,6 +20,7 @@ SECTIONS = {
     "Cash": "Cash & money market", "Short-term instruments": "Cash & money market", "Bonds": "Fixed income",
     "Equities": "Equities", "Structured products": "Structured products", "Hedge Funds": "Hedge funds",
     "Private Assets": "Private assets", "Gold and other commodities": "Commodities", "Other investments": "Digital assets", "Derivatives": "Derivatives",
+    "Infrastructure": "Equities",   # listed infrastructure equity funds/ETFs (statement section "Infrastructure")
 }
 CASH_REGION = {"CHF": "Switzerland", "EUR": "Eurozone", "GBP": "UK", "USD": "US"}
 COL = {  # normalised header -> key
@@ -78,7 +79,9 @@ def classify(table, isin, desc):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("statement"); ap.add_argument("--profile", required=True)
+    ap.add_argument("statement", nargs="+", help="one statement, or several accounts of the same client (combined)")
+    ap.add_argument("--labels", nargs="*", help="account labels for several statements, e.g. 00 01")
+    ap.add_argument("--profile", required=True)
     ap.add_argument("-o", "--output", default="analysis.json")
     ap.add_argument("--classification", default=str(SKILL / "references" / "classification.csv"))
     ap.add_argument("--allow-unclassified", action="store_true")
@@ -88,72 +91,93 @@ def main():
     ac_overrides = {k.upper(): v for k, v in profile.get("asset_class_overrides", {}).items()}
     table = load_classification(a.classification)
 
-    rows = list(openpyxl.load_workbook(a.statement, data_only=True).active.iter_rows(values_only=True))
-    hdr_i = next(i for i, r in enumerate(rows) if any(norm(c) == "lastoperationdate" for c in r if c))
-    idx, base_ccy = header_map(rows[hdr_i])
-    missing = [k for k in list(COL.values()) + ["value_eur", "perf_eur"] if k not in idx]
-    if missing:
-        sys.exit(f"Statement is missing columns: {missing}")
+    out, unclassified, netted, bases = [], [], [], set()
+    labels = a.labels or [f"{i:02d}" for i in range(len(a.statement))]
+    for st, acct in zip(a.statement, labels):
+        cur = None; n0 = len(out)
+        rows = list(openpyxl.load_workbook(st, data_only=True).active.iter_rows(values_only=True))
+        hdr_i = next(i for i, r in enumerate(rows) if any(norm(c) == "lastoperationdate" for c in r if c))
+        idx, base_ccy = header_map(rows[hdr_i])
+        missing = [k for k in list(COL.values()) + ["value_eur", "perf_eur"] if k not in idx]
+        if missing:
+            sys.exit(f"Statement is missing columns: {missing}")
 
-    cur, out, unclassified, netted = None, [], [], []
-    for r in rows[hdr_i + 1:]:
-        if r[0] in SECTIONS:
-            cur = r[0]; continue
-        desc = r[idx["desc"]]
-        if not desc or cur is None:
-            continue
-        w = num(r[idx["weight"]]) or 0
-        if isinstance(w, (int, float)) and w < 0:
-            # A negative line (e.g. a 'Transmitted' sale not yet settled) nets against the same ISIN above,
-            # so the holdings add up to the statement total; a fully offset position drops out.
-            isin_ = r[idx["isin"]]
-            prev = next((o for o in out if isin_ and o["isin"] == isin_), None)
-            if prev:
-                prev["weight"] += w; prev["value_eur"] += num(r[idx["value_eur"]]) or 0
-                if prev["weight"] <= 1e-9:
-                    out.remove(prev); netted.append((isin_, prev["desc"]))
+        for r in rows[hdr_i + 1:]:
+            if r[0] in SECTIONS:
+                cur = r[0]; continue
+            desc = r[idx["desc"]]
+            if not desc or cur is None:
                 continue
-            if cur != "Derivatives":
-                continue
-            # written options (short calls/puts) are liabilities: kept with their negative value and weight
-        elif not isinstance(w, (int, float)) or w <= 0:
-            continue                      # zero-weight lines (e.g. uncalled commitments) are excluded
-        desc = str(desc); ccy = r[idx["ccy"]]; isin = r[idx["isin"]]
-        ac = SECTIONS[cur]; ac_src = "Statement section"
-        if any(k in desc.upper() for k in overrides):
-            ac = "Commodities"; ac_src = "Client override (commodity)"
-        for k, v in ac_overrides.items():
-            if k in desc.upper(): ac = v; ac_src = f"Client override ({v})"
-        is_account = desc.startswith(("CURRENT ACCOUNT", "INCOME TO BE"))
-        c = classify(table, isin, desc)
-        sub, short = "", (c or {}).get("short_name") or ""
-        if ac == "Commodities":
-            region, sector, theme = "Commodities (no region)", "Commodities", ""
-            sub = (c or {}).get("commodity_sub") or (
-                "Gold (physical)" if any(k in desc.upper() for k in ("GOLD KG", "KRUGERRAND", "GOLD BAR", "GOLD COIN"))
-                else "Gold miners" if "GOLD MINERS" in desc.upper() else "Other metals & commodities")
-        elif cur == "Cash":
-            region, sector, theme = CASH_REGION.get(ccy, "Other"), "Cash", ""
-            c = None
-        elif cur == "Short-term instruments" and "FID." in desc.upper():
-            region, sector, theme = CASH_REGION.get(ccy, "Other"), "Money market", ""
-        elif cur == "Derivatives" and not c:
-            region, sector, theme = "Global", "Options", ""     # written options: no performance, no region of their own
-        elif c:
-            region, sector, theme = c["region"], c["sector"], c.get("theme") or ""
-        else:
-            unclassified.append((isin, desc, cur)); region, sector, theme = "Global", "Other", ""
-        cls_src = ("Commodity rule" if ac == "Commodities" and not (c and c.get("commodity_sub")) else
-                   "Cash rule (account currency)" if cur == "Cash" else
-                   (f"Classification list – ISIN {c['isin']}" if c.get("isin") else f"Classification list – match '{c['match']}'") if c else
-                   "Money-market rule" if cur == "Short-term instruments" else
-                   "Derivatives rule (written option)" if cur == "Derivatives" else "UNCLASSIFIED")
-        cls_note = (c or {}).get("note") or ""
-        out.append(dict(section=cur, asset_class=ac, sub=sub, isin=isin, desc=desc, short_name=short, ccy=ccy,
-                        value_eur=num(r[idx["value_eur"]]) or 0, weight=w, perf_eur=num(r[idx["perf_eur"]]), perf_qc=num(r[idx["perf_qc"]]),
-                        region=region, sector=sector, theme=theme,
-                        last_op=str(r[idx["last_op"]])[:10] if r[idx["last_op"]] else None, is_account=is_account,
-                        ac_source=ac_src, class_source=cls_src, class_note=cls_note))
+            w = num(r[idx["weight"]]) or 0
+            if isinstance(w, (int, float)) and w < 0:
+                # A negative line (e.g. a 'Transmitted' sale not yet settled) nets against the same ISIN above,
+                # so the holdings add up to the statement total; a fully offset position drops out.
+                isin_ = r[idx["isin"]]
+                prev = next((o for o in out[n0:] if isin_ and o["isin"] == isin_), None)
+                if prev:
+                    prev["weight"] += w; prev["value_eur"] += num(r[idx["value_eur"]]) or 0
+                    if prev["weight"] <= 1e-9:
+                        out.remove(prev); netted.append((isin_, prev["desc"]))
+                    continue
+                if cur != "Derivatives":
+                    continue
+                # written options (short calls/puts) are liabilities: kept with their negative value and weight
+            elif not isinstance(w, (int, float)) or w <= 0:
+                continue                      # zero-weight lines (e.g. uncalled commitments) are excluded
+            desc = str(desc); ccy = r[idx["ccy"]]; isin = r[idx["isin"]]
+            ac = SECTIONS[cur]; ac_src = "Statement section"
+            if any(k in desc.upper() for k in overrides):
+                ac = "Commodities"; ac_src = "Client override (commodity)"
+            for k, v in ac_overrides.items():
+                if k in desc.upper(): ac = v; ac_src = f"Client override ({v})"
+            is_account = desc.startswith(("CURRENT ACCOUNT", "INCOME TO BE"))
+            c = classify(table, isin, desc)
+            sub, short = "", (c or {}).get("short_name") or ""
+            if ac == "Commodities":
+                region, sector, theme = "Commodities (no region)", "Commodities", ""
+                sub = (c or {}).get("commodity_sub") or (
+                    "Gold (physical)" if any(k in desc.upper() for k in ("GOLD KG", "KRUGERRAND", "GOLD BAR", "GOLD COIN"))
+                    else "Gold miners" if "GOLD MINERS" in desc.upper() else "Other metals & commodities")
+            elif cur == "Cash":
+                region, sector, theme = CASH_REGION.get(ccy, "Other"), "Cash", ""
+                c = None
+            elif cur == "Short-term instruments" and "FID." in desc.upper():
+                region, sector, theme = CASH_REGION.get(ccy, "Other"), "Money market", ""
+            elif cur == "Derivatives" and not c:
+                region, sector, theme = "Global", "Options", ""     # written options: no performance, no region of their own
+            elif c:
+                region, sector, theme = c["region"], c["sector"], c.get("theme") or ""
+            else:
+                unclassified.append((isin, desc, cur)); region, sector, theme = "Global", "Other", ""
+            cls_src = ("Commodity rule" if ac == "Commodities" and not (c and c.get("commodity_sub")) else
+                       "Cash rule (account currency)" if cur == "Cash" else
+                       (f"Classification list – ISIN {c['isin']}" if c.get("isin") else f"Classification list – match '{c['match']}'") if c else
+                       "Money-market rule" if cur == "Short-term instruments" else
+                       "Derivatives rule (written option)" if cur == "Derivatives" else "UNCLASSIFIED")
+            cls_note = (c or {}).get("note") or ""
+            out.append(dict(section=cur, asset_class=ac, sub=sub, isin=isin, desc=desc, short_name=short, ccy=ccy,
+                            value_eur=num(r[idx["value_eur"]]) or 0, weight=w, perf_eur=num(r[idx["perf_eur"]]), perf_qc=num(r[idx["perf_qc"]]),
+                            region=region, sector=sector, theme=theme,
+                            last_op=str(r[idx["last_op"]])[:10] if r[idx["last_op"]] else None, is_account=is_account,
+                            ac_source=ac_src, class_source=cls_src, class_note=cls_note))
+
+        bases.add(base_ccy)
+        for o in out[n0:]: o["account"] = acct
+    if len(bases) > 1:
+        sys.exit(f"Statements have different reference currencies: {sorted(bases)}")
+    if len(a.statement) > 1:
+        # Several accounts of one client, combined into one review (RM request, 4 Dec 2026): weights are rescaled to the
+        # combined value. A holding held in more than one account keeps one line per account, tagged with the account
+        # label, so each line keeps its own statement performance (nothing is blended or estimated).
+        tot = sum(o["value_eur"] for o in out)
+        for o in out: o["weight"] = o["value_eur"] / tot * 100
+        from collections import Counter
+        dup = Counter(o["desc"] for o in out)
+        for o in out:
+            if dup[o["desc"]] > 1:
+                o["short_name"] = f'{o["short_name"] or o["desc"].title()} ({o["account"]})'
+                o["desc"] = f'{o["desc"]} [{o["account"]}]'
+        print("COMBINED accounts", dict(zip(labels, a.statement)), f"total {tot:,.0f}")
 
     excl = set(profile.get("exclude_asset_classes", []))
     if excl:
