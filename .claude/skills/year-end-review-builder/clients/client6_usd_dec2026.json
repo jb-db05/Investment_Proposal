@@ -1,0 +1,223 @@
+{
+ "performers_slide": false,
+ "_about": "Client 6 (Dec 2026, statements 2 Dec 2026): two accounts, 00 and 01, combined into one Spanish review.",
+ "cover": {
+  "title": "Year-End\u000bPortfolio Review 2026",
+  "tagline": "USD portfolio · {total_eur}",
+  "prepared_for": "Prepared for our client",
+  "date_line": "Portfolio data as of 2 December 2026"
+ },
+ "outlook_file": "outlook_2027H1.json",
+ "client_profile": {
+  "style": "not specified",
+  "notes": "Two accounts (00, 01) combined; YTD pending from the RM."
+ },
+ "commodity_overrides": [],
+ "theme_tiles": [
+  [
+   "Energy",
+   "Energy",
+   "MINT"
+  ],
+  [
+   "AI",
+   "AI / tech",
+   "TIGER"
+  ]
+ ],
+ "text": {
+  "glance_subtitle": "Two accounts, one review: account 00 returned {ytd_00} and account 01 {ytd_01} in USD this year. The Venezuelan PDVSA bonds and Entre Ríos led; precious metals, crypto, the defence fund and some Argentine bonds weighed.",
+  "glance_kpis": [
+   [
+    "{total_eur}",
+    "Value, accounts 00 + 01",
+    "TIGER"
+   ],
+   [
+    "{ytd_00}",
+    "YTD return, account 00 (USD)",
+    "MINT"
+   ],
+   [
+    "{ytd_01}",
+    "YTD return, account 01 (USD)",
+    "TIGER"
+   ],
+   [
+    "{fi_pct}",
+    "Fixed income, % of total",
+    "MINT"
+   ]
+  ],
+  "your_portfolio": [
+   "Fixed income {fi_pct}: Latin American sovereign, provincial and corporate bonds (Argentina, Brazil, PDVSA, Petrobras, Pemex), plus Société Générale 2029",
+   "Equities {eq_pct}: YPF and Vista Energy, Spanish stocks (Santander, Inditex, IBEX 35), the Syz Core certificate and global index ETFs",
+   "Structured products {sp_pct} (gold and silver DCIs, a technology note); hedge funds {hf_pct}; commodities {com_pct}"
+  ],
+  "what_drove": [
+   "Winners: the Venezuelan PDVSA bonds (2024, 2027, 2037), Entre Ríos 2028 and the Alphabet / Amazon / Microsoft note",
+   "Detractors: the precious-metals basket and the gold fund, crypto (Binance Coin ETP, Coinbase) and the defence fund",
+   "Argentine bonds were mixed: Entre Ríos and Buenos Aires City up; Argentina 2035, Salta and Buenos Aires Province 2037 down"
+  ],
+  "commodity_note": "Gold through the Swiss Positive Gold fund; other: the WisdomTree precious-metals basket and the Schroder commodity fund. The gold and silver DCIs are under structured products.",
+  "asset_class_subtitle": "Accounts 00 and 01 combined (00: USD 2.34m, 01: USD 1.56m). A holding held in both accounts is shown once per account, marked (00) or (01).",
+  "region_subtitle": "Emerging markets dominate, mainly through Latin American bonds; the US and the Eurozone follow.",
+  "region_notes": [
+   "Equities: {eu_eq_share} in Europe (Santander, Inditex, IBEX 35, GS Europe High Dividend), {us_eq_share} in the US; the rest in global and emerging-market funds and Argentine energy stocks.",
+   "USD is {usd_pct} of assets; EUR {eur_pct}, from Spanish stocks and European funds. The gold and silver DCIs appear under 'Other'."
+  ],
+  "sector_subtitle": "Broad index funds are the largest block; energy (YPF, Vista Energy) is the largest single sector.",
+  "sector_footnote": "'Diversified' = broad index and multi-sector funds (Syz Core, S&P 500, MSCI World, China, IBEX 35, Swiss small & mid caps, GS Europe High Dividend). % of equities.",
+  "exposure_notes": [
+   "Energy {energy_pct} of the total portfolio: PDVSA, Petrobras, Pemex, Ecopetrol, Pan American and YPF bonds, plus YPF and Vista Energy shares",
+   "AI {ai_pct}: the Alphabet / Amazon / Microsoft note, the Apple CLN and Invesco QQQ",
+   "Defence {defence_pct}: the Decalia Aegis Defense fund",
+   "Digital assets: crypto ETFs and ETPs, Coinbase and SyzCrest Digital"
+  ],
+  "results_title": "2026 performance by holding",
+  "results_subtitle": "Official returns year to date in USD: account 00 {ytd_00}, account 01 {ytd_01}. Below, the time-weighted performance of each holding as reported in the statements.",
+  "best_worst_subtitle": "Not shown."
+ },
+ "conviction_notes": {
+  "3": "Technology is {it_eq_pct} of your equities",
+  "5": "AI-linked holdings are {ai_pct} of the portfolio",
+  "6": "Fixed income is {fi_pct} of the portfolio",
+  "8": "USD {usd_pct}, EUR {eur_pct} of assets",
+  "9": "Equities: {us_eq_share} in the US, {eu_eq_share} in Europe",
+  "10": "Hedge funds {hf_pct}: Ares Strategic Income, SyzCrest Digital"
+ },
+ "conviction_highlight": [
+  1,
+  5,
+  6,
+  7,
+  9
+ ],
+ "market_event": {
+  "enabled": false,
+  "_about": "Optional 'market event' module (e.g. the Nov 2026 correction). Off by default. Needs a second statement covering the event window (analysed with analyse_portfolio.py) and market returns for the same window from a reliable source (Bloomberg / FactSet).",
+  "statement_analysis": "analysis_event.json",
+  "divider": [
+   "The November correction",
+   "What happened in the last days – and why your portfolio held up"
+  ],
+  "window_label": "23 Oct – 20 Nov",
+  "chart_title": "Why your portfolio held up",
+  "chart_subtitle": "From 23 October to 20 November, your holdings did better than their markets in almost every segment.",
+  "pairs": [
+   [
+    "US equities (S&P 500)",
+    -6.4,
+    "us_eq"
+   ],
+   [
+    "European equities (Stoxx 600)",
+    -0.2,
+    "eu_eq"
+   ],
+   [
+    "Swiss equities (SPI)",
+    1.1,
+    "ch_eq"
+   ],
+   [
+    "All equities (MSCI AC World)",
+    -5.8,
+    "all_eq"
+   ],
+   [
+    "Technology equities (Nasdaq 100)",
+    -9.4,
+    "tech_eq"
+   ],
+   [
+    "Gold",
+    -11.45,
+    "gold"
+   ],
+   [
+    "Silver",
+    -24.58,
+    "silver"
+   ],
+   [
+    "Private equity",
+    null,
+    "pe"
+   ]
+  ],
+  "chart_note": "Markets in local currency or USD; your holdings in EUR. Private equity: no listed benchmark.",
+  "reasons_title": "What happened in markets",
+  "reasons": [
+   [
+    "Not earnings",
+    "Q3 earnings grew 31.9%.",
+    "MINT"
+   ],
+   [
+    "AI spending",
+    "Big-tech capex +91% since January; Nvidia −33% from 6 Nov.",
+    "TIGER"
+   ],
+   [
+    "Higher rates",
+    "US 10-year at 5.13% in mid-Nov (4.95% on 27 Nov).",
+    "SLATE"
+   ]
+  ],
+  "resilience_title": "What made your portfolio resilient",
+  "resilience_subtitle": "Not one region, but the overall structure: European and Swiss equities, private equity and little technology.",
+  "resilience_kpis": [
+   [
+    "{ev_ex_commodities}",
+    "Portfolio excl. commodities",
+    "MINT"
+   ],
+   [
+    "{ev_eu_ch_eq}",
+    "European & Swiss equities",
+    "MINT"
+   ],
+   [
+    "{ev_pe}",
+    "Private equity",
+    "MINT"
+   ],
+   [
+    "{ev_total2}",
+    "Total portfolio",
+    "TIGER"
+   ]
+  ],
+  "resilience_cards": [
+   [
+    "European & Swiss equities ({eu_eq_w})",
+    "Insurers and Swisscom gained – Allianz {ev:ALLIANZ}, Swisscom {ev:SWISSCOM}, Zurich {ev:ZURICH}. Europe's market is built on banks, insurers, health care and consumer goods, which held up while technology fell 13%.",
+    "SKY"
+   ],
+   [
+    "Private equity ({pa_pct})",
+    "{ev_pe} over the period, adding stability to the portfolio. Valuations are updated quarterly, so they do not yet reflect November's market moves; the gain comes from the stronger US dollar.",
+    "MAUVE"
+   ],
+   [
+    "Little technology",
+    "Technology is only {it_eq_pct} of your equities. Your technology equities fell {ev_tech_eq_abs}, against a 9.4% fall for the Nasdaq 100.",
+    "SLATE"
+   ]
+  ],
+  "weighed": [
+   "What weighed",
+   "Gold ({ev_gold}, market −11.45%) and silver ({ev_silver}, market −24.58%) – commodities explain most of the decline of the total portfolio over the period."
+  ]
+ },
+ "asset_class_overrides": {},
+ "performance": "statement",
+ "commodity_override_labels": "",
+ "official_ytd": null,
+ "official_ytd_decimals": 2,
+ "official_ytd_accounts": {
+  "00": 0.32,
+  "01": -3.51
+ }
+}

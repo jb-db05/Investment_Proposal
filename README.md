@@ -36,3 +36,11 @@ See `SKILL.md` for the full workflow, including how the market-update PDF
 is turned into `market_update.json` (a judgment call made by Claude, not a
 deterministic parser) and the validation/QA steps to run before delivering
 a deck to a client.
+
+## Year-End Portfolio Review skill
+
+`.claude/skills/year-end-review-builder/` builds a client year-end review deck (allocation, sectors, results,
+best/worst performers and the house outlook mapped to the portfolio) from a custodian statement.
+Claude Code picks it up automatically in this repository. Start with its `SKILL.md`; RMs can use
+`PROMPT_TEMPLATE.md` to request a review. The approved Nov 2026 client deck is in
+`client_proposals/2026-11_year_end_review/`.

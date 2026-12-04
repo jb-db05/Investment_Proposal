@@ -1,0 +1,231 @@
+{
+ "_about": "Balanced-profile USD client, year-end review Dec 2026 (statement of 2 Dec 2026). Performance = statement TW figures only; official YTD given by the RM.",
+ "cover": {
+  "title": "Year-End\u000bPortfolio Review 2026",
+  "tagline": "Balanced USD portfolio · {total_eur}",
+  "prepared_for": "Prepared for our client",
+  "date_line": "Portfolio data as of 2 December 2026"
+ },
+ "outlook_file": "outlook_2027H1.json",
+ "client_profile": {
+  "style": "balanced risk profile",
+  "ai_appetite": "not specified",
+  "likes": [],
+  "ok_to_sell": [],
+  "energy_not_diversifier": true,
+  "notes": "Only the risk profile was given; other settings are the defaults."
+ },
+ "commodity_overrides": [
+  "M&R EARTHS"
+ ],
+ "theme_tiles": [
+  [
+   "AI",
+   "AI / tech",
+   "TIGER"
+  ]
+ ],
+ "text": {
+  "glance_subtitle": "A negative year ({ytd} in USD): US equities and short-dated credit gained; the Verso Eat Just certificate lost all its value, and gold and the uranium and rare-earths positions fell.",
+  "glance_kpis": [
+   [
+    "{total_eur}",
+    "Portfolio value",
+    "TIGER"
+   ],
+   [
+    "{gold_pct}",
+    "Gold, % of total portfolio",
+    "TIGER"
+   ],
+   [
+    "{ytd}",
+    "YTD return (USD)",
+    "TIGER"
+   ],
+   [
+    "{fi_pct}",
+    "Fixed income, % of total portfolio",
+    "MINT"
+   ]
+  ],
+  "your_portfolio": [
+   "Fixed income {fi_pct}: US corporate and high-yield bond funds, emerging-market debt and a few direct bonds",
+   "Equities {eq_pct}, mainly US index funds (S&P 500, equal-weight S&P 500, Nasdaq 100)",
+   "Structured products {sp_pct}; cash and liquidity fund {cash_pct}; commodities {com_pct}, of which gold {gold_pct}"
+  ],
+  "what_drove": [
+   "US equities led: the equal-weight S&P 500, Nasdaq 100, global financials and S&P 500 funds were the best holdings",
+   "The Verso certificate on Eat Just lost all its value (−100%), the worst performer; the uranium and rare-earths positions and gold also fell",
+   "Bonds were mixed: short-dated US credit positive; Argentina, the EUR bond ETF and the Nestlé bond (in USD) lower"
+  ],
+  "commodity_note": "Gold is held through the SPDR Gold Trust, a physically backed ETF; the other commodity holding is the WisdomTree M&R Earths ETF (rare-earth and strategic metals).",
+  "region_subtitle": "A US-centred portfolio in US dollars: almost half of your assets are in the US, and a quarter in global funds.",
+  "region_notes": [
+   "US stocks are {us_eq_share} of your equities; the rest is mainly global funds and the Syz Core certificate.",
+   "USD is {usd_pct} of assets; EUR {eur_pct}, through the Nestlé bond, the Xtrackers equal-weight S&P 500 fund and the M&R Earths ETF."
+  ],
+  "sector_subtitle": "Broad index funds dominate: technology, through the Nasdaq 100 fund, is {it_eq_pct} of your equities.",
+  "sector_footnote": "'Diversified' = broad equity index and multi-sector funds (S&P 500, equal-weight S&P 500, Dow Jones, Europe 350, MFS global, Syz Core certificate). % of equities.",
+  "exposure_notes": [
+   "AI {ai_pct} of the total portfolio: the Invesco QQQ (Nasdaq 100) fund and the TCM capital-protected note on the Leonteq Select AI Equity Index",
+   "Uranium and rare earths: the BIL bonus note (structured products) and the WisdomTree M&R Earths ETF (commodities), the weakest listed holdings this year",
+   "Defence and energy: no meaningful exposure"
+  ],
+  "results_title": "2026 performance by holding",
+  "results_subtitle": "Your portfolio's official return year to date is {ytd} in USD. Below, the time-weighted performance of each holding as reported in your statement.",
+  "best_worst_subtitle": "US equity funds, global financials and the Dolphin note led; the Verso Eat Just certificate, the uranium and rare-earths positions and gold lagged."
+ },
+ "conviction_notes": {
+  "3": "Technology is {it_eq_pct} of your equities",
+  "5": "AI-linked holdings are {ai_pct} of the portfolio",
+  "6": "Fixed income is {fi_pct} of the portfolio",
+  "8": "USD {usd_pct}, EUR {eur_pct} of assets",
+  "9": "Equities: {us_eq_share} in the US, {eu_eq_share} in Europe",
+  "10": "No hedge funds in the portfolio today"
+ },
+ "conviction_highlight": [
+  1,
+  2,
+  6,
+  7,
+  9
+ ],
+ "market_event": {
+  "enabled": false,
+  "_about": "Optional 'market event' module (e.g. the Nov 2026 correction). Off by default. Needs a second statement covering the event window (analysed with analyse_portfolio.py) and market returns for the same window from a reliable source (Bloomberg / FactSet).",
+  "statement_analysis": "analysis_event.json",
+  "divider": [
+   "The November correction",
+   "What happened in the last days – and why your portfolio held up"
+  ],
+  "window_label": "23 Oct – 20 Nov",
+  "chart_title": "Why your portfolio held up",
+  "chart_subtitle": "From 23 October to 20 November, your holdings did better than their markets in almost every segment.",
+  "pairs": [
+   [
+    "US equities (S&P 500)",
+    -6.4,
+    "us_eq"
+   ],
+   [
+    "European equities (Stoxx 600)",
+    -0.2,
+    "eu_eq"
+   ],
+   [
+    "Swiss equities (SPI)",
+    1.1,
+    "ch_eq"
+   ],
+   [
+    "All equities (MSCI AC World)",
+    -5.8,
+    "all_eq"
+   ],
+   [
+    "Technology equities (Nasdaq 100)",
+    -9.4,
+    "tech_eq"
+   ],
+   [
+    "Gold",
+    -11.45,
+    "gold"
+   ],
+   [
+    "Silver",
+    -24.58,
+    "silver"
+   ],
+   [
+    "Private equity",
+    null,
+    "pe"
+   ]
+  ],
+  "chart_note": "Markets in local currency or USD; your holdings in EUR. Private equity: no listed benchmark.",
+  "reasons_title": "What happened in markets",
+  "reasons": [
+   [
+    "Not earnings",
+    "Q3 earnings grew 31.9%.",
+    "MINT"
+   ],
+   [
+    "AI spending",
+    "Big-tech capex +91% since January; Nvidia −33% from 6 Nov.",
+    "TIGER"
+   ],
+   [
+    "Higher rates",
+    "US 10-year at 5.13% in mid-Nov (4.95% on 27 Nov).",
+    "SLATE"
+   ]
+  ],
+  "resilience_title": "What made your portfolio resilient",
+  "resilience_subtitle": "Not one region, but the overall structure: European and Swiss equities, private equity and little technology.",
+  "resilience_kpis": [
+   [
+    "{ev_ex_commodities}",
+    "Portfolio excl. commodities",
+    "MINT"
+   ],
+   [
+    "{ev_eu_ch_eq}",
+    "European & Swiss equities",
+    "MINT"
+   ],
+   [
+    "{ev_pe}",
+    "Private equity",
+    "MINT"
+   ],
+   [
+    "{ev_total2}",
+    "Total portfolio",
+    "TIGER"
+   ]
+  ],
+  "resilience_cards": [
+   [
+    "European & Swiss equities ({eu_eq_w})",
+    "Insurers and Swisscom gained – Allianz {ev:ALLIANZ}, Swisscom {ev:SWISSCOM}, Zurich {ev:ZURICH}. Europe's market is built on banks, insurers, health care and consumer goods, which held up while technology fell 13%.",
+    "SKY"
+   ],
+   [
+    "Private equity ({pa_pct})",
+    "{ev_pe} over the period, adding stability to the portfolio. Valuations are updated quarterly, so they do not yet reflect November's market moves; the gain comes from the stronger US dollar.",
+    "MAUVE"
+   ],
+   [
+    "Little technology",
+    "Technology is only {it_eq_pct} of your equities. Your technology equities fell {ev_tech_eq_abs}, against a 9.4% fall for the Nasdaq 100.",
+    "SLATE"
+   ]
+  ],
+  "weighed": [
+   "What weighed",
+   "Gold ({ev_gold}, market −11.45%) and silver ({ev_silver}, market −24.58%) – commodities explain most of the decline of the total portfolio over the period."
+  ]
+ },
+ "asset_class_overrides": {
+  "FRANKLIN WEST H/Y": "Fixed income"
+ },
+ "performance": "statement",
+ "commodity_override_labels": "the WisdomTree M&R Earths ETF",
+ "official_ytd": -1.77,
+ "official_ytd_decimals": 2,
+ "written_off": [
+  {
+   "desc": "VERSO-CT-EAT JUST JUL28",
+   "isin": "XX9971366564",
+   "short_name": "Verso certificate on Eat Just",
+   "asset_class": "Hedge funds",
+   "start_value": 50000,
+   "region": "US",
+   "sector": "Consumer staples",
+   "note": "Verso certificate on Eat Just (private food-tech company), booked under Hedge Funds; USD 50k on 1 Jan 2026, now valued at 0 – RM, 4 Dec 2026"
+  }
+ ]
+}

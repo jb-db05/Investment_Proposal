@@ -1,0 +1,288 @@
+match,isin,region,sector,theme,commodity_sub,short_name,note
+COA KONA,,Global,Private equity,,,CoA Kona III (PE),more specific than KONA
+SYZ AM(CH) 1 LIQUID,,US,Money market,,,,
+GOLDMAN FLR,,US,Financials,,,,
+GOLDMAN SACHS JAN33,,US,Financials,,,,
+VONOVIA,,Eurozone,Real estate,,,,
+TEVA,,EM,Health care,,,,
+PHILIP MORRIS,,US,Consumer staples,,,,
+META PLATFORMS,,US,Communication services,AI,,Meta 4.6% 2032,
+AMAZON DEC32,,US,Consumer discretionary,AI,,Amazon 4.7% 2032,
+PKN ORLEN,,EM,Energy,Energy,,,
+BNY MELLON S/D,,Global,Diversified credit,,,BNY Mellon Short-Dated High Yield,
+STORM II,,Global,Diversified credit,,,,
+SYZ EM BONDS,,EM,Diversified credit,,,,
+AIRBUS,,Eurozone,Industrials,Defence,,Airbus,
+ALLIANZ,,Eurozone,Financials,,,Allianz,
+BAE SYSTEMS,,UK,Industrials,Defence,,BAE Systems,
+BERKSHIRE,,US,Financials,,,Berkshire Hathaway B,
+DASSAULT AVIATION,,Eurozone,Industrials,Defence,,Dassault Aviation,
+DECALIA AEGIS,,Global,Industrials,Defence,,Decalia Aegis Defense,
+FTGF CB INF VAL,,Global,Utilities,,,FTGF ClearBridge Infra Value,
+G SACHS US SMALL,,US,Diversified,,,GS US Small Cap Core,
+GOLDMAN EU HIGH DIV,,Eurozone,Diversified,,,GS Europe High Dividend,
+HANNOVER,,Eurozone,Financials,,,Hannover Re,
+DIGITAL SECURITY,,Global,Information technology,AI,,iShares Digital Security,
+MSCI EUROP MC,,Eurozone,Diversified,,,iShares MSCI Europe Mid Cap,
+LEONARDO (RAGGR),,Eurozone,Industrials,Defence,,Leonardo,
+LLOYDS,,UK,Financials,,,Lloyds Banking Group,
+POLAR BIOTECH,,Global,Health care,,,Polar Biotechnology,
+SAAB,,Eurozone,Industrials,Defence,,Saab B,
+CHINA NEXT WINNERS,,EM,Information technology,AI,,SG China Next Winners,
+SWISSCOM,,Switzerland,Communication services,,,Swisscom,
+UBS(CH) EQ-SWISS INC,,Switzerland,Diversified,,,UBS Swiss Income Equity,
+VANECK VECTORS DEF,,Global,Industrials,Defence,,VanEck Defense ETF,
+ZURICH INSURANCE,,Switzerland,Financials,,,Zurich Insurance,
+NESN,,Switzerland,Consumer staples,,,Nestlé outperf. cert. 2027,
+ABBN-GALD,,Switzerland,Industrials,,,,
+NKY-SPX-SX5E,,Global,Diversified,,,,
+GOOGL-MSFT-AMZN,,US,Information technology,AI,,SG 9.6% Google-Microsoft-Amazon note,
+LEONAI1,,Global,Information technology,AI,,TCM note on Leonteq Select AI Equity Index,TCM 100% capital-protected note on the Leonteq Select Artificial Intelligence Equity 15% RC Index – not Leonardo (RM correction Dec 2026)
+CLN MSFT,,US,Information technology,AI,,CLN Microsoft (Nomura),
+MILLENNIUM,,Global,Hedge fund,,,,
+ACE BUYOUT,,Global,Private equity,,,,
+ECHO FUND,,Eurozone,Private equity,,,,
+LEFT LANE,,US,Private equity,,,Left Lane II (PE),
+THEMIS,,Global,Private equity,,,,
+BITCOIN,,Global,Digital assets,,,iShares Bitcoin ETF,
+GOLD KG,,,,,Gold (physical),Gold bullion (kg),commodity line (only used when the holding is a commodity)
+KRUGERRAND,,,,,Gold (physical),Krugerrand coins,commodity line (only used when the holding is a commodity)
+VANECK GOLD MINERS,,,,,Gold miners,VanEck Gold Miners,commodity line (only used when the holding is a commodity)
+BRGF WORLD MINING,,,,,Other metals & commodities,BGF World Mining fund,commodity line (only used when the holding is a commodity)
+PLATINUM ETF,,,,,Other metals & commodities,SWC Platinum ETF,commodity line (only used when the holding is a commodity)
+COPPER,,,,,Other metals & commodities,WisdomTree Copper ETC,commodity line (only used when the holding is a commodity)
+ALUMIN,,,,,Other metals & commodities,WisdomTree Aluminium ETC,commodity line (only used when the holding is a commodity)
+AIGCI,,,,,Other metals & commodities,WisdomTree Broad Commodities ETC,commodity line (only used when the holding is a commodity)
+M&R EARTHS,,,,,Other metals & commodities,WisdomTree M&R Earths,commodity line (only used when the holding is a commodity)
+CURRENT ACCOUNT IN XAG,,,,,Other metals & commodities,Silver (XAG) account,commodity line (only used when the holding is a commodity)
+CURRENT ACCOUNT IN XPT,,,,,Other metals & commodities,Platinum (XPT) account,commodity line (only used when the holding is a commodity)
+DCI-XAGUSD,,,,,Other metals & commodities,DCI XAG-USD (silver),commodity line (only used when the holding is a commodity)
+,US040114GM64,EM,Government,,,Argentina GDP warrant 2035,Argentina sovereign (GDP-linked)
+,US040114HX11,EM,Government,,,Argentina 2029,Argentina sovereign
+,US040114HV54,EM,Government,,,Argentina 2041,Argentina sovereign
+GLENCORE,,Switzerland,Materials,,,Glencore 2031,Swiss-domiciled miner/trader
+JOHN DEERE,,US,Industrials,,,John Deere 2028,
+BAT INTL,,UK,Consumer staples,,,BAT 2028,
+STARBUCKS,,US,Consumer discretionary,,,Starbucks 2033,
+5% RBC,,Canada,Financials,,,RBC 2033,Royal Bank of Canada
+GENERAL MOTORS,,US,Consumer discretionary,,,General Motors 2028,
+EBAY,,US,Consumer discretionary,,,eBay 2032,
+AWF GBL INFL,,Global,Government,,,AXA Global Inflation Short Duration,inflation-linked govt bond fund
+HIGH QUALITY CREDIT 2030,,Global,Diversified credit,,,High Quality Credit 2030,
+JPM EM MAR CORP,,EM,Diversified credit,,,JPM EM Corporate Bonds,
+BBVA CLN SOFTB,,Japan,Diversified credit,,,SoftBank CLN 2031 (BBVA),credit-linked note on SoftBank Group – fixed income (credit risk); not counted in AI/equity exposure (RM review Dec 2026)
+,US0378331005,US,Information technology,AI,,Apple,
+INDITEX,,Eurozone,Consumer discretionary,,,Inditex,
+INVESCO EM M EQ,,EM,Diversified,,,Invesco EM Equity,
+INVESCO QQQ,,US,Information technology,AI,,Invesco QQQ (Nasdaq 100),Nasdaq 100 tracker – tech-heavy
+ISHARES GBL ENERGY,,Global,Energy,Energy,,iShares Global Energy,
+ISHARES MSCI WLD VAL,,Global,Diversified,,,iShares MSCI World Value,
+ISHARES RUSSELL 2000,,US,Diversified,,,iShares Russell 2000,
+ISHARES SEMICONDUTOR,,US,Information technology,AI,,iShares Semiconductor,
+STATE STREET S&P 500,,US,Diversified,,,SPDR S&P 500 ETF,
+SYZ CORE 32,,Global,Diversified,,,Syz Core equity certificate,UBS tracker on Syz core equity basket
+YPF,,EM,Energy,Energy,,YPF,Argentina oil & gas
+BNP 100% KG SPX-GOLD,,Global,Diversified,,,BNP 100% capital-protected S&P 500 / gold note,
+SHARK-N URA-REMX,,Global,Materials,,,MS uranium / rare earths shark note,
+SCRED CAYMAN,,Global,Hedge fund,,,SCRED Cayman,
+SYZ CAPITAL UNCOR,,Global,Hedge fund,,,Syz Capital Uncorrelated,
+IMGP GL DIV INC,,Global,Multi-asset,,,iMGP Global Diversified Income,
+SPDR GOLD TRUST,,,,,Gold (physical),SPDR Gold Trust,physically backed gold ETF
+WISDOMT.ETC-COPPER,,,,,Other metals & commodities,WisdomTree Copper,
+SYZ AM(CH)1 LIQ MGT,,US,Money market,,,Syz AM (CH) Liquidity Management USD,
+ISHARES II USD HY BD,,US,Diversified credit,,,iShares USD High Yield Bond ETF,
+,IE00BF11F565,Eurozone,Diversified credit,,,iShares EUR bond ETF,EUR bond ETF
+ISHS $ CORP BD 0-3Y,,US,Diversified credit,,,iShares USD Corp Bond 0-3y ETF,
+ISHS IBDS DEC28,,US,Diversified credit,,,iShares iBonds Dec 2028 Corp ETF,
+STATE BLOOM US CORP,,US,Diversified credit,,,SPDR Bloomberg US Corporate ETF,
+UBAM GBL HIGH YLD,,Global,Diversified credit,,,UBAM Global High Yield,
+XTRACKII JPM$ EM BD,,EM,Government,,,Xtrackers JPM USD EM Bond ETF,
+TOWER BERSAMA,,EM,Communication services,,,Tower Bersama 2027,Indonesian telecom towers
+NESTLE FIN,,Switzerland,Consumer staples,,,Nestlé 2027,
+,US040114HS26,EM,Government,,,Argentina 2030,Argentina sovereign
+BRAZIL JAN41,,EM,Government,,,Brazil 2041,
+LUPATECH,,EM,Energy,,,Lupatech perpetual,Brazilian oil services – tiny legacy position
+FRANKLIN WEST H/Y,,US,Diversified credit,,,Franklin Western Asset High Yield,booked under 'Other investments'; treated as fixed income
+ISHARES S&P EUR 350,,Europe,Diversified,,,iShares S&P Europe 350,Europe incl. UK & Switzerland
+ISHARES S&P GLO FINANCIAL,,Global,Financials,,,iShares Global Financials,
+MFS MERIDIAN CONCENTR,,Global,Diversified,,,MFS Meridian Concentrated Global Equity,
+SPDR DJ IND AVERAGE,,US,Diversified,,,SPDR Dow Jones Industrial Average ETF,
+STATE SP 500 USD,,US,Diversified,,,SPDR S&P 500 ETF (UCITS),
+XTR S&P500 E/W,,US,Diversified,,,Xtrackers S&P 500 Equal Weight,
+DOLPHIN NOTE SX5E-SMI-SPX,,Global,Diversified,,,Dolphin note Euro Stoxx 50 / SMI / S&P 500,
+BIL BONUS 20% URA-REMX,,Global,Materials,,,BIL bonus note uranium / rare earths,
+BNP CPN EWZ-INDA-EIDO-EWW,,EM,Diversified,,,BNP coupon note Brazil / India / Indonesia / Mexico,
+,IE000KHX9DX6,Global,Materials,,,WisdomTree M&R Earths ETF,held as equity unless the client classifies it as a commodity
+ISHARES USD SH/DUR BD,,US,Diversified credit,,,iShares USD Short Duration Corp Bond ETF,
+ISHARES USD TREAS 20+,,US,Government,,,iShares USD Treasury 20+y ETF,
+MFS MERIDIAN EM DB LOC,,EM,Government,,,MFS EM Debt Local Currency,
+PIMCO CAP SEC,,Global,Financials,,,PIMCO Capital Securities,bank capital securities
+,US922646AT10,EM,Government,,,Venezuela 2018 (in default),defaulted sovereign
+,US922646AS37,EM,Government,,,Venezuela 2027 (in default),defaulted sovereign
+3% HYUNDAI FEB27,,US,Consumer discretionary,,,Hyundai Capital America 2027,
+,XS1422866456,EM,Government,,,City of Buenos Aires 2027,
+HCA JUN28,,US,Health care,,,HCA 2028,
+GOLDM SACHS AUG28,,US,Financials,,,Goldman Sachs 2028,
+,XS2200244072,EM,Government,,,Argentina 2029 (EUR),
+,US040114HT09,EM,Government,,,Argentina 2035,
+B/AIRES PROV 37,,EM,Government,,,Buenos Aires Province 2037,
+ADIDAS,,Eurozone,Consumer discretionary,,,Adidas,
+ARK ETF NEXT GEN INTERNET,,US,Information technology,AI,,ARK Next Generation Internet ETF,
+DEFIANCE QUANTUM,,US,Information technology,AI,,Defiance Quantum ETF,
+FRANK TEMP EUROLAND,,Eurozone,Diversified,,,Franklin Templeton Euroland,
+GLOBAL X CLOUD,,US,Information technology,AI,,Global X Cloud Computing ETF,
+,LU1001145348,Eurozone,Diversified,,,GS Europe High Dividend (USD),
+GRANAHAN US FOC GRWTH,,US,Diversified,,,Granahan US Focused Growth,
+ISHARES STOXX EUROPE 600,,Europe,Diversified,,,iShares Stoxx Europe 600,
+ISHRS NASDAQ 100,,US,Information technology,AI,,iShares Nasdaq 100 ETF,
+KRANESHARES CSI CHINA INT,,EM,Communication services,,,KraneShares CSI China Internet,
+ALLUR/C/WTS,,US,Other,,,Allurion warrants 2029,warrant – near-zero value
+,US3899302075,Global,Digital assets,,,Grayscale Bitcoin Mini Trust ETF,
+,US3896371099,Global,Digital assets,,,Grayscale Bitcoin Trust ETF,
+,USP989MJBL47,EM,Energy,Energy,,YPF 2027,YPF bond
+,US4642882819,EM,Diversified credit,,,iShares JPM USD EM Bond ETF,EM sovereign bonds in USD
+,IE00BFM6TD65,EM,Diversified credit,,,iShares JPM EM Corporate Bond ETF,
+,IE00BJK55B31,US,Diversified credit,,,iShares USD High Yield ESG ETF,
+,USU5876JAG05,Eurozone,Consumer discretionary,,,Mercedes-Benz 2028,
+,USP37341AA50,EM,Government,,,Entre Ríos 2028,Argentine province
+,USU57619AG08,US,Consumer discretionary,,,Mattel 2029,
+,US83088MAM47,US,Information technology,,,Skyworks 2029,
+,US458140BH27,US,Information technology,,,Intel 2029,
+,US86964WAH51,EM,Materials,,,Suzano 2030,Brazilian pulp producer
+,ARARGE3209S6,EM,Government,,,Argentina 2030 (local law),Argentina sovereign
+,US47233JGT97,US,Financials,,,Jefferies 2031,
+,US404119CQ00,US,Health care,,,HCA 2033,
+,US05526DBZ78,UK,Consumer staples,,,BAT 2034,
+,US01609W1027,EM,Consumer discretionary,,,Alibaba,China
+,LU0380865021,Eurozone,Diversified,,,Xtrackers Euro Stoxx 50 ETF,
+,US4642886950,Global,Materials,,,iShares Global Materials ETF,
+,US4642866655,Global,Diversified,,,iShares MSCI Pacific ex Japan ETF,Australia / Hong Kong / Singapore – no Asia-Pacific region bucket
+,CH0008899764,Switzerland,Diversified,,,iShares SMI ETF,
+,IE00BKM4GZ66,EM,Diversified,,,iShares MSCI EM IMI ETF,
+,DE0007664039,Eurozone,Consumer discretionary,,,Volkswagen pref.,
+,US97717X7012,Eurozone,Diversified,,,WisdomTree Europe Hedged Equity,
+,CH1146882308,Global,Digital assets,,,21Shares ByteTree BOLD (bitcoin + gold),ETP: risk-weighted bitcoin and gold
+ISHARES SILVER TRUST,,,,,Other metals & commodities,iShares Silver Trust,physically backed silver ETF
+CURRENT ACCOUNT IN XAU,,,,,Gold (physical),Gold (XAU) account,commodity line (RM: XAU account is a commodity)
+,US0886061086,Australia,Materials,,,BHP,Australian miner (ADR) – RM: Australia
+,US88160R1014,US,Consumer discretionary,,,Tesla,
+,US02079K3059,US,Communication services,AI,,Alphabet A,
+,US69608A1088,US,Information technology,AI,,Palantir,
+,CNE1000003G1,EM,Financials,,,ICBC (H),China
+,KYG6683N1034,EM,Financials,,,Nu Holdings,Brazil fintech
+,GB00B63H8491,UK,Industrials,Defence,,Rolls-Royce,
+,CH0012214059,Switzerland,Materials,,,Holcim,
+,US8740391003,EM,Information technology,AI,,TSMC (ADR),Taiwan
+,US00287Y1091,US,Health care,,,AbbVie,
+,US5951121038,US,Information technology,AI,,Micron Technology,
+,US67066G1040,US,Information technology,AI,,Nvidia,
+,KYG4124C1096,EM,Industrials,,,Grab,South-East Asia
+,IT0003128367,Eurozone,Utilities,Energy,,Enel,
+,ES0144580Y14,Eurozone,Utilities,Energy,,Iberdrola,
+,US0231351067,US,Consumer discretionary,AI,,Amazon,
+,CH0012221716,Switzerland,Industrials,,,ABB,
+,US21037T1097,US,Utilities,Energy,,Constellation Energy,
+,US4432011082,US,Industrials,Defence,,Howmet Aerospace,
+,FR0000073272,Eurozone,Industrials,Defence,,Safran,
+,LU0950671825,Japan,Diversified,,,UBS Core MSCI Japan ETF,
+,IE00B5L8K969,EM,Diversified,,,iShares MSCI EM Asia ETF,
+,CH0031768937,Switzerland,Diversified,,,iShares SLI ETF,
+,IE00004PGEY9,Eurozone,Diversified,,,JPM Eurozone Research Enhanced ETF,
+,JP3893600001,Japan,Industrials,,,Mitsui & Co,
+,JP3890350006,Japan,Financials,,,Sumitomo Mitsui Financial,
+,GB00BYWVDP49,UK,Financials,,,Sabre Insurance,
+,CH0237935637,Switzerland,Diversified,,,iShares Swiss Dividend ETF,
+,NL0011540547,Eurozone,Financials,,,ABN AMRO,
+,IT0003242622,Eurozone,Utilities,Energy,,Terna,
+,US0640581007,US,Financials,,,BNY Mellon,
+,NL0009805522,Eurozone,Information technology,AI,,Nebius,AI cloud (Netherlands) – RM: Netherlands
+,US7731211089,US,Industrials,Defence,,Rocket Lab,space launch
+,US91324P1021,US,Health care,,,UnitedHealth,
+,US7707001027,US,Financials,,,Robinhood,
+,KYG651631007,US,Industrials,,,Joby Aviation,
+,US04626A1034,US,Information technology,AI,,Astera Labs,
+,US00217D1000,US,Communication services,,,AST SpaceMobile,
+,US09175A2069,US,Financials,,,Bitmine Immersion,ether treasury company
+,FR0000121972,Eurozone,Industrials,Energy,,Schneider Electric,electrification
+,DE000ENER6Y0,Eurozone,Industrials,Energy,,Siemens Energy,
+,US1491231015,US,Industrials,,,Caterpillar,
+,US82621A2033,Eurozone,Industrials,Energy,,Siemens Energy (ADR),
+,US2193501051,US,Information technology,AI,,Corning,
+,GB00BDR05C01,UK,Utilities,Energy,,National Grid,
+,US9113631090,US,Industrials,,,United Rentals,
+,US5324571083,US,Health care,,,Eli Lilly,
+,US1717793095,US,Information technology,AI,,Ciena,
+,US75734B1008,US,Communication services,,,Reddit,
+,US31816X1063,US,Industrials,Defence,,Firefly Aerospace,
+,US4612021034,US,Information technology,,,Intuit,
+,IE00BZCQB185,EM,Diversified,,,iShares MSCI India ETF,
+,IE00B27YCK28,EM,Diversified,,,iShares MSCI EM Latin America ETF,
+,US78392B2060,EM,Information technology,AI,,SK Hynix (ADS),Korea
+,US46222L1089,US,Information technology,AI,,IonQ,quantum computing
+,US98956A1051,US,Information technology,,,Zeta Global,
+,US4642864007,EM,Diversified,,,iShares MSCI Brazil ETF,
+,CH1453399078,US,Utilities,Energy,,Autocall Bloom / Constellation / Cummins,structured product
+,CH1525989294,Global,Materials,,,Autocall gold / copper,structured product
+,CH1476726497,US,Information technology,AI,,Autocall Lemonade / Palantir,structured product
+,CH1453394012,US,Information technology,AI,,Autocall Robinhood / AppLovin / Astera Labs,structured product
+,CH1491773623,US,Financials,,,Note Robinhood / Coinbase / Bitmine (EUR),structured product
+,CH1491773631,US,Financials,,,Note Robinhood / Coinbase / Bitmine (USD),structured product
+,CH1556902976,US,Information technology,AI,,Note Alphabet / Ciena / IonQ,structured product
+,CH1569384493,US,Information technology,AI,,Autocall KLA / Lam Research / Agilent,structured product
+,CH1497149273,Global,Industrials,Defence,,Autocall Leonardo / Rocket Lab / Safran,structured product
+,CH1497149265,US,Industrials,,,Autocall Caterpillar / Symbotic,structured product
+,CH1590060112,US,Information technology,AI,,Note AMD / Intel / SanDisk,structured product
+,CH1530337950,US,Utilities,Energy,,Autocall Bloom / Constellation / Vistra,structured product
+,CH1555857700,US,Information technology,AI,,Autocall Applied Digital / Nebius,structured product
+,CH1556909435,US,Industrials,Defence,,Autocall AST SpaceMobile / Rocket Lab,structured product
+,XS3426348937,EM,Diversified,,,Autocall MSCI Korea ETF,structured product
+,CH1593774057,US,Information technology,AI,,Autocall Broadcom / Ciena / Corning,structured product
+,US46438R2040,Global,Digital assets,,,iShares Ethereum Trust ETF,
+,IE00BDZRXR46,EM,Diversified credit,,,NB EM Debt Short Duration,
+,USP7807HAT25,EM,Energy,Energy,,PDVSA 2024 (in default),Venezuela state oil company
+,XS0294364954,EM,Energy,Energy,,PDVSA 2027 (in default),Venezuela state oil company
+,XS0294367205,EM,Energy,Energy,,PDVSA 2037 (in default),Venezuela state oil company
+,USE7S78BAB82,EM,Energy,Energy,,Pan American Energy 2027,Argentina
+,USP8388TAB00,EM,Government,,,Province of Salta 2027,Argentine province
+,USP58809BH95,EM,Real estate,,,IRSA 2028,Argentina
+,US71647NBE85,EM,Energy,Energy,,Petrobras 2030,Brazil
+,XS3261834314,EM,Government,,,Ukraine 2032,
+,XS3237223311,EM,Government,,,City of Buenos Aires 2033,
+,US900123AY60,EM,Government,,,Turkey 2036,
+,USP25619AC41,EM,Government,,,Province of Chubut 2036,Argentine province
+,XS2385151738,EM,Government,,,Buenos Aires Province 2037 (3.5%),Argentine province
+,US040114HU71,EM,Government,,,Argentina 2038,Argentina sovereign
+,US105756BW95,EM,Government,,,Brazil 2045,
+,US105756CA66,EM,Government,,,Brazil 2029,
+,ES0113900J37,Eurozone,Financials,,,Banco Santander,
+,US0594603039,EM,Financials,,,Bradesco (ADR),Brazil
+,US19260Q1076,US,Financials,,,Coinbase,
+,US4642871846,EM,Diversified,,,iShares China Large-Cap ETF,
+,IE00B5BMR087,US,Diversified,,,iShares Core S&P 500 ETF,
+,US46434V5140,EM,Diversified,,,iShares MSCI China ETF,
+,IE00BF2K4B19,Global,Utilities,,,ClearBridge Infrastructure Value,listed infrastructure
+,FR0010251744,Eurozone,Diversified,,,Amundi IBEX 35 ETF,Spain
+,IE00BLNMYC90,US,Diversified,,,Xtrackers S&P 500 Equal Weight,
+,XS3209155384,US,Information technology,AI,,Note Alphabet / Amazon / Microsoft,structured product
+,CH0496454155,Global,Digital assets,,,21Shares Binance Coin ETP,structured product (crypto ETP)
+,IE00B1FZS467,Global,Utilities,,,iShares Global Infrastructure ETF,statement section 'Infrastructure'
+,CH0445689208,Global,Digital assets,,,21Shares Crypto Basket ETP,
+,US83368TBR86,Eurozone,Financials,,,Société Générale 2029,
+,XS2747456577,EM,Energy,Energy,,Natixis CLN on Pemex 2029,credit-linked note on Pemex (Mexico)
+,USQ3919KAN11,Australia,Materials,,,Fortescue 2031,Australian iron-ore miner
+,US279158AP43,EM,Energy,Energy,,Ecopetrol 2031,Colombia
+,XS2482504375,US,Information technology,AI,,GS CLN on Apple 2034,credit-linked note on Apple
+,CH0347185966,Switzerland,Diversified,,,BCV Swiss Small & Mid Caps,
+,IE00B4L5Y983,Global,Diversified,,,iShares Core MSCI World ETF,
+,US92837L1098,EM,Energy,Energy,,Vista Energy (ADR),Argentina
+,CH1631099541,Global,Materials,,,DCI silver / USD 2026,dual-currency investment on silver (XAG)
+,CH1631099533,Global,Materials,,,DCI gold / USD 2026,dual-currency investment on gold (XAU)
+,XX9991029459,US,Hedge fund,,,Ares Strategic Income Fund,private credit
+,XX9971253243,Global,Digital assets,,,SyzCrest Digital,
+SWISS POSITIVE GOLD,,,,,Gold (physical),Swiss Positive Gold fund,gold fund
+SCHRODER AL SOL COM,,,,,Other metals & commodities,Schroder Alternative Solutions Commodity,commodity fund
+WISDOMTREE-ETC-P/MET,,,,,Other metals & commodities,WisdomTree Precious Metals basket ETC,gold / silver / platinum / palladium basket
+,LU3153038347,Global,Diversified credit,,,Storm Bond Fund II,
+,USP989MJBT72,EM,Energy,Energy,,YPF 2033,YPF bond
+,USP989MJBS99,EM,Energy,Energy,,YPF 2029,YPF bond
+,US9842451000,EM,Energy,Energy,,YPF (ADR),
