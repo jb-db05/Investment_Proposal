@@ -365,7 +365,9 @@ s = new_slide("Allocation by asset class",
               F("Commodities include " + P["commodity_override_labels"] + ".") if P.get("commodity_override_labels") else None)
 kw = (W - 4 * 120000) // 5; ky = 2380000
 for i, (v, c) in enumerate([(M["total_eur"], "Total value"), (M["n"], "Positions"), (M["eq_pct"], "Equities"),
-                            (M["gold_phys_pct"], "Physical gold"),
+                            (M["gold_phys_pct"], "Physical gold") if gold_phys > 0 else
+                            (pct(ac["Commodities"]), "Commodities") if ac["Commodities"] > 0 else
+                            (M["sp_pct"], "Structured products"),
                             (M["pa_pct"], "Private assets") if ac["Private assets"] > 0 else
                             (M["fi_pct"], "Fixed income") if ac["Fixed income"] > 0 else
                             (M["sp_pct"], "Structured products") if ac["Structured products"] > 0 else (M["cash_pct"], "Cash")]):
