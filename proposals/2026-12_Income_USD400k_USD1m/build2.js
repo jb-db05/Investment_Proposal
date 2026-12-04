@@ -67,7 +67,7 @@ const I = {
   gold:  { k: "gold", name: "WisdomTree Physical Swiss Gold", isin: "JE00B588CD74", dist: "none", y: 0 },
 };
 const DIST = {
-  etf: L("Distributing", "Distribution"), tbc: L("Dist. class TBC", "Classe dist. à confirmer"), cpn: L("Coupon", "Coupon"),
+  etf: L("Distributing", "Distribution"), tbc: L("Dist. class TBC", "Dist. à confirmer"), cpn: L("Coupon", "Coupon"),
   mm: L("Money market", "Monétaire"), none: L("No income", "Sans revenu"),
 };
 
@@ -324,69 +324,64 @@ const ASSUMP = L("Indicative distribution yields used as assumptions, gross, bef
 
   // =========================== 7-8. HOLDINGS ===========================
   for (const p of PORTS) {
-    const s = base(p.title, L(`${p.lines.length} positions with distributing share classes`, `${p.lines.length} positions en classes de parts distributives`), S3);
+    const s = base(p.title, L(`${p.lines.length} positions with distributing share classes, and their estimated annual distributions`, `${p.lines.length} positions en classes de parts distributives, avec leurs distributions annuelles estimées`), S3);
     const big = p.lines.length > 15;
-    const fs = big ? 9.5 : 10.5, rh = big ? 0.218 : 0.3;
-    const hdr = (t, a = "left") => ({ text: t, options: { bold: true, color: WHITE, fill: { color: NAVY }, align: a } });
-    const data = [[hdr(L("Asset class", "Classe d'actifs")), hdr("Instrument"), hdr("ISIN"), hdr(L("Income type", "Type de revenu")), hdr(L("Weight", "Poids"), "right"),
-      hdr(L("Amount", "Montant"), "right"), hdr(L("Yield*", "Rdt*"), "right"), hdr(L("Income/yr", "Revenu/an"), "right")]];
+    const fs = big ? 9.5 : 10.5, rh = big ? 0.212 : 0.29;
+    const hdr = (t, a = "left") => ({ text: t, options: { bold: true, color: WHITE, fill: { color: NAVY }, align: a, valign: "middle" } });
+    const hdrO = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color: ORANGE }, align: "right", valign: "middle" } });
+    const data = [[hdr(L("Asset class", "Classe d'actifs")), hdr("Instrument"), hdr(L("Income type", "Type de revenu")), hdr(L("Weight", "Poids"), "right"),
+      hdr(L("Amount (USD)", "Montant (USD)"), "right"), hdrO(L("Est. distribution (%/yr)*", "Distribution estimée (%/an)*")), hdrO(L("Est. distribution (USD/yr)*", "Distribution estimée (USD/an)*"))]];
     let prev = null;
     p.rows.forEach((r, i) => {
-      const fill = { color: i % 2 ? WHITE : LIGHT };
+      const fill = { color: i % 2 ? WHITE : LIGHT }, fillO = { color: i % 2 ? "FFF8F1" : TINT };
       const first = r.k !== prev; prev = r.k;
       data.push([
         { text: first ? C[r.k].n : "", options: { color: C[r.k].c === GOLD ? "B88600" : C[r.k].c, bold: true, fill } },
         { text: r.name, options: { color: NAVY, bold: true, fill } },
-        { text: r.isin, options: { color: SLATE, fill } },
         { text: DIST[r.dist], options: { color: r.dist === "tbc" ? ORANGE : SLATE, fill } },
         { text: r.w + "%", options: { color: NAVY, bold: true, align: "right", fill } },
         { text: fmt(r.amt), options: { color: NAVY, align: "right", fill } },
-        { text: r.y ? pct(r.y, 2) : "–", options: { color: SLATE, align: "right", fill } },
-        { text: r.inc ? fmt(r.inc) : "–", options: { color: NAVY, bold: true, align: "right", fill } },
+        { text: r.y ? pct(r.y, 2) : "–", options: { color: NAVY, align: "right", fill: fillO } },
+        { text: r.inc ? fmt(r.inc) : "–", options: { color: NAVY, bold: true, align: "right", fill: fillO } },
       ]);
     });
-    const tf = { color: ORANGE };
+    const tf = { color: NAVY }, to = { color: ORANGE };
     data.push([{ text: "Total", options: { bold: true, color: WHITE, fill: tf } }, { text: `${p.lines.length} positions`, options: { bold: true, color: WHITE, fill: tf } },
-      { text: "", options: { fill: tf } }, { text: "", options: { fill: tf } },
+      { text: "", options: { fill: tf } },
       { text: "100%", options: { bold: true, color: WHITE, align: "right", fill: tf } }, { text: fmt(p.total), options: { bold: true, color: WHITE, align: "right", fill: tf } },
-      { text: pct((p.income / p.total) * 100, 2), options: { bold: true, color: WHITE, align: "right", fill: tf } }, { text: fmt(p.income), options: { bold: true, color: WHITE, align: "right", fill: tf } }]);
-    s.addTable(data, { x: MX, y: 1.6, w: CW, colW: [1.95, 3.85, 1.4, 1.6, 0.7, 0.95, 0.75, 0.933], fontSize: fs, fontFace: FONT, rowH: rh, valign: "middle", margin: [0.01, 0.08, 0.01, 0.08], border: { type: "solid", color: "E3E6ED", pt: 0.75 } });
-    note(s, "* " + ASSUMP + L(" Amounts in USD.", " Montants en USD."));
+      { text: pct((p.income / p.total) * 100, 2), options: { bold: true, color: WHITE, align: "right", fill: to } }, { text: fmt(p.income), options: { bold: true, color: WHITE, align: "right", fill: to } }]);
+    s.addTable(data, { x: MX, y: 1.6, w: CW, colW: [2.0, 4.45, 1.6, 0.7, 1.1, 1.3, 1.383], fontSize: fs, fontFace: FONT, rowH: rh, valign: "middle", margin: [0.01, 0.08, 0.01, 0.08], border: { type: "solid", color: "E3E6ED", pt: 0.75 } });
+    note(s, "* " + ASSUMP);
   }
 
-  // =========================== 9. INCOME SCHEDULE ===========================
+  // =========================== 9. CASH-FLOW PROJECTION ===========================
   pres.addSection({ title: S4 });
   {
-    const s = base(L("Your income, year after year", "Vos revenus, année après année"),
-      L("What the portfolios could pay out, in US dollars", "Ce que les portefeuilles pourraient verser, en dollars américains"), S4);
-    PORTS.forEach((p, i) => {
-      const x = MX, y = 1.75 + i * 2.05, w = 5.3, h = 1.85, hl = i === 1;
-      card(s, x, y, w, h, hl ? TINT : LIGHT, "inc" + p.id);
-      txt(s, p.title, { x: x + 0.25, y: y + 0.15, w: w - 0.5, h: 0.32, fontSize: 13, bold: true, color: NAVY });
-      const cols = [[usdN(p.income), L("per year", "par an")], ["≈ " + usdN(p.income / 12), L("per month", "par mois")], ["≈ " + usdN(p.income / 4), L("per quarter", "par trimestre")]];
-      cols.forEach(([v, l], j) => {
-        const cx = x + 0.25 + j * 1.68;
-        txt(s, v, { x: cx, y: y + 0.65, w: 1.65, h: 0.45, fontSize: j === 0 ? 17 : 15, bold: true, color: j === 0 ? ORANGE : NAVY });
-        txt(s, l, { x: cx, y: y + 1.1, w: 1.6, h: 0.3, fontSize: 11, color: SLATE });
-      });
-      txt(s, L("Estimated income yield: ", "Rendement en revenu estimé : ") + pct((p.income / p.total) * 100, 1), { x: x + 0.25, y: y + 1.45, w: w - 0.5, h: 0.28, fontSize: 10.5, color: GREY });
-    });
-    const rx = 6.3, rw = W - MX - rx;
+    const s = base(L("Projected distributions, year by year", "Projection des distributions, année par année"),
+      L("Estimated amounts paid out each year, by source, in US dollars", "Montants estimés versés chaque année, par source, en dollars américains"), S4);
     const years = [2027, 2028, 2029, 2030, 2031];
-    s.addChart(pres.charts.BAR, PORTS.map((p) => ({ name: L("Proposal ", "Proposition ") + p.id, labels: years.map(String), values: years.map((_, j) => Math.round((p.income * (j + 1)) / 1000)) })), {
-      x: rx, y: 1.7, w: rw, h: 3.4, barDir: "col", chartColors: [NAVY, ORANGE], barGapWidthPct: 55,
-      showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: '0"k"', dataLabelColor: NAVY, dataLabelFontSize: 10, dataLabelFontBold: true, dataLabelFontFace: FONT,
-      catAxisLabelColor: NAVY, catAxisLabelFontSize: 11, catAxisLabelFontFace: FONT, valAxisHidden: true, valAxisMinVal: 0,
-      valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: true, legendPos: "t", legendFontSize: 11, legendColor: NAVY, legendFontFace: FONT,
-      showTitle: true, title: L("Cumulative income received, USD thousands", "Revenus cumulés perçus, en milliers d'USD"), titleFontSize: 12, titleColor: SLATE, titleFontFace: FONT,
+    const src = ["corp", "eq", "sp", "alt"];
+    const lblFmt = FR ? '0","0"k"' : '0"."0"k"';
+    const cw = (CW - 0.4) / 2;
+    PORTS.forEach((p, i) => {
+      const x = MX + i * (cw + 0.4);
+      txt(s, [T(p.title, { bold: true, color: NAVY, breakLine: true }),
+        T(L(`≈ ${usdN(p.income)} a year · ≈ ${usdN(p.income / 12)} a month`, `≈ ${usdN(p.income)} par an · ≈ ${usdN(p.income / 12)} par mois`), { color: ORANGE, bold: true })],
+        { x, y: 1.65, w: cw, h: 0.6, fontSize: 13, valign: "top" });
+      s.addChart(pres.charts.BAR, src.map((k) => ({ name: C[k].n, labels: years.map(String), values: years.map(() => Math.round(p.byClass[k].inc / 100)) })), {
+        x, y: 2.3, w: cw, h: 3.0, barDir: "col", barGrouping: "stacked", chartColors: src.map((k) => C[k].c), barGapWidthPct: 45,
+        showValue: true, dataLabelPosition: "ctr", dataLabelFormatCode: lblFmt, dataLabelColor: WHITE, dataLabelFontSize: 9, dataLabelFontBold: true, dataLabelFontFace: FONT,
+        catAxisLabelColor: NAVY, catAxisLabelFontSize: 11, catAxisLabelFontFace: FONT, valAxisHidden: true, valAxisMinVal: 0,
+        valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: true, legendPos: "b", legendFontSize: 10, legendColor: NAVY, legendFontFace: FONT,
+      });
+      const hdr = (t, a = "right") => ({ text: t, options: { bold: true, color: WHITE, fill: { color: NAVY }, align: a } });
+      const data = [[hdr("USD", "left"), ...years.map((y) => hdr(String(y)))],
+        [{ text: L("Per year", "Par an"), options: { bold: true, color: NAVY, fill: { color: LIGHT } } }, ...years.map(() => ({ text: fmt(p.income), options: { color: NAVY, align: "right", fill: { color: LIGHT } } }))],
+        [{ text: L("Cumulative", "Cumul"), options: { bold: true, color: ORANGE, fill: { color: TINT } } }, ...years.map((_, j) => ({ text: fmt(p.income * (j + 1)), options: { color: ORANGE, bold: true, align: "right", fill: { color: TINT } } }))]];
+      s.addTable(data, { x, y: 5.4, w: cw, colW: [1.165, 0.95, 0.95, 0.95, 0.95, 0.95], fontSize: 10.5, fontFace: FONT, rowH: 0.28, valign: "middle", margin: [0.02, 0.08, 0.02, 0.08], border: { type: "solid", color: "E3E6ED", pt: 0.75 } });
     });
-    const hdr = (t, a = "right") => ({ text: t, options: { bold: true, color: WHITE, fill: { color: NAVY }, align: a } });
-    const data = [[hdr(L("Cumulative", "Cumul"), "left"), ...years.map((y) => hdr(String(y)))]];
-    PORTS.forEach((p, i) => data.push([{ text: L("Proposal ", "Proposition ") + p.id, options: { bold: true, color: NAVY, fill: { color: i ? WHITE : LIGHT } } },
-      ...years.map((_, j) => ({ text: fmt(p.income * (j + 1)), options: { color: NAVY, align: "right", fill: { color: i ? WHITE : LIGHT } } }))]));
-    s.addTable(data, { x: rx, y: 5.25, w: rw, colW: [1.53, 0.97, 0.97, 0.97, 0.97, 0.99], fontSize: 10.5, fontFace: FONT, rowH: 0.3, valign: "middle", margin: [0.02, 0.08, 0.02, 0.08], border: { type: "solid", color: "E3E6ED", pt: 0.75 } });
-    note(s, L("Assumes today's indicative yields stay constant and structured products are renewed at similar coupons. Payment dates depend on each instrument (monthly, quarterly or annual). ",
-      "Hypothèse : rendements indicatifs constants et produits structurés renouvelés à des coupons similaires. Les dates de paiement dépendent de chaque instrument (mensuelles, trimestrielles ou annuelles). ") + L("Not guaranteed.", "Non garanti."), 6.55);
+    note(s, L("Labels in USD thousands. Assumes constant indicative yields and structured products renewed at similar coupons; payment dates vary by instrument (monthly, quarterly or annual). Not guaranteed.",
+      "Montants des barres en milliers d'USD. Hypothèse : rendements indicatifs constants et produits structurés renouvelés à des coupons similaires ; les dates de paiement varient selon l'instrument (mensuelles, trimestrielles ou annuelles). Non garanti."), 6.6);
   }
 
   // =========================== 10. WHERE INCOME COMES FROM ===========================
