@@ -1,0 +1,219 @@
+{
+ "performers_slide": false,
+ "_about": "Client 6, account 01 (Dec 2026, statement 2 Dec 2026), Spanish review.",
+ "cover": {
+  "title": "Year-End\u000bPortfolio Review 2026",
+  "tagline": "USD portfolio 01 · {total_eur}",
+  "prepared_for": "Prepared for our client",
+  "date_line": "Portfolio data as of 2 December 2026"
+ },
+ "outlook_file": "outlook_2027H1.json",
+ "client_profile": {
+  "style": "not specified",
+  "notes": "Account 01 of a two-account client (00, 01); one deck per account."
+ },
+ "commodity_overrides": [],
+ "theme_tiles": [
+  [
+   "Energy",
+   "Energy",
+   "MINT"
+  ],
+  [
+   "AI",
+   "AI / tech",
+   "TIGER"
+  ]
+ ],
+ "text": {
+  "results_title": "2026 performance by holding",
+  "best_worst_subtitle": "Not shown.",
+  "results_subtitle": "Official return year to date: {ytd} in USD. Below, the time-weighted performance of each holding as reported in the statement.",
+  "glance_subtitle": "Portfolio 01 returned {ytd} in USD this year. Bonds and the gold and silver DCIs held up; the precious-metals basket, the gold fund, Salta and YPF weighed.",
+  "glance_kpis": [
+   [
+    "{total_eur}",
+    "Portfolio value",
+    "TIGER"
+   ],
+   [
+    "{ytd}",
+    "YTD return (USD)",
+    "TIGER"
+   ],
+   [
+    "{fi_pct}",
+    "Fixed income, % of total portfolio",
+    "MINT"
+   ],
+   [
+    "{sp_pct}",
+    "Structured products, % of total",
+    "TIGER"
+   ]
+  ],
+  "your_portfolio": [
+   "Fixed income {fi_pct}: Société Générale 2029, Brazil 2029, the Pemex and Apple CLNs, Fortescue, Ecopetrol, YPF and Argentine provincial bonds",
+   "Structured products {sp_pct}: gold and silver DCIs and a uranium / rare-earths note; hedge funds {hf_pct} (Ares Strategic Income, SyzCrest Digital)",
+   "Equities {eq_pct}: Vista Energy, YPF, infrastructure and global index funds; commodities {com_pct}"
+  ],
+  "what_drove": [
+   "Winners: the silver and gold DCIs, Société Générale 2029, Brazil 2029, Vista Energy and Entre Ríos 2028",
+   "Detractors: the WisdomTree precious-metals basket and the Swiss Positive Gold fund, Province of Salta 2027 and YPF shares",
+   "Most bonds earned their coupon; the precious-metals funds explain most of the decline"
+  ],
+  "commodity_note": "Gold through the Swiss Positive Gold fund; other: the WisdomTree precious-metals basket. The gold and silver DCIs are under structured products.",
+  "asset_class_subtitle": "Portfolio 01: fixed income at the core, complemented by structured products, hedge funds and precious metals.",
+  "region_subtitle": "Emerging markets lead through Latin American bonds; the Eurozone (Société Générale) and Australia follow.",
+  "region_notes": [
+   "Equities: mostly Argentine energy (Vista Energy, YPF), infrastructure and global index funds; {us_eq_share} in the US.",
+   "USD is {usd_pct} of assets. The gold and silver DCIs appear under 'Other'."
+  ],
+  "sector_subtitle": "Energy (Vista Energy, YPF) is the largest sector, followed by broad index and infrastructure funds.",
+  "sector_footnote": "'Diversified' = broad index funds (MSCI World, S&P 500, US small caps, Swiss small & mid caps, Brazil). % of equities.",
+  "exposure_notes": [
+   "Energy {energy_pct} of the total portfolio: Pemex, Ecopetrol and YPF bonds, plus Vista Energy and YPF shares",
+   "AI {ai_pct}: the Apple CLN",
+   "Precious metals: gold and silver DCIs, the Swiss Positive Gold fund and the WisdomTree basket",
+   "Digital assets: the Ethereum ETF and SyzCrest Digital"
+  ]
+ },
+ "conviction_notes": {
+  "3": "Technology is {it_eq_pct} of your equities",
+  "5": "AI-linked holdings are {ai_pct} of the portfolio",
+  "6": "Fixed income is {fi_pct} of the portfolio",
+  "8": "USD {usd_pct} of assets",
+  "9": "Equities {eq_pct}, mostly energy and index funds",
+  "10": "Hedge funds {hf_pct}: Ares Strategic Income, SyzCrest Digital"
+ },
+ "conviction_highlight": [
+  1,
+  5,
+  6,
+  7,
+  9
+ ],
+ "market_event": {
+  "enabled": false,
+  "_about": "Optional 'market event' module (e.g. the Nov 2026 correction). Off by default. Needs a second statement covering the event window (analysed with analyse_portfolio.py) and market returns for the same window from a reliable source (Bloomberg / FactSet).",
+  "statement_analysis": "analysis_event.json",
+  "divider": [
+   "The November correction",
+   "What happened in the last days – and why your portfolio held up"
+  ],
+  "window_label": "23 Oct – 20 Nov",
+  "chart_title": "Why your portfolio held up",
+  "chart_subtitle": "From 23 October to 20 November, your holdings did better than their markets in almost every segment.",
+  "pairs": [
+   [
+    "US equities (S&P 500)",
+    -6.4,
+    "us_eq"
+   ],
+   [
+    "European equities (Stoxx 600)",
+    -0.2,
+    "eu_eq"
+   ],
+   [
+    "Swiss equities (SPI)",
+    1.1,
+    "ch_eq"
+   ],
+   [
+    "All equities (MSCI AC World)",
+    -5.8,
+    "all_eq"
+   ],
+   [
+    "Technology equities (Nasdaq 100)",
+    -9.4,
+    "tech_eq"
+   ],
+   [
+    "Gold",
+    -11.45,
+    "gold"
+   ],
+   [
+    "Silver",
+    -24.58,
+    "silver"
+   ],
+   [
+    "Private equity",
+    null,
+    "pe"
+   ]
+  ],
+  "chart_note": "Markets in local currency or USD; your holdings in EUR. Private equity: no listed benchmark.",
+  "reasons_title": "What happened in markets",
+  "reasons": [
+   [
+    "Not earnings",
+    "Q3 earnings grew 31.9%.",
+    "MINT"
+   ],
+   [
+    "AI spending",
+    "Big-tech capex +91% since January; Nvidia −33% from 6 Nov.",
+    "TIGER"
+   ],
+   [
+    "Higher rates",
+    "US 10-year at 5.13% in mid-Nov (4.95% on 27 Nov).",
+    "SLATE"
+   ]
+  ],
+  "resilience_title": "What made your portfolio resilient",
+  "resilience_subtitle": "Not one region, but the overall structure: European and Swiss equities, private equity and little technology.",
+  "resilience_kpis": [
+   [
+    "{ev_ex_commodities}",
+    "Portfolio excl. commodities",
+    "MINT"
+   ],
+   [
+    "{ev_eu_ch_eq}",
+    "European & Swiss equities",
+    "MINT"
+   ],
+   [
+    "{ev_pe}",
+    "Private equity",
+    "MINT"
+   ],
+   [
+    "{ev_total2}",
+    "Total portfolio",
+    "TIGER"
+   ]
+  ],
+  "resilience_cards": [
+   [
+    "European & Swiss equities ({eu_eq_w})",
+    "Insurers and Swisscom gained – Allianz {ev:ALLIANZ}, Swisscom {ev:SWISSCOM}, Zurich {ev:ZURICH}. Europe's market is built on banks, insurers, health care and consumer goods, which held up while technology fell 13%.",
+    "SKY"
+   ],
+   [
+    "Private equity ({pa_pct})",
+    "{ev_pe} over the period, adding stability to the portfolio. Valuations are updated quarterly, so they do not yet reflect November's market moves; the gain comes from the stronger US dollar.",
+    "MAUVE"
+   ],
+   [
+    "Little technology",
+    "Technology is only {it_eq_pct} of your equities. Your technology equities fell {ev_tech_eq_abs}, against a 9.4% fall for the Nasdaq 100.",
+    "SLATE"
+   ]
+  ],
+  "weighed": [
+   "What weighed",
+   "Gold ({ev_gold}, market −11.45%) and silver ({ev_silver}, market −24.58%) – commodities explain most of the decline of the total portfolio over the period."
+  ]
+ },
+ "asset_class_overrides": {},
+ "performance": "statement",
+ "commodity_override_labels": "",
+ "official_ytd": -3.51,
+ "official_ytd_decimals": 2
+}

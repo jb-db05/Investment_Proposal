@@ -1,0 +1,220 @@
+{
+ "performers_slide": false,
+ "_about": "Fourth client (Dec 2026, statement 2 Dec 2026). Official YTD from the RM; same format as client 3.",
+ "cover": {
+  "title": "Year-End\u000bPortfolio Review 2026",
+  "tagline": "USD portfolio · {total_eur}",
+  "prepared_for": "Prepared for our client",
+  "date_line": "Portfolio data as of 2 December 2026"
+ },
+ "outlook_file": "outlook_2027H1.json",
+ "client_profile": {
+  "style": "not specified",
+  "notes": "Only the YTD was given; same format as client 3 (contributors slide instead of best/worst, disclaimer)."
+ },
+ "commodity_overrides": [],
+ "theme_tiles": [
+  [
+   "AI",
+   "AI / tech",
+   "TIGER"
+  ],
+  [
+   "Energy",
+   "Energy",
+   "MINT"
+  ]
+ ],
+ "text": {
+  "glance_subtitle": "A slightly negative year ({ytd} in USD): Berkshire Hathaway, the S&P 500 and Nasdaq 100 funds and the Venezuela 2027 bond gained; silver, gold, Alibaba and Argentine bonds weighed.",
+  "glance_kpis": [
+   [
+    "{total_eur}",
+    "Portfolio value",
+    "TIGER"
+   ],
+   [
+    "{gold_pct}",
+    "Gold, % of total portfolio",
+    "TIGER"
+   ],
+   [
+    "{ytd}",
+    "YTD return (USD)",
+    "TIGER"
+   ],
+   [
+    "{fi_pct}",
+    "Fixed income, % of total portfolio",
+    "MINT"
+   ]
+  ],
+  "your_portfolio": [
+   "Fixed income {fi_pct}: US and emerging-market corporate bonds (Suzano, HCA, BAT, Glencore, Mercedes-Benz), high-yield and EM bond funds, and Latin American sovereign bonds",
+   "Equities {eq_pct}: S&P 500, Nasdaq 100 and emerging-market ETFs, the Syz Core certificate and Berkshire Hathaway",
+   "Gold {gold_pct} and silver 2.6%; structured products {sp_pct} (21Shares bitcoin-and-gold ETP)"
+  ],
+  "what_drove": [
+   "Equities led: Berkshire Hathaway, the S&P 500 and Nasdaq 100 funds, global financials and the Swiss SMI",
+   "Silver and gold were the main detractors, followed by Alibaba and the bitcoin-and-gold ETP",
+   "Bonds were mixed: Venezuela 2027 and Entre Ríos 2028 gained; Argentina 2035 and Buenos Aires Province 2037 fell"
+  ],
+  "commodity_note": "Gold is held through the SPDR Gold Trust and silver through the iShares Silver Trust, both physically backed ETFs.",
+  "region_subtitle": "The US is the largest region, followed by emerging markets, mainly through Latin American bonds and EM bond funds.",
+  "region_notes": [
+   "US stocks are {us_eq_share} of your equities; Europe {eu_eq_share} (Euro Stoxx 50, WisdomTree Europe Hedged, Franklin Euroland, SMI, Volkswagen).",
+   "USD is {usd_pct} of assets; EUR {eur_pct} (Euro Stoxx 50 ETF, Volkswagen) and CHF 2.1% (SMI ETF)."
+  ],
+  "sector_subtitle": "Most of your equities are broad index funds; financials are the largest sector (Berkshire Hathaway, iShares Global Financials) and technology is {it_eq_pct}, through the Nasdaq 100.",
+  "sector_footnote": "'Diversified' = broad equity index and multi-sector funds (S&P 500, MSCI EM IMI, Syz Core certificate, Euro Stoxx 50, SMI, Pacific ex Japan, WisdomTree Europe Hedged, Franklin Euroland, MFS). % of equities.",
+  "exposure_notes": [
+   "AI {ai_pct} of the total portfolio: the Invesco QQQ (Nasdaq 100) ETF",
+   "Technology {it_eq_pct} of equities, through the same fund",
+   "Energy {energy_pct}: the YPF 2027 bond",
+   "Bitcoin: through the 21Shares ByteTree BOLD ETP ({sp_pct}), which combines bitcoin and gold"
+  ],
+  "results_title": "2026 performance by holding",
+  "results_subtitle": "Your portfolio's official return year to date is {ytd} in USD. Below, the time-weighted performance of each holding as reported in your statement.",
+  "best_worst_subtitle": "Not shown (performers slide off)."
+ },
+ "conviction_notes": {
+  "3": "Technology is {it_eq_pct} of your equities",
+  "5": "AI-linked holdings are {ai_pct} of the portfolio",
+  "6": "Fixed income is {fi_pct} of the portfolio",
+  "8": "USD {usd_pct}, EUR {eur_pct} of assets",
+  "9": "Equities: {us_eq_share} in the US, {eu_eq_share} in Europe",
+  "10": "No hedge funds in the portfolio today"
+ },
+ "conviction_highlight": [
+  1,
+  5,
+  6,
+  7,
+  9
+ ],
+ "market_event": {
+  "enabled": false,
+  "_about": "Optional 'market event' module (e.g. the Nov 2026 correction). Off by default. Needs a second statement covering the event window (analysed with analyse_portfolio.py) and market returns for the same window from a reliable source (Bloomberg / FactSet).",
+  "statement_analysis": "analysis_event.json",
+  "divider": [
+   "The November correction",
+   "What happened in the last days – and why your portfolio held up"
+  ],
+  "window_label": "23 Oct – 20 Nov",
+  "chart_title": "Why your portfolio held up",
+  "chart_subtitle": "From 23 October to 20 November, your holdings did better than their markets in almost every segment.",
+  "pairs": [
+   [
+    "US equities (S&P 500)",
+    -6.4,
+    "us_eq"
+   ],
+   [
+    "European equities (Stoxx 600)",
+    -0.2,
+    "eu_eq"
+   ],
+   [
+    "Swiss equities (SPI)",
+    1.1,
+    "ch_eq"
+   ],
+   [
+    "All equities (MSCI AC World)",
+    -5.8,
+    "all_eq"
+   ],
+   [
+    "Technology equities (Nasdaq 100)",
+    -9.4,
+    "tech_eq"
+   ],
+   [
+    "Gold",
+    -11.45,
+    "gold"
+   ],
+   [
+    "Silver",
+    -24.58,
+    "silver"
+   ],
+   [
+    "Private equity",
+    null,
+    "pe"
+   ]
+  ],
+  "chart_note": "Markets in local currency or USD; your holdings in EUR. Private equity: no listed benchmark.",
+  "reasons_title": "What happened in markets",
+  "reasons": [
+   [
+    "Not earnings",
+    "Q3 earnings grew 31.9%.",
+    "MINT"
+   ],
+   [
+    "AI spending",
+    "Big-tech capex +91% since January; Nvidia −33% from 6 Nov.",
+    "TIGER"
+   ],
+   [
+    "Higher rates",
+    "US 10-year at 5.13% in mid-Nov (4.95% on 27 Nov).",
+    "SLATE"
+   ]
+  ],
+  "resilience_title": "What made your portfolio resilient",
+  "resilience_subtitle": "Not one region, but the overall structure: European and Swiss equities, private equity and little technology.",
+  "resilience_kpis": [
+   [
+    "{ev_ex_commodities}",
+    "Portfolio excl. commodities",
+    "MINT"
+   ],
+   [
+    "{ev_eu_ch_eq}",
+    "European & Swiss equities",
+    "MINT"
+   ],
+   [
+    "{ev_pe}",
+    "Private equity",
+    "MINT"
+   ],
+   [
+    "{ev_total2}",
+    "Total portfolio",
+    "TIGER"
+   ]
+  ],
+  "resilience_cards": [
+   [
+    "European & Swiss equities ({eu_eq_w})",
+    "Insurers and Swisscom gained – Allianz {ev:ALLIANZ}, Swisscom {ev:SWISSCOM}, Zurich {ev:ZURICH}. Europe's market is built on banks, insurers, health care and consumer goods, which held up while technology fell 13%.",
+    "SKY"
+   ],
+   [
+    "Private equity ({pa_pct})",
+    "{ev_pe} over the period, adding stability to the portfolio. Valuations are updated quarterly, so they do not yet reflect November's market moves; the gain comes from the stronger US dollar.",
+    "MAUVE"
+   ],
+   [
+    "Little technology",
+    "Technology is only {it_eq_pct} of your equities. Your technology equities fell {ev_tech_eq_abs}, against a 9.4% fall for the Nasdaq 100.",
+    "SLATE"
+   ]
+  ],
+  "weighed": [
+   "What weighed",
+   "Gold ({ev_gold}, market −11.45%) and silver ({ev_silver}, market −24.58%) – commodities explain most of the decline of the total portfolio over the period."
+  ]
+ },
+ "asset_class_overrides": {
+  "FRANKLIN WEST H/Y": "Fixed income"
+ },
+ "performance": "statement",
+ "commodity_override_labels": "",
+ "official_ytd": -0.88,
+ "official_ytd_decimals": 2
+}
