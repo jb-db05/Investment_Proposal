@@ -533,7 +533,7 @@ if P.get("contributors_slide", True):
                   F(T.get("contributors_subtitle", "Contribution of each holding to the year's return: its weight in the portfolio multiplied by its performance, in percentage points. In brackets, % of the portfolio.")))
     # "asset_class_contrib": true adds a strip under the charts with the contribution of each asset class, the part
     # the statement cannot explain (official YTD - sum: fees, flows, positions sold) and the official YTD – RM request, 17 Dec 2026.
-    ACC = P.get("asset_class_contrib") and P.get("official_ytd") is not None
+    ACC = P.get("asset_class_contrib", True) and P.get("official_ytd") is not None   # on by default (RM standing rule, 17 Dec 2026)
     ch_h = 3000000 if ACC else 4200000
     if pos:
         header(s, L, 2350000, 4600000, "Top 10 contributors (% points)")
