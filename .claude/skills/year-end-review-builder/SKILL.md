@@ -122,7 +122,7 @@ See `references/texts_guide.md`: client email paragraph and outlook speech notes
 
 `scripts/translate_deck.py <deck> <map.json> -o <translated deck>` swaps text by exact match (layout, numbers, colours
 and charts untouched). Dump a new deck's strings with `--dump`, write the map, keep holding names in English.
-Spanish example: `references/translations/es_usd_client_dec2026.json`.
+Spanish example: `references/translations/es_usd_client_dec2026.json`. Brazilian Portuguese: `references/translations/pt_br_base_dec2026.json` (all fixed labels and the 2027 outlook) plus a client map such as `pt_br_client10_dec2026.json`; the disclaimer stays in English.
 
 ## Optional market-event module
 
