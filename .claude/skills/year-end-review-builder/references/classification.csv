@@ -86,7 +86,7 @@ BNP 100% KG SPX-GOLD,,Global,Diversified,,,BNP 100% capital-protected S&P 500 / 
 SHARK-N URA-REMX,,Global,Materials,,,MS uranium / rare earths shark note,
 SCRED CAYMAN,,Global,Hedge fund,,,SCRED Cayman,
 SYZ CAPITAL UNCOR,,Global,Hedge fund,,,Syz Capital Uncorrelated,
-IMGP GL DIV INC,,Global,Multi-asset,,,iMGP Global Diversified Income,
+IMGP GL DIV INC,,Global,Diversified credit,,,iMGP Global Diversified Income,income fund: RM 17 Dec 2026 treats it as fixed income (client 1 had it as multi-asset via override)
 SPDR GOLD TRUST,,,,,Gold (physical),SPDR Gold Trust,physically backed gold ETF
 WISDOMT.ETC-COPPER,,,,,Other metals & commodities,WisdomTree Copper,
 SYZ AM(CH)1 LIQ MGT,,US,Money market,,,Syz AM (CH) Liquidity Management USD,
