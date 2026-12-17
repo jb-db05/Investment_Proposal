@@ -1,11 +1,11 @@
 {
  "performers_slide": false,
- "_about": "Seventh client (Dec 2026, statement exported 17 Dec 2026). Official YTD from the RM (-2.39%); same format as clients 3-4, Spanish only.",
+ "_about": "Seventh client (Dec 2026, statement as of 16 Dec 2026). Official YTD from the RM (-2.39%); same format as clients 3-4, Spanish only.",
  "cover": {
   "title": "Year-End\u000bPortfolio Review 2026",
   "tagline": "USD portfolio · {total_eur}",
   "prepared_for": "Prepared for our client",
-  "date_line": "Portfolio data as of 17 December 2026"
+  "date_line": "Portfolio data as of 16 December 2026"
  },
  "outlook_file": "outlook_2027H1.json",
  "client_profile": {
