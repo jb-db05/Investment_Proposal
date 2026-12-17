@@ -531,14 +531,29 @@ if P.get("contributors_slide", True):
     WT = {h["desc"]: h["weight"] for h in H}
     s = new_slide(T.get("contributors_title", "Main contributors and detractors"),
                   F(T.get("contributors_subtitle", "Contribution of each holding to the year's return: its weight in the portfolio multiplied by its performance, in percentage points. In brackets, % of the portfolio.")))
+    # "asset_class_contrib": true adds a strip under the charts with the contribution of each asset class, the part
+    # the statement cannot explain (official YTD - sum: fees, flows, positions sold) and the official YTD – RM request, 17 Dec 2026.
+    ACC = P.get("asset_class_contrib") and P.get("official_ytd") is not None
+    ch_h = 3000000 if ACC else 4200000
     if pos:
         header(s, L, 2350000, 4600000, "Top 10 contributors (% points)")
         cp = {f"{short(d)}  ({wlab(WT[d])})": v for d, v in pos}
-        hbar(s, L, 2650000, 4600000, 4200000, cp, color=MINT, num_fmt='+0.00', maxv=max(cp.values()) * 1.3)
+        hbar(s, L, 2650000, 4600000, ch_h, cp, color=MINT, num_fmt='+0.00', maxv=max(cp.values()) * 1.3)
     if neg:
         header(s, 5418000, 2350000, 4600000, "Top 10 detractors (% points)")
         cn = {f"{short(d)}  ({wlab(WT[d])})": -v for d, v in neg}
-        hbar(s, 5418000, 2650000, 4600000, 4200000, cn, color=TIGER, num_fmt='"−"0.00', maxv=max(cn.values()) * 1.3)
+        hbar(s, 5418000, 2650000, 4600000, ch_h, cn, color=TIGER, num_fmt='"−"0.00', maxv=max(cn.values()) * 1.3)
+    if ACC:
+        header(s, L, 5750000, W, "Contribution by asset class (% points)")
+        def p2(v): return "0.00" if round(v, 2) == 0 else f"{v:+.2f}".replace("-", "−")
+        items = [(p2(v), k, MINT if v >= 0 else TIGER) for k, v in sorted(contrib.items(), key=lambda kv: -kv[1]) if abs(v) >= 0.005]
+        off = float(P["official_ytd"])
+        items += [(p2(off - sum(contrib.values())), "Fees, flows and sales", GREY),
+                  (sgn(off, int(P.get("official_ytd_decimals", 1))), "Official YTD return", NAVY)]
+        k = len(items); gap = 80000; kw = (W - (k - 1) * gap) // k
+        for i, (v, cap, col) in enumerate(items):
+            tb(s, L + i * (kw + gap), 6060000, kw, 640000, [(v, 14, True, col, PP_ALIGN.CENTER), (cap, 8, False, NAVY, PP_ALIGN.CENTER)],
+               fill=LIGHT if i < k - 1 else WHITE, line=GOLD if i == k - 1 else None, anchor=MSO_ANCHOR.MIDDLE, margin=30000)
     print(f"contributions: sum {sum(hc.values()):+.2f} pts over {len(hc)} holdings")
 
 # ------------------------------------------------------------------ optional market-event module

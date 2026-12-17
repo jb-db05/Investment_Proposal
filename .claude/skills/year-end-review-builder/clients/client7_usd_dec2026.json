@@ -219,5 +219,6 @@
  "commodity_override_labels": "the WisdomTree M&R Earths ETF",
  "official_ytd": -2.39,
  "official_ytd_decimals": 2,
- "total_decimals": 2
+ "total_decimals": 2,
+ "asset_class_contrib": true
 }
