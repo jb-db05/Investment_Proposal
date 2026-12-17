@@ -279,7 +279,7 @@ wm = [h["perf_eur"] for h in H if h["asset_class"] == "Commodities" and perf_ok(
       and "DCI" not in h["desc"].upper()]       # spot exposure only: DCIs carry a coupon and a different start date
 
 M = {  # placeholders available to profile / outlook texts
-    "total_m": f"{A['total_eur']/1e6:.1f}", "total_eur": f"{BASE} {A['total_eur']/1e6:.1f}m", "base": BASE, "n": str(A["n"]),
+    "total_m": f"{A['total_eur']/1e6:.{int(P.get('total_decimals', 1))}f}", "total_eur": f"{BASE} {A['total_eur']/1e6:.{int(P.get('total_decimals', 1))}f}m", "base": BASE, "n": str(A["n"]),
     "est_ytd": sgn(EST_YTD), "eu_eq_ytd": sgn(eq_eu_ret), "rest_eq_ytd": sgn(eq_rest_ret),
     "gold_pct": pct(gold_phys + gold_miners), "gold_phys_pct": pct(gold_phys),
     "gold_ytd": f"{bh_return([h for h in H if h['sub'] == 'Gold (physical)']) or 0:.0f}%".replace("-", "−"),

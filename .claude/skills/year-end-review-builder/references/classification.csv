@@ -11,7 +11,7 @@ AMAZON DEC32,,US,Consumer discretionary,AI,,Amazon 4.7% 2032,
 PKN ORLEN,,EM,Energy,Energy,,,
 BNY MELLON S/D,,Global,Diversified credit,,,BNY Mellon Short-Dated High Yield,
 STORM II,,Global,Diversified credit,,,,
-SYZ EM BONDS,,EM,Diversified credit,,,,
+SYZ EM BONDS,,EM,Diversified credit,,,Syz EM Bonds Certificate,
 AIRBUS,,Eurozone,Industrials,Defence,,Airbus,
 ALLIANZ,,Eurozone,Financials,,,Allianz,
 BAE SYSTEMS,,UK,Industrials,Defence,,BAE Systems,
@@ -286,3 +286,17 @@ WISDOMTREE-ETC-P/MET,,,,,Other metals & commodities,WisdomTree Precious Metals b
 ,USP989MJBT72,EM,Energy,Energy,,YPF 2033,YPF bond
 ,USP989MJBS99,EM,Energy,Energy,,YPF 2029,YPF bond
 ,US9842451000,EM,Energy,Energy,,YPF (ADR),
+,US71654QCG55,EM,Energy,Energy,,Pemex 2027,Mexico state oil company
+,US532457DD77,US,Health care,,,Eli Lilly 2032,
+,US04010LBH50,US,Financials,,,Ares Capital 2032,BDC
+,US03938LBG86,Eurozone,Materials,,,ArcelorMittal 2034,Luxembourg steel
+,US68389XCH61,US,Information technology,,,Oracle 2029,bond: no AI theme (credit)
+,LU0335770102,Eurozone,Diversified credit,,,iMGP Euro Fixed Income,EUR bond fund
+,GB00BP6MXD84,UK,Energy,Energy,,Shell,
+,LU0536295982,Japan,Diversified,,,iMGP Japan Opportunities,
+,US9311421039,US,Consumer staples,,,Walmart,
+,LU2956811959,Eurozone,Diversified,,,iMGP Euro Select,
+,LU0747344215,US,Diversified,,,iMGP US Small & Mid Company Growth,
+,US5801351017,US,Consumer discretionary,,,McDonald's,
+,US46625H1005,US,Financials,,,JPMorgan Chase,
+,CH0508793459,Global,Digital assets,,,21Shares Sygnum Platform Winners ETP,crypto basket ETP
