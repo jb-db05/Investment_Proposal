@@ -108,7 +108,13 @@ Market-event module only: `{ev_<segment>}`, `{ev_<segment>_abs}`, `{ev_total2}`,
 5. Report to the RM: valuation date, total, estimated YTD, top/bottom performers, any new classifications,
    and anything you could not verify.
 
-## Companion texts (write them when asked, in the RM's language and in English)
+## Companion texts
+
+**Always deliver the client email with every new review** (RM standing rule, 17 Dec 2026), in the deck's language, without
+waiting to be asked: one paragraph saying it is an overview of 2026 performance up to the statement date (dd/mm/yyyy),
+the official YTD, main contributors and detractors, the allocation in one sentence, the 2027 outlook in one sentence,
+and closing "Quedamos a su disposición para comentarla, si le resulta interesante." Singular ("usted") unless the RM
+says the client is a couple. Speech notes only when asked.
 
 See `references/texts_guide.md`: client email paragraph and outlook speech notes, with the approved examples.
 
