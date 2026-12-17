@@ -28,7 +28,7 @@
   ]
  ],
  "text": {
-  "glance_subtitle": "A negative year ({ytd} in USD): Shell, Berkshire Hathaway, the iMGP Japan fund and the digital security ETF gained; Alibaba, Alphabet, rare-earth miners, crypto ETPs and gold weighed.",
+  "glance_subtitle": "A negative year ({ytd} in USD): Shell, Berkshire Hathaway, the iMGP Japan fund and the digital security ETF gained; Alibaba, Alphabet, rare-earth miners, crypto ETPs, Argentine bonds and gold weighed.",
   "glance_kpis": [
    [
     "{total_eur}",
@@ -58,7 +58,7 @@
   ],
   "what_drove": [
    "Equities led: Shell, Berkshire Hathaway, iMGP Japan Opportunities and the iShares Digital Security ETF",
-   "Alibaba and Alphabet were the main detractors, followed by the rare-earth miners ETF, the crypto ETPs and gold",
+   "Alibaba and Alphabet were the main detractors, followed by the rare-earth miners ETF, the crypto ETPs, Argentine bonds and gold",
    "Bonds were mixed: the Argentina GDP warrant and Pemex 2027 gained; Argentina 2041 and the iMGP Euro Fixed Income fund fell"
   ],
   "commodity_note": "Gold is held through the SPDR Gold Trust, a physically backed ETF; the WisdomTree M&R Earths ETF (rare-earth miners) is included under commodities.",
